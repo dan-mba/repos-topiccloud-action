@@ -30218,8 +30218,8 @@ __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 /* harmony import */ var fs__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(9896);
 /* harmony import */ var fs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__nccwpck_require__.n(fs__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(4213);
-/* harmony import */ var _lib_topics_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(4424);
-/* harmony import */ var _lib_word_cloud_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(8113);
+/* harmony import */ var _lib_topics_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(8618);
+/* harmony import */ var _lib_word_cloud_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(1478);
 
 
 
@@ -30260,7 +30260,7 @@ __webpack_async_result__();
 
 /***/ }),
 
-/***/ 4424:
+/***/ 8618:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
 
@@ -30284,7 +30284,7 @@ function getUserAgent() {
   return "<environment undetectable>";
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@octokit+endpoint@11.0.5/node_modules/@octokit/endpoint/dist-bundle/index.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@octokit+endpoint@11.0.6/node_modules/@octokit/endpoint/dist-bundle/index.js
 // pkg/dist-src/defaults.js
 
 
@@ -30519,7 +30519,9 @@ function expand(template, context) {
         }
         expression.split(/,/g).forEach(function(variable) {
           var tmp = /([^:\*]*)(?::(\d+)|(\*))?/.exec(variable);
-          values.push(getValues(context, operator, tmp[1], tmp[2] || tmp[3]));
+          values.push(
+            ...getValues(context, operator, tmp[1], tmp[2] || tmp[3])
+          );
         });
         if (operator && operator !== "+") {
           var separator = ",";
@@ -30922,7 +30924,7 @@ function unescapeQuotedPairs(str, start, end) {
     return result + str.slice(start, end);
 }
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/json-with-bigint@3.5.12/node_modules/json-with-bigint/json-with-bigint.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/json-with-bigint@3.5.13/node_modules/json-with-bigint/json-with-bigint.js
 const intRegex = /^-?\d+$/;
 const noiseValue = /^-?\d+n+$/; // Noise - strings that match the custom format before being converted to it
 const originalStringify = JSON.stringify;
@@ -30953,10 +30955,39 @@ const isUnstringifiable = (val) =>
  * @returns {boolean} True if the value is a RawJSON instance.
  */
 const isRawJSON = (val) =>
-  val !== null &&
-  typeof val === "object" &&
-  val.constructor &&
-  val.constructor.name === "RawJSON";
+  typeof JSON.isRawJSON === "function" && JSON.isRawJSON(val);
+
+/**
+ * Decodes custom-format BigInt strings and unescapes noise strings.
+ *
+ * @param {any} value Candidate value to decode.
+ * @returns {any} Converted BigInt, unescaped noise string, or original value.
+ */
+const decodeMarkedString = (value) => {
+  if (typeof value !== "string") return value;
+
+  if (customFormat.test(value)) return BigInt(value.slice(0, -1));
+
+  if (noiseValue.test(value)) return value.slice(0, -1);
+
+  return value;
+};
+
+/**
+ * Invokes a user reviver function if provided, preserving receiver and arguments.
+ *
+ * @param {Reviver | undefined} reviver Custom reviver callback.
+ * @param {any} thisArg Receiver value (`this`) for the callback.
+ * @param {string | number | undefined} key Current property key or array index.
+ * @param {any} value Current value.
+ * @param {{ source: string }} [context] Native JSON.parse reviver context when available.
+ * @returns {any} Transformed value or original value when reviver is absent.
+ */
+const applyUserReviver = (reviver, thisArg, key, value, context) => {
+  if (typeof reviver !== "function") return value;
+
+  return reviver.call(thisArg, key, value, context);
+};
 
 /**
  * Iteratively converts a JS value to a JSON string.
@@ -30981,10 +31012,11 @@ const stringifyIteratively = (rootValue, replacer, spaceParam) => {
   const propertyList = Array.isArray(replacer)
     ? new Set(replacer.map(String))
     : null;
+  const supportsRawJSON = "rawJSON" in JSON;
 
   /**
-   * Prepares a value for stringification by resolving toJSON, handling BigInts,
-   * applying custom replacers, and unwrapping primitive objects.
+   * Prepares a value for stringification by resolving toJSON, applying custom replacers,
+   * handling BigInts/noise strings, and unwrapping primitive objects.
    *
    * @param {object|Array} parent The parent object or array holding the value.
    * @param {string} key The key associated with the value.
@@ -30997,20 +31029,6 @@ const stringifyIteratively = (rootValue, replacer, spaceParam) => {
 
     if (hasToJSON) {
       val = val.toJSON(key);
-    }
-
-    const isNoise = typeof val === "string" && noiseValue.test(val);
-
-    if (isNoise) return val + "n";
-
-    const isBigInt = typeof val === "bigint";
-
-    if (isBigInt) {
-      const supportsRawJSON = "rawJSON" in JSON;
-
-      if (supportsRawJSON) return JSON.rawJSON(val.toString());
-
-      return val.toString() + "n";
     }
 
     if (isFunctionReplacer) {
@@ -31028,6 +31046,16 @@ const stringifyIteratively = (rootValue, replacer, spaceParam) => {
       if (isPrimitiveWrapper) {
         val = val.valueOf();
       }
+    }
+
+    if (!supportsRawJSON && typeof val === "string" && noiseValue.test(val)) {
+      return val + "n";
+    }
+
+    if (typeof val === "bigint") {
+      if (supportsRawJSON) return JSON.rawJSON(val.toString());
+
+      return val.toString() + "n";
     }
 
     return val;
@@ -31194,6 +31222,49 @@ const stringifyIteratively = (rootValue, replacer, spaceParam) => {
 };
 
 /**
+ * Builds a native JSON.stringify replacer callback that filters object keys by allowlist,
+ * invokes custom replacers on original values, marks noise strings, and maps BigInts.
+ *
+ * @param {Replacer | Array<string | number> | null | undefined} replacer User replacer function or property allowlist.
+ * @param {(val: bigint) => any} mapBigInt Mapper converting BigInt values to JSON.rawJSON or suffixed strings.
+ * @param {boolean} markNoise Whether to append an extra `"n"` to noise strings for fallback unescaping.
+ * @returns {(this: any, key: string, val: any) => any} Replacer callback for native JSON.stringify.
+ */
+const createStringifyReplacer = (replacer, mapBigInt, markNoise) => {
+  const isFunctionReplacer = typeof replacer === "function";
+  const propertyList = Array.isArray(replacer)
+    ? new Set(replacer.map(String))
+    : null;
+
+  return function (key, val) {
+    const isTopLevel = key === "";
+    const isPlainHolderObject =
+      typeof this === "object" && this !== null && !Array.isArray(this);
+    const isFilteredKey =
+      !isTopLevel &&
+      propertyList !== null &&
+      isPlainHolderObject &&
+      !propertyList.has(String(key));
+
+    if (isFilteredKey) return undefined;
+
+    if (isFunctionReplacer) {
+      val = replacer.call(this, key, val);
+    }
+
+    if (markNoise && typeof val === "string" && noiseValue.test(val)) {
+      return val + "n";
+    }
+
+    if (typeof val === "bigint") {
+      return mapBigInt(val);
+    }
+
+    return val;
+  };
+};
+
+/**
  * Converts a JavaScript value to a JSON string.
  *
  * Supports serialization of BigInt values using two strategies:
@@ -31217,46 +31288,23 @@ const JSONStringify = (value, replacer, space) => {
     if (supportsRawJSON) {
       return originalStringify(
         value,
-        (key, val) => {
-          if (typeof val === "bigint") return JSON.rawJSON(val.toString());
-
-          const hasFunctionReplacer = typeof replacer === "function";
-
-          if (hasFunctionReplacer) return replacer(key, val);
-
-          const isKeyInArrayReplacer =
-            Array.isArray(replacer) && replacer.includes(key);
-
-          if (isKeyInArrayReplacer) return val;
-
-          return val;
-        },
+        createStringifyReplacer(
+          replacer,
+          (val) => JSON.rawJSON(val.toString()),
+          false,
+        ),
         space,
       );
     }
 
-    if (!value) return originalStringify(value, replacer, space);
+    // `0n` is falsy but must go through the BigInt path
+    if (!value && typeof value !== "bigint") {
+      return originalStringify(value, replacer, space);
+    }
 
     const convertedToCustomJSON = originalStringify(
       value,
-      (key, val) => {
-        const isNoise = typeof val === "string" && noiseValue.test(val);
-
-        if (isNoise) return val.toString() + "n"; // Mark noise values with additional "n" to offset the deletion of one "n" during the processing
-
-        if (typeof val === "bigint") return val.toString() + "n";
-
-        const hasFunctionReplacer = typeof replacer === "function";
-
-        if (hasFunctionReplacer) return replacer(key, val);
-
-        const isKeyInArrayReplacer =
-          Array.isArray(replacer) && replacer.includes(key);
-
-        if (isKeyInArrayReplacer) return val;
-
-        return val;
-      },
+      createStringifyReplacer(replacer, (val) => val.toString() + "n", true),
       space,
     );
 
@@ -31265,9 +31313,7 @@ const JSONStringify = (value, replacer, space) => {
       "$1$2$3",
     ); // Delete one "n" off the end of every BigInt value
 
-    const denoisedJSON = processedJSON.replace(noiseStringify, "$1$2$3"); // Remove one "n" off the end of every noisy string
-
-    return denoisedJSON;
+    return processedJSON.replace(noiseStringify, "$1$2$3"); // Remove one "n" off the end of every noisy string
   } catch (error) {
     if (error instanceof RangeError) {
       const convertedJSON = stringifyIteratively(value, replacer, space);
@@ -31329,20 +31375,15 @@ const isContextSourceSupported = () => {
  * @param {Reviver} [userReviver] User's custom reviver function.
  * @returns {any} The transformed value.
  */
-const convertMarkedBigIntsReviver = (key, value, context, userReviver) => {
-  const isCustomFormatBigInt =
-    typeof value === "string" && customFormat.test(value);
+const convertMarkedBigIntsReviver = function (
+  key,
+  value,
+  context,
+  userReviver,
+) {
+  value = decodeMarkedString(value);
 
-  if (isCustomFormatBigInt) return BigInt(value.slice(0, -1));
-
-  const isNoiseValue = typeof value === "string" && noiseValue.test(value);
-  if (isNoiseValue) return value.slice(0, -1);
-
-  const hasUserReviver = typeof userReviver === "function";
-
-  if (!hasUserReviver) return value;
-
-  return userReviver(key, value, context);
+  return applyUserReviver(userReviver, this, key, value, context);
 };
 
 /**
@@ -31357,21 +31398,19 @@ const convertMarkedBigIntsReviver = (key, value, context, userReviver) => {
  * @returns {any} Parsed JavaScript value.
  */
 const JSONParseV2 = (text, reviver) => {
-  return JSON.parse(text, (key, value, context) => {
+  return JSON.parse(text, function (key, value, context) {
     const isNumber = typeof value === "number";
-    const isOutOfBounds =
-      value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER;
-    const isBigNumber = isNumber && isOutOfBounds;
-    const isInt = context && intRegex.test(context.source);
-    const isBigInt = isBigNumber && isInt;
+    const isBigNumber =
+      isNumber &&
+      (value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER);
+    const hasSource =
+      context !== undefined && typeof context.source === "string";
+    const isIntSource = hasSource && intRegex.test(context.source);
+    const isBigInt = isBigNumber && isIntSource;
 
-    if (isBigInt) return BigInt(context.source);
+    if (isBigInt) value = BigInt(context.source);
 
-    const hasCustomReviver = typeof reviver === "function";
-
-    if (!hasCustomReviver) return value;
-
-    return reviver(key, value, context);
+    return applyUserReviver(reviver, this, key, value, context);
   });
 };
 
@@ -31412,25 +31451,9 @@ const applyReviverIteratively = (parsed, userReviver) => {
       }
     } else {
       const { parent, key } = node;
-      let value = parent[key];
+      let value = decodeMarkedString(parent[key]);
 
-      if (typeof value === "string") {
-        const isCustomFormatBigInt = customFormat.test(value);
-
-        if (isCustomFormatBigInt) {
-          value = BigInt(value.slice(0, -1));
-        } else {
-          const isNoise = noiseValue.test(value);
-
-          if (isNoise) value = value.slice(0, -1);
-        }
-      }
-
-      const hasUserReviver = typeof userReviver === "function";
-
-      if (hasUserReviver) {
-        value = userReviver.call(parent, key, value);
-      }
+      value = applyUserReviver(userReviver, parent, key, value);
 
       const isDeleted = value === undefined;
 
@@ -31498,7 +31521,8 @@ const serializeBigInts = (text) => {
  * @throws {SyntaxError} If text is not valid JSON.
  */
 const JSONParse = (text, reviver) => {
-  if (!text) return originalParse(text, reviver);
+  // Native JSON.parse coerces non-string input via toString, so delegate to it
+  if (typeof text !== "string" || !text) return originalParse(text, reviver);
 
   try {
     if (isContextSourceSupported()) return JSONParseV2(text, reviver); // Shortcut to a faster (2x) and simpler version
@@ -31506,9 +31530,15 @@ const JSONParse = (text, reviver) => {
     // Find and mark big numbers with "n"
     const serializedData = serializeBigInts(text);
 
-    return originalParse(serializedData, (key, value, context) =>
-      convertMarkedBigIntsReviver(key, value, context, reviver),
-    );
+    return originalParse(serializedData, function (key, value, context) {
+      return convertMarkedBigIntsReviver.call(
+        this,
+        key,
+        value,
+        context,
+        reviver,
+      );
+    });
   } catch (error) {
     if (error instanceof RangeError) {
       const serializedData = serializeBigInts(text);
@@ -31564,7 +31594,7 @@ class RequestError extends Error {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@octokit+request@10.0.16/node_modules/@octokit/request/dist-bundle/index.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@octokit+request@10.0.19/node_modules/@octokit/request/dist-bundle/index.js
 // pkg/dist-src/index.js
 
 
@@ -31572,7 +31602,7 @@ class RequestError extends Error {
 
 
 // pkg/dist-src/version.js
-var dist_bundle_VERSION = "10.0.16";
+var dist_bundle_VERSION = "10.0.19";
 
 // pkg/dist-src/defaults.js
 var defaults_default = {
@@ -31650,10 +31680,7 @@ async function fetchWrapper(requestOptions) {
   }
   const status = fetchResponse.status;
   const url = fetchResponse.url;
-  const responseHeaders = {};
-  for (const [key, value] of fetchResponse.headers) {
-    responseHeaders[key] = value;
-  }
+  const responseHeaders = Object.fromEntries(fetchResponse.headers);
   const octokitResponse = {
     url,
     status,
@@ -31723,7 +31750,7 @@ async function getResponseData(response) {
   }
 }
 function isJSONResponse(mimetype) {
-  return mimetype.type === "application/json" || mimetype.type === "application/scim+json";
+  return mimetype.type === "application/json" || mimetype.type === "application/graphql-response+json" || mimetype.type === "application/scim+json";
 }
 function toErrorMessage(data) {
   if (typeof data === "string") {
@@ -31735,9 +31762,9 @@ function toErrorMessage(data) {
   if (typeof data === "object" && data !== null && "message" in data) {
     const objectData = data;
     const suffix = "documentation_url" in objectData ? ` - ${objectData.documentation_url}` : "";
-    return Array.isArray(objectData.errors) ? `${objectData.message}: ${objectData.errors.map((v) => JSON.stringify(v)).join(", ")}${suffix}` : `${objectData.message}${suffix}`;
+    return Array.isArray(objectData.errors) ? `${objectData.message}: ${objectData.errors.map((v) => JSONStringify(v)).join(", ")}${suffix}` : `${objectData.message}${suffix}`;
   }
-  return `Unknown error: ${JSON.stringify(data)}`;
+  return `Unknown error: ${JSONStringify(data)}`;
 }
 
 // pkg/dist-src/with-defaults.js
@@ -31979,7 +32006,7 @@ async function getTopics(login, myToken) {
 
 /***/ }),
 
-/***/ 8113:
+/***/ 1478:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
 
@@ -32036,11 +32063,12 @@ __nccwpck_require__.d(domutils_dist_namespaceObject, {
   uniqueSort: () => (helpers_uniqueSort)
 });
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/d3-cloud@2.0.0/node_modules/d3-cloud/src/sprite.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/d3-cloud@2.0.1/node_modules/d3-cloud/src/sprite.js
 const RADIANS = Math.PI / 180;
 const SCRATCH_WIDTH = 1 << 11;
 const SCRATCH_HEIGHT = 1 << 11;
-const IMAGE_SLACK = 4;
+// Four consecutive anchors cover every offset of the rectangular 4px grid.
+const SEARCH_SLACK = 4;
 const CREATE = Symbol("CloudSprite");
 
 // The mask and geometry used for placement, keyed by each sprite this module
@@ -32051,9 +32079,8 @@ const CREATE = Symbol("CloudSprite");
 // Mask data is row-major, with the leftmost pixel in the most significant
 // bit of each 32-bit word; words is the padded row stride in words. Geometry
 // is in pixels relative to the placement origin, with inclusive x0/y0 and
-// exclusive x1/y1. The envelope uses the same coordinates but may extend past
-// the ink: it limits searches to positions adjoining the cloud, while the
-// mask itself controls pixel collisions, fixed-box containment, and bounds.
+// exclusive x1/y1. The envelope extends past the ink to allow searches beside
+// the cloud. The mask controls collisions, fixed-box containment, and bounds.
 const MASKS = new WeakMap();
 
 // Context and clearing state for each scratch canvas, shared by every layout
@@ -32330,14 +32357,13 @@ function rasterizeTextSprite(sprite, font, state) {
   }
 
   const raster = extractSpritePixels(pixels, rasterWidth, rasterHeight, alphaBounds);
-  // Rectangle checks against the cloud use the measured raster width,
-  // centered on the origin and widened only to contain the ink.
+  // Keep the measured width and allow clearance on both sides of the ink.
   const left = -(envelopeWidth >> 1);
   raster.envelope = {
-    x0: Math.min(raster.x0, left),
-    y0: raster.y0,
-    x1: Math.max(raster.x1, left + envelopeWidth),
-    y1: raster.y1
+    x0: Math.min(raster.x0 - SEARCH_SLACK, left),
+    y0: raster.y0 - SEARCH_SLACK,
+    x1: Math.max(raster.x1 + SEARCH_SLACK, left + envelopeWidth),
+    y1: raster.y1 + SEARCH_SLACK
   };
   return raster;
 }
@@ -32419,10 +32445,10 @@ function rasterizeImageSprite(sprite, state) {
   // Opaque image masks get a small envelope on every side, so they can be
   // placed beside the cloud without their pixels overlapping it.
   raster.envelope = {
-    x0: raster.x0 - IMAGE_SLACK,
-    y0: raster.y0 - IMAGE_SLACK,
-    x1: raster.x1 + IMAGE_SLACK,
-    y1: raster.y1 + IMAGE_SLACK
+    x0: raster.x0 - SEARCH_SLACK,
+    y0: raster.y0 - SEARCH_SLACK,
+    x1: raster.x1 + SEARCH_SLACK,
+    y1: raster.y1 + SEARCH_SLACK
   };
   return raster;
 }
@@ -32563,7 +32589,7 @@ function isImageSource(source) {
     );
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/d3-cloud@2.0.0/node_modules/d3-cloud/src/layout.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/d3-cloud@2.0.1/node_modules/d3-cloud/src/layout.js
 // Word cloud layout by Jason Davies, https://www.jasondavies.com/wordcloud/
 // Algorithm due to Jonathan Feinberg, https://s3.amazonaws.com/static.mrfeinberg.com/bv_ch03.pdf
 
@@ -40485,7 +40511,7 @@ function falseFunc() {
     return false;
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/css-what@8.0.0/node_modules/css-what/dist/types.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/css-what@8.1.0/node_modules/css-what/dist/types.js
 /** Discriminants for selector token kinds. */
 var SelectorType;
 (function (SelectorType) {
@@ -40527,10 +40553,11 @@ var AttributeAction;
     AttributeAction["Not"] = "not";
     AttributeAction["Start"] = "start";
 })(AttributeAction || (AttributeAction = {}));
+//# sourceMappingURL=types.js.map
+;// CONCATENATED MODULE: ./node_modules/.pnpm/css-what@8.1.0/node_modules/css-what/dist/parse.js
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/css-what@8.0.0/node_modules/css-what/dist/parse.js
-
-const reName = /^[^#\\]?(?:\\(?:[\da-f]{1,6}\s?|.)|[\w\u00B0-\uFFFF-])+/;
+// eslint-disable-next-line unicorn/prefer-unicode-code-point-escapes -- regex has no `u` flag; code-point escapes would require it and alter matching semantics
+const reName = /^[^#\\{}@(]?(?:\\(?:[\da-f]{1,6}\s?|.)|[\w\u00B0-\uFFFF-])+/;
 const reEscape = /\\([\da-f]{1,6}\s?|(\s)|.)/gi;
 var CharCode;
 (function (CharCode) {
@@ -40621,26 +40648,29 @@ function isTraversal(selector) {
     }
 }
 const stripQuotesFromPseudos = new Set(["contains", "icontains"]);
-// Unescape function taken from https://github.com/jquery/sizzle/blob/master/src/sizzle.js#L152
 function funescape(_, escaped, escapedWhitespace) {
-    const high = Number.parseInt(escaped, 16) - 0x1_00_00;
-    // NaN means non-codepoint
-    return Number.isNaN(high) || escapedWhitespace
-        ? escaped
-        : high < 0
-            ? // BMP codepoint
-                String.fromCharCode(high + 0x1_00_00)
-            : // Supplemental Plane codepoint (surrogate pair)
-                String.fromCharCode((high >> 10) | 0xd8_00, (high & 0x3_ff) | 0xdc_00);
+    const codePoint = Number.parseInt(escaped, 16);
+    // NaN means non-codepoint (e.g., \X where X is not hex)
+    if (Number.isNaN(codePoint) || escapedWhitespace) {
+        return escaped;
+    }
+    // Per CSS spec: U+0000 and out-of-range values → U+FFFD
+    if (codePoint === 0 || codePoint > 0x10_ff_ff) {
+        return "\u{FFFD}";
+    }
+    return String.fromCodePoint(codePoint);
 }
 function unescapeCSS(cssString) {
+    // eslint-disable-next-line unicorn/no-unsafe-string-replacement -- replacement is a function, not a string with `$` patterns; this is safe
     return cssString.replace(reEscape, funescape);
 }
 function isQuote(c) {
     return c === CharCode.SingleQuote || c === CharCode.DoubleQuote;
 }
 function parse_isWhitespace(c) {
-    return (c === CharCode.Space ||
+    return (
+    // eslint-disable-next-line unicorn/prefer-includes-over-repeated-comparisons -- hot-path parser predicate; `.includes()` allocates an array per call
+    c === CharCode.Space ||
         c === CharCode.Tab ||
         c === CharCode.NewLine ||
         c === CharCode.FormFeed ||
@@ -40655,7 +40685,7 @@ function parse_isWhitespace(c) {
  */
 function parse_parse(selector) {
     const subselects = [];
-    const endIndex = parseSelector(subselects, `${selector}`, 0);
+    const endIndex = parseSelector(subselects, selector, 0);
     if (endIndex < selector.length) {
         throw new Error(`Unmatched selector: ${selector.slice(endIndex)}`);
     }
@@ -40687,10 +40717,12 @@ function parseSelector(subselects, selector, selectorIndex) {
                 case CharCode.BackSlash: {
                     // Skip next character
                     selectorIndex += 1;
+                    // eslint-disable-next-line unicorn/no-break-in-nested-loop
                     break;
                 }
                 case CharCode.LeftParenthesis: {
                     counter += 1;
+                    // eslint-disable-next-line unicorn/no-break-in-nested-loop
                     break;
                 }
                 case CharCode.RightParenthesis: {
@@ -40698,6 +40730,7 @@ function parseSelector(subselects, selector, selectorIndex) {
                     if (counter === 0) {
                         return unescapeCSS(selector.slice(start, selectorIndex++));
                     }
+                    // eslint-disable-next-line unicorn/no-break-in-nested-loop
                     break;
                 }
             }
@@ -40749,6 +40782,8 @@ function parseSelector(subselects, selector, selectorIndex) {
     if (selector.length === selectorIndex) {
         return selectorIndex;
     }
+    // Enclosing selectors of the nested pseudos (eg. `:is(…)`) being parsed.
+    const stack = [];
     loop: while (selectorIndex < selector.length) {
         const firstChar = selector.charCodeAt(selectorIndex);
         switch (firstChar) {
@@ -40764,36 +40799,43 @@ function parseSelector(subselects, selector, selectorIndex) {
                     tokens.push({ type: SelectorType.Descendant });
                 }
                 stripWhitespace(1);
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 break;
             }
             // Traversals
             case CharCode.GreaterThan: {
                 addTraversal(SelectorType.Child);
                 stripWhitespace(1);
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 break;
             }
             case CharCode.LessThan: {
                 addTraversal(SelectorType.Parent);
                 stripWhitespace(1);
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 break;
             }
             case CharCode.Tilde: {
                 addTraversal(SelectorType.Sibling);
                 stripWhitespace(1);
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 break;
             }
             case CharCode.Plus: {
                 addTraversal(SelectorType.Adjacent);
                 stripWhitespace(1);
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 break;
             }
             // Special attribute selectors: .class, #id
             case CharCode.Period: {
                 addSpecialAttribute("class", AttributeAction.Element);
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 break;
             }
             case CharCode.Hash: {
                 addSpecialAttribute("id", AttributeAction.Equals);
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 break;
             }
             case CharCode.LeftSquareBracket: {
@@ -40817,6 +40859,10 @@ function parseSelector(subselects, selector, selectorIndex) {
                         namespace = name;
                         name = getName(1);
                     }
+                }
+                // Support unescaped colons in attribute names (e.g., xml:lang)
+                while (selector.charCodeAt(selectorIndex) === CharCode.Colon) {
+                    name += `:${getName(1)}`;
                 }
                 stripWhitespace(0);
                 // Determine comparison operation
@@ -40879,11 +40925,13 @@ function parseSelector(subselects, selector, selectorIndex) {
                         case CharCode.LowerI: {
                             ignoreCase = true;
                             stripWhitespace(1);
+                            // eslint-disable-next-line unicorn/no-break-in-nested-loop
                             break;
                         }
                         case CharCode.LowerS: {
                             ignoreCase = false;
                             stripWhitespace(1);
+                            // eslint-disable-next-line unicorn/no-break-in-nested-loop
                             break;
                         }
                     }
@@ -40902,6 +40950,7 @@ function parseSelector(subselects, selector, selectorIndex) {
                     ignoreCase,
                 };
                 tokens.push(attributeSelector);
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 break;
             }
             case CharCode.Colon: {
@@ -40914,6 +40963,7 @@ function parseSelector(subselects, selector, selectorIndex) {
                             ? readValueWithParenthesis()
                             : null,
                     });
+                    // eslint-disable-next-line unicorn/no-break-in-nested-loop
                     break;
                 }
                 const name = getName(1).toLowerCase();
@@ -40923,6 +40973,7 @@ function parseSelector(subselects, selector, selectorIndex) {
                         name,
                         data: null,
                     });
+                    // eslint-disable-next-line unicorn/no-break-in-nested-loop
                     break;
                 }
                 let data = null;
@@ -40933,12 +40984,10 @@ function parseSelector(subselects, selector, selectorIndex) {
                             throw new Error(`Pseudo-selector ${name} cannot be quoted`);
                         }
                         data = [];
-                        selectorIndex = parseSelector(data, selector, selectorIndex + 1);
-                        if (selector.charCodeAt(selectorIndex) !==
-                            CharCode.RightParenthesis) {
+                        stripWhitespace(1);
+                        if (selectorIndex === selector.length) {
                             throw new Error(`Missing closing parenthesis in :${name} (${selector})`);
                         }
-                        selectorIndex += 1;
                     }
                     else {
                         data = readValueWithParenthesis();
@@ -40953,12 +41002,19 @@ function parseSelector(subselects, selector, selectorIndex) {
                     }
                 }
                 tokens.push({ type: SelectorType.Pseudo, name, data });
+                if (Array.isArray(data)) {
+                    stack.push({ subselects, tokens, name });
+                    subselects = data;
+                    tokens = [];
+                }
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 break;
             }
             case CharCode.Comma: {
                 finalizeSubselector();
                 tokens = [];
                 stripWhitespace(1);
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 break;
             }
             default: {
@@ -40972,6 +41028,7 @@ function parseSelector(subselects, selector, selectorIndex) {
                     if (tokens.length === 0) {
                         stripWhitespace(0);
                     }
+                    // eslint-disable-next-line unicorn/no-break-in-nested-loop
                     break;
                 }
                 let namespace = null;
@@ -40985,11 +41042,22 @@ function parseSelector(subselects, selector, selectorIndex) {
                     if (selector.charCodeAt(selectorIndex + 1) === CharCode.Pipe) {
                         addTraversal(SelectorType.ColumnCombinator);
                         stripWhitespace(2);
+                        // eslint-disable-next-line unicorn/no-break-in-nested-loop
                         break;
                     }
                 }
                 else if (reName.test(selector.slice(selectorIndex))) {
                     name = getName(0);
+                }
+                else if (stack.length > 0 &&
+                    firstChar === CharCode.RightParenthesis) {
+                    // The nested selectors end here, continue with the outer one.
+                    finalizeSubselector();
+                    ({ subselects, tokens } = stack[stack.length - 1]);
+                    stack.pop();
+                    selectorIndex += 1;
+                    // eslint-disable-next-line unicorn/no-break-in-nested-loop
+                    break;
                 }
                 else {
                     break loop;
@@ -41013,9 +41081,12 @@ function parseSelector(subselects, selector, selectorIndex) {
         }
     }
     finalizeSubselector();
+    if (stack.length > 0) {
+        throw new Error(`Missing closing parenthesis in :${stack[stack.length - 1].name} (${selector})`);
+    }
     return selectorIndex;
 }
-
+//# sourceMappingURL=parse.js.map
 ;// CONCATENATED MODULE: ./node_modules/.pnpm/domelementtype@3.0.0/node_modules/domelementtype/dist/index.js
 /** Types of elements found in htmlparser2's DOM */
 var dist_ElementType;
@@ -46560,7 +46631,7 @@ class HTMLBodyElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/cssomnom@0.1.11/node_modules/cssomnom/dist/CSSStyleDeclaration-CTvlGElf.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/cssomnom@0.1.12/node_modules/cssomnom/dist/CSSStyleDeclaration-D6HTs6vj.js
 // @ts-nocheck
 // src/data/gen/property-list.ts
 /**
@@ -48663,7 +48734,11 @@ function tryExpandCssWide(filtered, longhands, extraKeywords) {
 	return null;
 }
 function checkUniformCssWide(serializedVals, checkVar = false) {
-	if (serializedVals.some((v) => CSS_WIDE_KEYWORDS$2.has(v.toLowerCase()) || checkVar && v.toLowerCase().startsWith("var("))) return serializedVals.every((v) => v.toLowerCase() === serializedVals[0].toLowerCase()) ? serializedVals[0] : null;
+	if (serializedVals.some((v) => CSS_WIDE_KEYWORDS$2.has(v.toLowerCase()) || checkVar && v.toLowerCase().startsWith("var("))) {
+		const firstLower = serializedVals[0].toLowerCase();
+		if (!serializedVals.every((v) => v.toLowerCase() === firstLower)) return null;
+		return CSS_WIDE_KEYWORDS$2.has(firstLower) ? firstLower : serializedVals[0];
+	}
 }
 function expandFourSides(data) {
 	const s0 = [data[0]];
@@ -48976,6 +49051,17 @@ function contractBackground(longhands) {
 	const clip = longhands["background-clip"];
 	const color = longhands["background-color"];
 	if (!image || !position || !size || !repeat || !attachment || !origin || !clip || !color) return null;
+	const wide = checkUniformCssWide([
+		image,
+		position,
+		size,
+		repeat,
+		attachment,
+		origin,
+		clip,
+		color
+	].map((v) => serialize(v).trim()));
+	if (wide !== void 0) return wide;
 	const imageLayers = splitTokensByComma(image);
 	const positionLayers = splitTokensByComma(position);
 	const sizeLayers = splitTokensByComma(size);
@@ -49556,7 +49642,6 @@ const FONT_OTHER_VARIANTS = [
 ];
 function contractFont(values) {
 	for (const lh of FONT_PRIMARY_LONGHANDS) if (!values[lh]) return null;
-	for (const lh of FONT_OTHER_VARIANTS) if (values[lh] && serialize(values[lh]).trim().toLowerCase() !== "normal") return null;
 	const sStyle = serialize(values["font-style"]).trim();
 	const sCaps = serialize(values["font-variant-caps"]).trim();
 	const sWeight = serialize(values["font-weight"]).trim();
@@ -49571,9 +49656,11 @@ function contractFont(values) {
 		sStretch,
 		sSize,
 		sLineHeight,
-		sFamily
+		sFamily,
+		...FONT_OTHER_VARIANTS.map((lh) => values[lh] ? serialize(values[lh]).trim() : sStyle)
 	]);
 	if (wide !== void 0) return wide;
+	for (const lh of FONT_OTHER_VARIANTS) if (values[lh] && serialize(values[lh]).trim().toLowerCase() !== "normal") return null;
 	if (!sSize || !sFamily) return null;
 	const parts = [];
 	if (sStyle.toLowerCase() !== "normal") parts.push(sStyle);
@@ -49809,6 +49896,8 @@ function contractLineClamp(values) {
 	const lines = values["max-lines"];
 	if (!lines) return null;
 	const sLines = serialize(lines).trim();
+	const wide = checkUniformCssWide([sLines, ...[values["block-ellipsis"], values["continue"]].filter(Boolean).map((v) => serialize(v).trim())]);
+	if (wide !== void 0) return wide;
 	return sLines.toLowerCase() === "none" ? "none" : sLines;
 }
 const BORDER_RADIUS_PHYSICAL = [
@@ -52655,13 +52744,13 @@ var AbstractTokenizer = class {
 * Tokenizes a CSS input string into an array of CSS Syntax Level 3 tokens (ending with an `EOF` token).
 */
 function tokenize(input, unicodeRangesAllowed = false, errors) {
-	const tokenizer = new CSSStyleDeclaration_CTvlGElf_Tokenizer(input);
+	const tokenizer = new CSSStyleDeclaration_D6HTs6vj_Tokenizer(input);
 	tokenizer.unicodeRangesAllowed = unicodeRangesAllowed;
 	const tokens = tokenizer.tokenize();
 	if (errors) errors.push(...tokenizer.errors);
 	return tokens;
 }
-var CSSStyleDeclaration_CTvlGElf_Tokenizer = class extends AbstractTokenizer {
+var CSSStyleDeclaration_D6HTs6vj_Tokenizer = class extends AbstractTokenizer {
 	input;
 	pos = 0;
 	constructor(input) {
@@ -53015,7 +53104,7 @@ var CSSStyleRule = class CSSStyleRule extends CSSGroupingRule {
 		super(rules, parseRuleInBlock);
 		this._selectorText = selectorText;
 		this._selectorAST = selectorAST;
-		this._style = new CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration(styleDeclarations);
+		this._style = new CSSStyleDeclaration_D6HTs6vj_CSSStyleDeclaration(styleDeclarations);
 		this._style._parentRule = this;
 		hideInternalFields(this);
 	}
@@ -53035,11 +53124,18 @@ var CSSStyleRule = class CSSStyleRule extends CSSGroupingRule {
 		const defaultNamespacePrefixes = /* @__PURE__ */ new Set();
 		const sheet = this.parentStyleSheet || (this.parentRule ? findParentStyleSheet(this.parentRule) : null);
 		if (sheet) {
-			const nsRules = Array.from(sheet.cssRules).filter((r) => r.type === 10);
-			const defaultNs = nsRules.find((ns) => ns.prefix === "");
-			if (defaultNs) {
-				hasDefaultNamespace = true;
-				for (const ns of nsRules) if (ns.namespaceURI === defaultNs.namespaceURI && ns.prefix !== "") defaultNamespacePrefixes.add(ns.prefix);
+			const nsRules = [];
+			for (const r of sheet._rules) {
+				if (isImportRule(r)) continue;
+				if (isNamespaceRule(r)) nsRules.push(r);
+				else break;
+			}
+			if (nsRules.length > 0) {
+				const defaultNs = nsRules.find((ns) => ns.prefix === "");
+				if (defaultNs) {
+					hasDefaultNamespace = true;
+					for (const ns of nsRules) if (ns.namespaceURI === defaultNs.namespaceURI && ns.prefix !== "") defaultNamespacePrefixes.add(ns.prefix);
+				}
 			}
 		}
 		return {
@@ -53056,7 +53152,12 @@ var CSSStyleRule = class CSSStyleRule extends CSSGroupingRule {
 	}
 	set selectorText(value) {
 		const sheet = this.parentStyleSheet || (this.parentRule ? findParentStyleSheet(this.parentRule) : null);
-		const declaredNamespaces = new Set(sheet ? Array.from(sheet.cssRules).filter((r) => r.type === 10).map((r) => r.prefix) : []);
+		const declaredNamespaces = /* @__PURE__ */ new Set();
+		if (sheet) for (const r of sheet._rules) {
+			if (isImportRule(r)) continue;
+			if (isNamespaceRule(r)) declaredNamespaces.add(r.prefix);
+			else break;
+		}
 		const nsContext = this._getNamespaceContext();
 		let isNested = false;
 		let allowRelative = false;
@@ -53510,7 +53611,7 @@ var CSSNestedDeclarations = class extends CSSRule {
 	/** @internal */ _style;
 	constructor(styleDeclarations) {
 		super();
-		this._style = new CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration(styleDeclarations);
+		this._style = new CSSStyleDeclaration_D6HTs6vj_CSSStyleDeclaration(styleDeclarations);
 		this._style._parentRule = this;
 		hideInternalFields(this);
 	}
@@ -54231,7 +54332,7 @@ function isCustomPropertyDeclaration(prelude) {
 * @note We recommend a more ergonomic entry point like `CSS.parseStylesheet` 
 * or `CSS.parseStylesheetSync` for standard usage.
 */
-var CSSStyleDeclaration_CTvlGElf_Parser = class Parser {
+var CSSStyleDeclaration_D6HTs6vj_Parser = class Parser {
 	tokens;
 	errors = [];
 	declaredNamespaces = /* @__PURE__ */ new Set();
@@ -54371,7 +54472,7 @@ var CSSStyleDeclaration_CTvlGElf_Parser = class Parser {
 		return rule;
 	}
 	parseStyleAttribute() {
-		return new CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration(this.consumeDeclarationsFromBlockContents(this.parseComponentValues()));
+		return new CSSStyleDeclaration_D6HTs6vj_CSSStyleDeclaration(this.consumeDeclarationsFromBlockContents(this.parseComponentValues()));
 	}
 	parseStyleSheetContents() {
 		return this.consumeListOfRules(true);
@@ -55252,7 +55353,7 @@ var CSSStyleDeclaration_CTvlGElf_Parser = class Parser {
 	}
 };
 function parseRuleInBlockText(text, nested = true, inScope = false) {
-	const parser = new CSSStyleDeclaration_CTvlGElf_Parser(tokenize(`{ ${text} }`));
+	const parser = new CSSStyleDeclaration_D6HTs6vj_Parser(tokenize(`{ ${text} }`));
 	if (inScope) parser.scopeContextDepth = 1;
 	const block = parser.consumeBlock(parser.consumeToken());
 	const contents = parser.consumeBlockContents(new ArrayComponentValueStream(block.value), inScope ? true : nested, inScope ? false : nested, inScope);
@@ -55292,7 +55393,7 @@ function validateDeclarationValue(values, isTopLevel = true, isCustomProperty = 
 * or `CSS.parseRuleSync` for standard usage.
 */
 function parseRule(text) {
-	return CSSStyleDeclaration_CTvlGElf_Parser.parseRuleText(text);
+	return CSSStyleDeclaration_D6HTs6vj_Parser.parseRuleText(text);
 }
 /**
 * Parses a stylesheet from a string.
@@ -55301,7 +55402,7 @@ function parseRule(text) {
 * or `CSS.parseStylesheetSync` for standard usage.
 */
 function parseStyleSheet(text) {
-	return CSSStyleDeclaration_CTvlGElf_Parser.parseStyleSheetText(text);
+	return CSSStyleDeclaration_D6HTs6vj_Parser.parseStyleSheetText(text);
 }
 function parseRuleInBlock(text, nested = true) {
 	return parseRuleInBlockText(text, nested);
@@ -55414,22 +55515,22 @@ function isValidUnicodeRangeValue(values) {
 	return assembleUnicodeRanges(values) !== null;
 }
 function parseStyleAttribute(tokens) {
-	return new CSSStyleDeclaration_CTvlGElf_Parser(tokens).parseStyleAttribute();
+	return new CSSStyleDeclaration_D6HTs6vj_Parser(tokens).parseStyleAttribute();
 }
 function consumeRule(tokens) {
-	return new CSSStyleDeclaration_CTvlGElf_Parser(tokens).consumeRule();
+	return new CSSStyleDeclaration_D6HTs6vj_Parser(tokens).consumeRule();
 }
 function consumeListOfRules(tokens, topLevel, options) {
-	return new CSSStyleDeclaration_CTvlGElf_Parser(tokens, options).consumeListOfRules(topLevel);
+	return new CSSStyleDeclaration_D6HTs6vj_Parser(tokens, options).consumeListOfRules(topLevel);
 }
 function parseComponentValues(tokens, errors) {
-	const p = new CSSStyleDeclaration_CTvlGElf_Parser(tokens);
+	const p = new CSSStyleDeclaration_D6HTs6vj_Parser(tokens);
 	const res = p.parseComponentValues();
 	if (errors) errors.push(...p.errors);
 	return res;
 }
-CSSStyleDeclaration_CTvlGElf_Parser.parseSelector;
-const parseSelectorAST = CSSStyleDeclaration_CTvlGElf_Parser.parseSelectorAST;
+CSSStyleDeclaration_D6HTs6vj_Parser.parseSelector;
+const parseSelectorAST = CSSStyleDeclaration_D6HTs6vj_Parser.parseSelectorAST;
 function validateCustomPropertyValue(values) {
 	return validateDeclarationValue(values, true, true);
 }
@@ -55437,8 +55538,8 @@ function validateCustomPropertyValue(values) {
 * Parses a CSS stylesheet string into a standard `CSSStyleSheet` instance,
 * populating 1-based `rule.location` offsets on all parsed rules.
 */
-function CSSStyleDeclaration_CTvlGElf_parse(css, options) {
-	return new CSSStyleDeclaration_CTvlGElf_Parser(tokenize(css), {
+function CSSStyleDeclaration_D6HTs6vj_parse(css, options) {
+	return new CSSStyleDeclaration_D6HTs6vj_Parser(tokenize(css), {
 		source: css,
 		...options
 	}).parseStyleSheet();
@@ -55467,8 +55568,13 @@ CSSGroupingRule._parser = {
 */
 const CSS_WIDE_KEYWORDS = /* @__PURE__ */ new Set("inherit,initial,unset,revert,revert-layer".split(","));
 const LOGICAL_SHORTHANDS = /* @__PURE__ */ new Set("margin,padding,inset,scroll-margin,scroll-padding,border-width,border-style,border-color".split(","));
+const proxyToTarget = /* @__PURE__ */ new WeakMap();
+/** @internal */
+function unwrapStyle(style) {
+	return proxyToTarget.get(style) ?? style;
+}
 function createStyleProxy(target) {
-	return new Proxy(target, {
+	const proxy = new Proxy(target, {
 		get(t, prop) {
 			if (typeof prop === "string") {
 				if (!isNaN(Number(prop))) {
@@ -55478,12 +55584,7 @@ function createStyleProxy(target) {
 				}
 				if (prop in t && (typeof t[prop] !== "undefined" || prop.startsWith("_"))) return t[prop];
 				if (prop.startsWith("--")) return t._allowCustomProperties ? t.getPropertyValue(prop) : void 0;
-				const isCustomProp = prop.startsWith("--");
-				let cssProp = prop;
-				if (!isCustomProp) {
-					if (prop === "cssFloat") cssProp = "float";
-					else cssProp = camelToDashed(prop);
-				}
+				const cssProp = prop === "cssFloat" ? "float" : camelToDashed(prop);
 				if (t._isPropertySupported(cssProp)) return t.getPropertyValue(cssProp);
 			}
 			return t[prop];
@@ -55521,7 +55622,7 @@ function createStyleProxy(target) {
 				const dashed = camelToDashed(prop);
 				if (t._isPropertySupported(dashed)) return true;
 				if (prop in SHORTHANDS) return true;
-				for (const s of Object.values(SHORTHANDS)) if (s.longhands.includes(prop)) return true;
+				if (prop in LONGHAND_TO_SHORTHAND) return true;
 			}
 			return Reflect.has(t, prop);
 		},
@@ -55543,8 +55644,10 @@ function createStyleProxy(target) {
 			} : void 0;
 		}
 	});
+	proxyToTarget.set(proxy, target);
+	return proxy;
 }
-var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStyleProperties {
+var CSSStyleDeclaration_D6HTs6vj_CSSStyleDeclaration = class extends CSSStyleProperties {
 	/** @internal */ _declarations;
 	/** @internal */ _rawDeclarations;
 	/** @internal */ _declMap;
@@ -55572,6 +55675,10 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 	get _allowImportant() {
 		return true;
 	}
+	/** @internal */
+	get _useDirectDeclMap() {
+		return true;
+	}
 	constructor(parentRuleOrDeclarations, onChangeOrReadonly) {
 		super();
 		this._declarations = [];
@@ -55587,57 +55694,54 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 			this._readonly = typeof onChangeOrReadonly === "boolean" ? onChangeOrReadonly : false;
 			if (typeof onChangeOrReadonly === "function") this._onChange = onChangeOrReadonly;
 		}
-		const addDeclarationRecursive = (decl, isTopLevel = false) => {
-			if (decl.name === "--") return;
-			if (decl.important && !this._allowImportant) return;
-			const normalizedName = decl.name.startsWith("--") ? decl.name : decl.name.toLowerCase();
-			if (normalizedName.startsWith("--") && !this._allowCustomProperties) return;
-			if (this._filterDeclarationsInConstructor && !normalizedName.startsWith("--") && !this._isPropertySupported(normalizedName)) return;
-			decl.name = normalizedName;
-			if (isTopLevel) this._rawDeclarations.push(decl);
-			const shorthand = SHORTHANDS[decl.name];
-			if (shorthand) {
-				if (!(serialize(decl.value).includes("var(") || serialize(decl.value).includes("env("))) {
-					const expanded = shorthand.expand(decl.value);
-					if (expanded) {
-						for (const [lh, val] of Object.entries(expanded)) addDeclarationRecursive({
-							type: "declaration",
-							name: lh,
-							value: val,
-							important: decl.important,
-							fromAll: decl.name === "all" || decl.fromAll
-						});
-						return;
-					}
+		for (const d of declarations) this._ingestDeclaration(d, this._filterDeclarationsInConstructor, true);
+		return createStyleProxy(this);
+	}
+	_ingestDeclaration(decl, filterSupported, isTopLevel) {
+		if (decl.name === "--") return;
+		if (decl.important && !this._allowImportant) return;
+		const normalizedName = decl.name.startsWith("--") ? decl.name : decl.name.toLowerCase();
+		if (normalizedName.startsWith("--") && !this._allowCustomProperties) return;
+		if (filterSupported && !normalizedName.startsWith("--") && !this._isPropertySupported(normalizedName)) return;
+		decl.name = normalizedName;
+		if (isTopLevel) this._rawDeclarations.push(decl);
+		const shorthand = SHORTHANDS[decl.name];
+		if (shorthand) {
+			const ser = serialize(decl.value);
+			if (!(ser.includes("var(") || ser.includes("env("))) {
+				const expanded = shorthand.expand(decl.value);
+				if (expanded) {
+					for (const [lh, val] of Object.entries(expanded)) this._ingestDeclaration({
+						type: "declaration",
+						name: lh,
+						value: val,
+						important: decl.important,
+						fromAll: decl.name === "all" || decl.fromAll
+					}, filterSupported, false);
+					return;
 				}
 			}
-			this._addDeclaration(decl);
-		};
-		for (const d of declarations) addDeclarationRecursive(d, true);
-		return createStyleProxy(this);
+		}
+		this._addDeclaration(decl);
 	}
 	_addDeclaration(d) {
 		const shorthand = SHORTHANDS[d.name];
-		if (shorthand) {
-			for (const lh of shorthand.longhands) if (this._declMap.has(lh)) {
-				const existing = this._declMap.get(lh);
-				if (existing.important && !d.important) continue;
+		if (shorthand) for (const lh of shorthand.longhands) {
+			const existing = this._declMap.get(lh);
+			if (existing && (!existing.important || d.important)) {
 				const index = this._declarations.indexOf(existing);
 				if (index !== -1) this._declarations.splice(index, 1);
 				this._declMap.delete(lh);
 			}
 		}
-		if (this._declMap.has(d.name)) {
-			const existing = this._declMap.get(d.name);
+		const existing = this._declMap.get(d.name);
+		if (existing) {
 			if (existing.important && !d.important) return;
 			const index = this._declarations.indexOf(existing);
 			if (index !== -1) this._declarations.splice(index, 1);
-			this._declarations.push(d);
-			this._declMap.set(d.name, d);
-		} else {
-			this._declarations.push(d);
-			this._declMap.set(d.name, d);
 		}
+		this._declarations.push(d);
+		this._declMap.set(d.name, d);
 	}
 	get length() {
 		return this._declarations.length;
@@ -55647,60 +55751,51 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 	}
 	/** @internal */
 	_getLonghandForContraction(lh) {
-		const decl = this._getWinningDeclaration(lh);
+		const decl = unwrapStyle(this)._getWinningDeclaration(lh);
 		if (decl && decl.value.length > 0) return {
 			value: decl.value,
 			important: decl.important
 		};
 		return null;
 	}
+	_serializeDirectShorthand(property, shorthand) {
+		const directDecl = this._getWinningDeclaration(property);
+		if (directDecl) {
+			const directIdx = this._declarations.indexOf(directDecl);
+			const allLonghands = getShorthandAllLonghands(shorthand);
+			if (this._declarations.some((d, idx) => {
+				if (!allLonghands.includes(d.name)) return false;
+				if (d.important && !directDecl.important) return true;
+				if (d.important === directDecl.important && idx > directIdx) return true;
+				return false;
+			})) return "";
+			return serialize(directDecl.value).trim();
+		}
+		return "";
+	}
 	getPropertyValue(property) {
+		const self = unwrapStyle(this);
 		if (!property.startsWith("--")) property = property.toLowerCase();
 		else if (!isValidDashedIdent(property)) return "";
-		const shorthandLonghands = SHORTHANDS[property]?.longhands || SHORTHANDS_DATA[property];
-		if (shorthandLonghands && shorthandLonghands.length > 0) {
-			let allCssWide = null;
-			let allMatch = true;
-			let firstPrio = null;
-			let allSamePriority = true;
-			for (const lh of shorthandLonghands) {
-				const val = this.getPropertyValue(lh);
-				if (!val) {
-					allMatch = false;
-					break;
-				}
-				const prio = this.getPropertyPriority(lh);
-				if (firstPrio === null) firstPrio = prio;
-				else if (firstPrio !== prio) allSamePriority = false;
-				const trimmed = val.trim().toLowerCase();
-				if ([
-					"initial",
-					"inherit",
-					"unset",
-					"revert",
-					"revert-layer"
-				].includes(trimmed)) {
-					if (allCssWide === null) allCssWide = trimmed;
-					else if (allCssWide !== trimmed) {
-						allMatch = false;
-						break;
-					}
-				} else {
-					allMatch = false;
-					break;
-				}
-			}
-			if (allMatch && allCssWide && allSamePriority) return allCssWide;
-		}
+		const map = self._useDirectDeclMap ? self._declMap : null;
 		const shorthand = SHORTHANDS[property];
 		if (shorthand) {
+			if (map && !map.has("all")) {
+				const hasSubLonghands = (lh) => map.has(lh) || lh in SHORTHANDS && SHORTHANDS[lh].longhands.every((sub) => map.has(sub));
+				let canContract = shorthand.longhands.every(hasSubLonghands);
+				if (!canContract && shorthand.logicalLonghands) canContract = shorthand.logicalLonghands.every((lh) => map.has(lh));
+				if (!canContract) {
+					if (!map.has(property)) return "";
+					return self._serializeDirectShorthand(property, shorthand);
+				}
+			}
 			const longhandValues = {};
 			let anySet = false;
 			let important = null;
 			let consistentImportant = true;
 			const allLonghandsToCheck = getShorthandAllLonghands(shorthand);
 			for (const lh of allLonghandsToCheck) {
-				const item = this._getLonghandForContraction(lh);
+				const item = self._getLonghandForContraction(lh);
 				if (item && item.value.length > 0) {
 					anySet = true;
 					longhandValues[lh] = item.value;
@@ -55710,26 +55805,32 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 				}
 			}
 			if (anySet && consistentImportant) {
-				const wm = this.getPropertyValue("writing-mode") || "horizontal-tb";
-				const dir = this.getPropertyValue("direction") || "ltr";
-				const physicalToLogicalSet = /* @__PURE__ */ new Map();
-				for (const lh of Object.keys(longhandValues)) {
-					const physicalProp = resolveLogicalProperty(lh, wm, dir);
-					const decl = this._getWinningDeclaration(lh);
-					if (physicalToLogicalSet.has(physicalProp)) {
-						const other = physicalToLogicalSet.get(physicalProp);
-						if (!(decl?.name === "all" || decl?.fromAll || other.decl?.name === "all" || other.decl?.fromAll)) {
-							if (serialize(longhandValues[lh]).trim() !== serialize(longhandValues[other.lh]).trim()) return "";
+				const lhKeys = Object.keys(longhandValues);
+				const hasLogicalKey = lhKeys.some((lh) => lh in LOGICAL_MAPPING);
+				let wm = "horizontal-tb";
+				let dir = "ltr";
+				if (hasLogicalKey) {
+					wm = self.getPropertyValue("writing-mode") || "horizontal-tb";
+					dir = self.getPropertyValue("direction") || "ltr";
+					const physicalToLogicalSet = /* @__PURE__ */ new Map();
+					for (const lh of lhKeys) {
+						const physicalProp = resolveLogicalProperty(lh, wm, dir);
+						const decl = self._getWinningDeclaration(lh);
+						if (physicalToLogicalSet.has(physicalProp)) {
+							const other = physicalToLogicalSet.get(physicalProp);
+							if (!(decl?.name === "all" || decl?.fromAll || other.decl?.name === "all" || other.decl?.fromAll)) {
+								if (serialize(longhandValues[lh]).trim() !== serialize(longhandValues[other.lh]).trim()) return "";
+							}
 						}
+						if (decl && decl.name !== "all" && !decl.fromAll) physicalToLogicalSet.set(physicalProp, {
+							lh,
+							decl
+						});
+						else if (!physicalToLogicalSet.has(physicalProp)) physicalToLogicalSet.set(physicalProp, {
+							lh,
+							decl
+						});
 					}
-					if (decl && decl.name !== "all" && !decl.fromAll) physicalToLogicalSet.set(physicalProp, {
-						lh,
-						decl
-					});
-					else if (!physicalToLogicalSet.has(physicalProp)) physicalToLogicalSet.set(physicalProp, {
-						lh,
-						decl
-					});
 				}
 				const valuesForContractor = {};
 				let anyLogical = false;
@@ -55738,7 +55839,7 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 					const val = longhandValues[lh];
 					if (val) {
 						valuesForContractor[lh] = val;
-						if (resolveLogicalProperty(lh, wm, dir) !== lh) anyLogical = true;
+						if (hasLogicalKey && resolveLogicalProperty(lh, wm, dir) !== lh) anyLogical = true;
 						if (shorthand.logicalLonghands?.includes(lh)) anyLogical = true;
 					}
 				}
@@ -55754,21 +55855,43 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 					return res || "";
 				}
 			}
-			const directDecl = this._getWinningDeclaration(property);
-			if (directDecl) {
-				const directIdx = this._declarations.indexOf(directDecl);
-				const allLonghands = getShorthandAllLonghands(shorthand);
-				if (this._declarations.some((d, idx) => {
-					if (!allLonghands.includes(d.name)) return false;
-					if (d.important && !directDecl.important) return true;
-					if (d.important === directDecl.important && idx > directIdx) return true;
-					return false;
-				})) return "";
-				return serialize(directDecl.value).trim();
+			return self._serializeDirectShorthand(property, shorthand);
+		} else if (property in SHORTHANDS_DATA) {
+			const shorthandLonghands = SHORTHANDS_DATA[property];
+			if (shorthandLonghands && shorthandLonghands.length > 0) {
+				let allCssWide = null;
+				let allMatch = true;
+				let firstPrio = null;
+				let allSamePriority = true;
+				for (const lh of shorthandLonghands) {
+					if (map && !map.has("all") && !map.has(lh) && !(lh in SHORTHANDS) && !(lh in SHORTHANDS_DATA)) {
+						allMatch = false;
+						break;
+					}
+					const val = self.getPropertyValue(lh);
+					if (!val) {
+						allMatch = false;
+						break;
+					}
+					const trimmed = val.trim().toLowerCase();
+					if (CSS_WIDE_KEYWORDS.has(trimmed)) {
+						const prio = self.getPropertyPriority(lh);
+						if (firstPrio === null) firstPrio = prio;
+						else if (firstPrio !== prio) allSamePriority = false;
+						if (allCssWide === null) allCssWide = trimmed;
+						else if (allCssWide !== trimmed) {
+							allMatch = false;
+							break;
+						}
+					} else {
+						allMatch = false;
+						break;
+					}
+				}
+				if (allMatch && allCssWide && allSamePriority) return allCssWide;
 			}
-			return "";
 		}
-		const winner = this._getWinningDeclaration(property);
+		const winner = self._getWinningDeclaration(property);
 		if (winner) {
 			if (winner.name === "all") return serialize(winner.value);
 			const isCustom = winner.name.startsWith("--");
@@ -55786,47 +55909,45 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 	}
 	/** @internal */
 	_getExactWinningDeclaration(property) {
+		const self = unwrapStyle(this);
 		if (!property.startsWith("--")) property = property.toLowerCase();
-		const isCoveredByAll = !property.startsWith("--") && property !== "direction" && property !== "unicode-bidi" && property !== "all";
-		let winner = null;
-		for (let i = this._declarations.length - 1; i >= 0; i--) {
-			const d = this._declarations[i];
-			const isMatch = d.name === property;
-			const isAll = d.name === "all" && isCoveredByAll;
-			if (isMatch || isAll) {
-				if (!winner || d.important && !winner.important) {
-					winner = d;
-					if (winner.important) break;
-				}
-			}
-		}
-		return winner;
+		const exact = self._declMap.get(property);
+		const allDecl = !property.startsWith("--") && property !== "direction" && property !== "unicode-bidi" && property !== "all" ? self._declMap.get("all") : void 0;
+		if (!allDecl) return exact ?? null;
+		if (!exact) return allDecl;
+		if (exact.important !== allDecl.important) return exact.important ? exact : allDecl;
+		return self._declarations.indexOf(allDecl) > self._declarations.indexOf(exact) ? allDecl : exact;
 	}
 	/** @internal */
 	_getWinningDeclaration(property) {
-		const exact = this._getExactWinningDeclaration(property);
+		const self = unwrapStyle(this);
+		const exact = self._getExactWinningDeclaration(property);
+		if (!exact) return null;
 		const shorthands = LONGHAND_TO_SHORTHAND[property];
-		if (shorthands) for (const sh of shorthands) {
-			const shDecl = this._getExactWinningDeclaration(sh);
-			if (shDecl) {
-				if (shDecl.important && (!exact || !exact.important)) return null;
-				if (exact && !exact.important && !shDecl.important) {
-					if (this._declarations.indexOf(shDecl) > this._declarations.indexOf(exact)) return null;
+		if (shorthands && !exact.important) {
+			let exactIdx = -1;
+			for (const sh of shorthands) {
+				const shDecl = self._declMap.get(sh);
+				if (shDecl) {
+					if (shDecl.important) return null;
+					if (exactIdx === -1) exactIdx = self._declarations.indexOf(exact);
+					if (self._declarations.indexOf(shDecl) > exactIdx) return null;
 				}
 			}
 		}
 		return exact;
 	}
 	getPropertyPriority(property) {
+		const self = unwrapStyle(this);
 		if (!property.startsWith("--")) property = property.toLowerCase();
 		const shorthand = SHORTHANDS[property];
 		if (shorthand) {
-			if (this.getPropertyValue(property) === "") return "";
+			if (self.getPropertyValue(property) === "") return "";
 			const checkSet = (longhands) => {
 				let importantCount = 0;
 				const values = {};
 				for (const lh of longhands) {
-					const item = this._getLonghandForContraction(lh);
+					const item = self._getLonghandForContraction(lh);
 					if (item && item.value.length > 0) {
 						values[lh] = item.value;
 						if (item.important) importantCount++;
@@ -55837,27 +55958,19 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 					values
 				};
 			};
-			const primaryResult = checkSet(shorthand.longhands);
-			if (primaryResult.importantCount === shorthand.longhands.length && shorthand.longhands.length > 0) {
-				if (shorthand.contract(primaryResult.values)) return "important";
+			for (const set of [
+				shorthand.longhands,
+				shorthand.logicalLonghands,
+				shorthand.physicalLonghands
+			]) if (set && set.length > 0) {
+				const res = checkSet(set);
+				if (res.importantCount === set.length && shorthand.contract(res.values)) return "important";
 			}
-			if (shorthand.logicalLonghands) {
-				const logicalResult = checkSet(shorthand.logicalLonghands);
-				if (logicalResult.importantCount === shorthand.logicalLonghands.length && shorthand.logicalLonghands.length > 0) {
-					if (shorthand.contract(logicalResult.values)) return "important";
-				}
-			}
-			if (shorthand.physicalLonghands) {
-				const physicalResult = checkSet(shorthand.physicalLonghands);
-				if (physicalResult.importantCount === shorthand.physicalLonghands.length && shorthand.physicalLonghands.length > 0) {
-					if (shorthand.contract(physicalResult.values)) return "important";
-				}
-			}
-			const directDecl = this._getWinningDeclaration(property);
+			const directDecl = self._getWinningDeclaration(property);
 			if (directDecl && directDecl.important) return "important";
 			return "";
 		}
-		const winner = this._getWinningDeclaration(property);
+		const winner = self._getWinningDeclaration(property);
 		return winner && winner.important ? "important" : "";
 	}
 	setProperty(property, value, priority = "") {
@@ -55880,22 +55993,18 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 		}
 		if (value === void 0 && !property.startsWith("--") && !CUSTOM_IDENT_PROPERTIES.has(property)) return;
 		const valueStr = typeof value === "string" ? value : String(value);
-		if (property.startsWith("--")) {
-			if (!isValidDashedIdent(property)) return;
-			const tokens = tokenize(valueStr);
-			if (tokens.some((t) => t.type === "bad-string" || t.type === "bad-url")) return;
-			if (!validateCustomPropertyValue(parseComponentValues(tokens))) return;
-		}
 		const tokens = tokenize(valueStr, property === "unicode-range");
 		if (tokens.some((t) => t.type === "bad-string" || t.type === "bad-url")) return;
+		const compVals = parseComponentValues(tokens);
+		if (property.startsWith("--")) {
+			if (!isValidDashedIdent(property) || !validateCustomPropertyValue(compVals)) return;
+		} else {
+			if (!validateDeclarationValue(compVals)) return;
+			if (ParseHooks.validatePropertyValue && !ParseHooks.validatePropertyValue(property, valueStr, value)) return;
+		}
 		if (property === "all") {
 			this._declarations = this._declarations.filter((d) => d.name !== "all");
 			this._declMap.delete("all");
-		}
-		const compVals = parseComponentValues(tokens);
-		if (!property.startsWith("--")) {
-			if (!validateDeclarationValue(compVals)) return;
-			if (ParseHooks.validatePropertyValue && !ParseHooks.validatePropertyValue(property, valueStr, value)) return;
 		}
 		const shorthand = SHORTHANDS[property];
 		if (shorthand) {
@@ -55925,14 +56034,13 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 			else if (!shorthand.stub) return;
 		}
 		const existing = this._declMap.get(property);
-		const componentValues = parseComponentValues(tokens);
 		if (property === "unicode-range") {
-			const assembled = assembleUnicodeRanges(componentValues);
+			const assembled = assembleUnicodeRanges(compVals);
 			if (!assembled) return;
-			componentValues.splice(0, componentValues.length, ...assembled);
+			compVals.splice(0, compVals.length, ...assembled);
 		}
 		if (existing) {
-			existing.value = componentValues;
+			existing.value = compVals;
 			existing.important = isImportant;
 			existing.fromAll = fromAll;
 			if (property.startsWith("--")) existing.raw = valueStr ?? void 0;
@@ -55953,7 +56061,7 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 			const decl = {
 				type: "declaration",
 				name: property,
-				value: componentValues,
+				value: compVals,
 				important: isImportant,
 				fromAll: fromAll || void 0,
 				raw: property.startsWith("--") ? valueStr ?? void 0 : void 0
@@ -55966,7 +56074,7 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 			this._rawDeclarations.push({
 				type: "declaration",
 				name: property,
-				value: componentValues,
+				value: compVals,
 				important: isImportant,
 				raw: property.startsWith("--") ? valueStr ?? void 0 : void 0
 			});
@@ -55978,52 +56086,40 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 		if (!property.startsWith("--")) property = property.toLowerCase();
 		if (property === "all") {
 			const value = this.getPropertyValue("all");
-			let changed = false;
-			this._rawDeclarations = this._rawDeclarations.filter((d) => d.name === "direction" || d.name === "unicode-bidi" || d.name.startsWith("--"));
-			for (let i = this._declarations.length - 1; i >= 0; i--) {
-				const d = this._declarations[i];
-				if (d.name !== "direction" && d.name !== "unicode-bidi" && !d.name.startsWith("--")) {
-					this._declarations.splice(i, 1);
+			const isRetained = (name) => name === "direction" || name === "unicode-bidi" || name.startsWith("--");
+			const prevLen = this._declarations.length;
+			this._rawDeclarations = this._rawDeclarations.filter((d) => isRetained(d.name));
+			this._declarations = this._declarations.filter((d) => {
+				if (!isRetained(d.name)) {
 					this._declMap.delete(d.name);
-					changed = true;
+					return false;
 				}
-			}
-			if (changed) this._onChange?.();
+				return true;
+			});
+			if (this._declarations.length !== prevLen) this._onChange?.();
 			return value;
 		}
 		const shorthand = SHORTHANDS[property];
-		if (shorthand) {
-			const value = this.getPropertyValue(property);
-			const allLh = shorthand.logicalLonghands ? [...shorthand.longhands, ...shorthand.logicalLonghands] : shorthand.longhands;
-			this._rawDeclarations = this._rawDeclarations.filter((d) => d.name !== property && !allLh.includes(d.name));
-			let changed = false;
-			for (const lh of allLh) if (this._declMap.has(lh)) {
-				const index = this._declarations.findIndex((d) => d.name === lh);
-				if (index !== -1) {
-					this._declarations.splice(index, 1);
-					this._declMap.delete(lh);
-					changed = true;
-				}
-			}
-			const index = this._declarations.findIndex((d) => d.name === property);
-			if (index !== -1) {
-				this._declarations.splice(index, 1);
-				this._declMap.delete(property);
+		const propsToRemove = shorthand ? [
+			property,
+			...shorthand.longhands,
+			...shorthand.logicalLonghands ?? []
+		] : [property];
+		const value = this.getPropertyValue(property);
+		const removeSet = new Set(propsToRemove);
+		this._rawDeclarations = this._rawDeclarations.filter((d) => !removeSet.has(d.name));
+		let changed = false;
+		for (const p of propsToRemove) {
+			const decl = this._declMap.get(p);
+			if (decl) {
+				const idx = this._declarations.indexOf(decl);
+				if (idx !== -1) this._declarations.splice(idx, 1);
+				this._declMap.delete(p);
 				changed = true;
 			}
-			if (changed) this._onChange?.();
-			return value;
 		}
-		const value = this.getPropertyValue(property);
-		this._rawDeclarations = this._rawDeclarations.filter((d) => d.name !== property);
-		const index = this._declarations.findIndex((d) => d.name === property);
-		if (index !== -1) {
-			this._declarations.splice(index, 1);
-			this._declMap.delete(property);
-			this._onChange?.();
-			return value;
-		}
-		return "";
+		if (changed) this._onChange?.();
+		return value;
 	}
 	get cssText() {
 		if (this._declarations.length === 0) return "";
@@ -56045,31 +56141,7 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 			return this._isPropertySupported(d.name.toLowerCase());
 		});
 		this._declMap.clear();
-		for (const d of newStyle._declarations) {
-			if (d.name === "--") continue;
-			if (d.important && !this._allowImportant) continue;
-			const normalizedName = d.name.startsWith("--") ? d.name : d.name.toLowerCase();
-			if (normalizedName.startsWith("--") && !this._allowCustomProperties) continue;
-			if (!normalizedName.startsWith("--") && !this._isPropertySupported(normalizedName)) continue;
-			d.name = normalizedName;
-			const shorthand = SHORTHANDS[d.name];
-			if (shorthand) {
-				if (!(serialize(d.value).includes("var(") || serialize(d.value).includes("env("))) {
-					const expanded = shorthand.expand(d.value);
-					if (expanded) {
-						for (const [lh, val] of Object.entries(expanded)) this._addDeclaration({
-							type: "declaration",
-							name: lh,
-							value: val,
-							important: d.important,
-							fromAll: d.name === "all" || d.fromAll
-						});
-						continue;
-					}
-				}
-			}
-			this._addDeclaration(d);
-		}
+		for (const d of newStyle._declarations) this._ingestDeclaration(d, true, false);
 		return true;
 	}
 	set cssText(value) {
@@ -56084,8 +56156,8 @@ var CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration = class extends CSSStylePro
 		for (let i = 0; i < this.length; i++) yield this.item(i);
 	}
 };
-applyWebIDLInterface(CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration);
-var CSSKeyframeStyleDeclaration = class extends CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration {
+applyWebIDLInterface(CSSStyleDeclaration_D6HTs6vj_CSSStyleDeclaration);
+var CSSKeyframeStyleDeclaration = class extends CSSStyleDeclaration_D6HTs6vj_CSSStyleDeclaration {
 	/** @internal */
 	get _filterDeclarationsInConstructor() {
 		return true;
@@ -56095,14 +56167,14 @@ var CSSKeyframeStyleDeclaration = class extends CSSStyleDeclaration_CTvlGElf_CSS
 		return property !== "animation-name" && super._isPropertySupported(property);
 	}
 };
-var CSSFontFaceDescriptors = class extends CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration {
+var CSSFontFaceDescriptors = class extends CSSStyleDeclaration_D6HTs6vj_CSSStyleDeclaration {
 	/** @internal */
 	_isPropertySupported(property) {
 		return super._isPropertySupported(property) || FONT_FACE_DESCRIPTORS.has(property);
 	}
 };
 const PAGE_DESCRIPTORS_INTERNAL = Symbol("CSSPageDescriptors.internal");
-var CSSPageDescriptors = class extends CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration {
+var CSSPageDescriptors = class extends CSSStyleDeclaration_D6HTs6vj_CSSStyleDeclaration {
 	/** @internal */
 	get _filterDeclarationsInConstructor() {
 		return true;
@@ -56130,14 +56202,11 @@ function defineDescriptorProperties(proto, dashedProps, skip) {
 			configurable: true
 		};
 		Object.defineProperty(proto, cssProp, desc);
-		if (cssProp.includes("-")) {
-			const camelProp = cssProp.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-			Object.defineProperty(proto, camelProp, desc);
-		}
+		if (cssProp.includes("-")) Object.defineProperty(proto, cssProp.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), desc);
 	}
 }
 defineDescriptorProperties(CSSPageDescriptors.prototype, PAGE_DESCRIPTOR_PROPERTIES);
-var CSSPositionTryDescriptors = class extends CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration {
+var CSSPositionTryDescriptors = class extends CSSStyleDeclaration_D6HTs6vj_CSSStyleDeclaration {
 	/** @internal */
 	get _filterDeclarationsInConstructor() {
 		return true;
@@ -56160,7 +56229,7 @@ var CSSPositionTryDescriptors = class extends CSSStyleDeclaration_CTvlGElf_CSSSt
 	}
 };
 defineDescriptorProperties(CSSPositionTryDescriptors.prototype, POSITION_TRY_ALLOWED_PROPERTIES, "inset-area");
-var CSSMarginDescriptors = class extends CSSStyleDeclaration_CTvlGElf_CSSStyleDeclaration {};
+var CSSMarginDescriptors = class extends CSSStyleDeclaration_D6HTs6vj_CSSStyleDeclaration {};
 applyWebIDLInterface(CSSFontFaceDescriptors);
 applyWebIDLInterface(CSSPageDescriptors);
 applyWebIDLInterface(CSSPositionTryDescriptors);
@@ -56191,7 +56260,7 @@ class HTMLStyleElement extends TextElement {
     if (sheet !== null) {
       return sheet;
     }
-    return this[SHEET] = CSSStyleDeclaration_CTvlGElf_parse(this.textContent);
+    return this[SHEET] = CSSStyleDeclaration_D6HTs6vj_parse(this.textContent);
   }
 
   get innerHTML() {
