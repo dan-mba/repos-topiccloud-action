@@ -28,7 +28,7 @@
     "@octokit/graphql": "^9.0.6",
     "canvas": "4.0.0-rc3",
     "d3": "^7.9.2",
-    "d3-cloud": "^2.0.0",
+    "d3-cloud": "^2.0.1",
     "linkedom": "^0.18.15",
     "randomcolor": "^0.6.2"
   },
@@ -45,5 +45,5 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.74.0"
   },
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.26.0"
 }
