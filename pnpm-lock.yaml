@@ -192,8 +192,8 @@ importers:
         specifier: ^9.0.6
         version: 9.0.6
       canvas:
-        specifier: 4.0.0-rc3
-        version: 4.0.0-rc3
+        specifier: 4.0.0-rc4
+        version: 4.0.0-rc4
       d3:
         specifier: ^7.9.2
         version: 7.9.2
@@ -202,7 +202,7 @@ importers:
         version: 2.0.1
       linkedom:
         specifier: ^0.18.15
-        version: 0.18.15(canvas@4.0.0-rc3)
+        version: 0.18.15(canvas@4.0.0-rc4)
       randomcolor:
         specifier: ^0.6.2
         version: 0.6.2
@@ -684,73 +684,73 @@ packages:
   cacheable@2.5.0:
     resolution: {integrity: sha512-60cyAOytib/OzBw1JNSoSV/boK1AtHryDIjvVBk7XbN4ugfkM3+Sry7fEjNgPMGgOjuaZPAp8ruZ0Cxafwyq9g==}
 
-  canvas-darwin-arm64@4.0.0-rc3:
-    resolution: {integrity: sha512-Duh+rXPnbxsk9d2bkny2QE1L6hO3I0Q6TizAlazqptg54PjXWFmphJj4KIC6vlNIK4NR/ATePpgWugnSFlVp8g==}
+  canvas-darwin-arm64@4.0.0-rc4:
+    resolution: {integrity: sha512-yz12zrv4gsxlv6bYd2ChJk5JU4y3HB4bncTEuk/U4ZhLjlqCXqBO2Z3qOYuUqnX+i1LYUrLjFYLRULqZ4T2SkA==}
     cpu: [arm64]
     os: [darwin]
 
-  canvas-darwin-x64@4.0.0-rc3:
-    resolution: {integrity: sha512-IfdpPpXtkpEEaR+mq57aaaolyfwFq6J+DJ4JIM/cTZgFTctV3myGNpJwEjHJOlGTHRyIEOgf6GKyQ/NX1x1AdA==}
+  canvas-darwin-x64@4.0.0-rc4:
+    resolution: {integrity: sha512-RF+joZQe6cHKlr10rDgZd/WsHKlEAoClf8p9koHyD7aa1hGODJgCJyJL4bckHgwQn8o/103yHLb/X9zxBXKbOg==}
     cpu: [x64]
     os: [darwin]
 
-  canvas-linux-arm-gnueabihf@4.0.0-rc3:
-    resolution: {integrity: sha512-n5tlVmC3LyZR1oniA0UHL2udJ6r5xIt3KVH8eQchKqfgRO2dlEA0J75Kvs0t2RSy4r5OLtxicy4C+O3gSlYE6Q==}
+  canvas-linux-arm-gnueabihf@4.0.0-rc4:
+    resolution: {integrity: sha512-CQZ5r+vz9Jw3wkhQrdLivswZcEXsdx/pu5CBavXnXZKYKAXrkxrlzMwIrC1Wty49i9CAk54okdU1VHqTFmCuuA==}
     cpu: [arm]
     os: [linux]
 
-  canvas-linux-arm64-gnu@4.0.0-rc3:
-    resolution: {integrity: sha512-UPWYoSxjdDibpgzLCJjp3tIOFna53QDV7P4sf2SRH3CuOWLrMU/4t/ur/XYyXKYiAKNNrpzj8Oi27a3KKxbwqw==}
+  canvas-linux-arm64-gnu@4.0.0-rc4:
+    resolution: {integrity: sha512-eS3bLJCi/xekz9NBnxT5fsYEMn/aV5b90LLL3MSDt5V8hPzcrtAUNDxJwoe1F3c5SXZDGt5gUNQYZI/LwZegVQ==}
     cpu: [arm64]
     os: [linux]
 
-  canvas-linux-arm64-musl@4.0.0-rc3:
-    resolution: {integrity: sha512-qkIRRlcFwTaWn3bXXgfgNK7O22aqdqDj6WbjFwnc9rde/Im909Vfjr55rNvFIR8bQDJSvNzv+F/EfZpHVzd0gw==}
+  canvas-linux-arm64-musl@4.0.0-rc4:
+    resolution: {integrity: sha512-VIn3hLxR8LNLxto0QWN5IHNo5joJp8sew3lHSnC8Wo2CN76po9e7pJZiHVyUtuDpXWUgAV2S+QnFmimH2FMj/Q==}
     cpu: [arm64]
     os: [linux]
 
-  canvas-linux-riscv64-gnu@4.0.0-rc3:
-    resolution: {integrity: sha512-fJ9sAE0+NqXl900HuatVRkKtDKKT0Jbrvf4iW50bU7w+qqXS/JOKmaHD0LTOJb94jZL/rYZljcX884x/Jv6cVA==}
+  canvas-linux-riscv64-gnu@4.0.0-rc4:
+    resolution: {integrity: sha512-IsFs/Ho3QwBLr0E5tXE6qH7rew6Ve5VbTFH2IwOFdGViu2fLYtK/LOXKdeBVgMpsZVee6iv0+SH0zQryL9Ziag==}
     cpu: [riscv64]
     os: [linux]
 
-  canvas-linux-x64-gnu@4.0.0-rc3:
-    resolution: {integrity: sha512-Iib2UBYr2ZGzdVg0Gw+1YzTMbzidXTTwyQVLZiuxLVwS0oLsYFEJwuQBlLMwgucGbwB0l7C5zxq8VgkKHnO0xQ==}
+  canvas-linux-x64-gnu@4.0.0-rc4:
+    resolution: {integrity: sha512-kh3VAOXA06xpo/JfCo3ft2zf1uJjh5kGwAUdU01JgdQ6PhMusGtpqMKdgvu1XnD0tR3eFYQve0mG8paqGaZr3g==}
     cpu: [x64]
     os: [linux]
 
-  canvas-linux-x64-musl@4.0.0-rc3:
-    resolution: {integrity: sha512-T1ryy5YP+Gr47YbnxjfFqJmB+RVbBTI+RJ7CbJZ/JSGPXCF/Dfa4jpuaeVFVtUjHd5ZNi00AryYl2hkFyeZT7A==}
+  canvas-linux-x64-musl@4.0.0-rc4:
+    resolution: {integrity: sha512-vKuac8eQSUDA6G73MKsMED5FE8IKhQIWY/xhNgrJ7RoIaggSI41cbcdvssRxI1WTU3kVGeQtFaM00sIFwA2U3Q==}
     cpu: [x64]
     os: [linux]
 
-  canvas-linux-x86-gnu@4.0.0-rc3:
-    resolution: {integrity: sha512-NGmPEi651FoJ11JuXI8u2/O2D0Tqduvxes20hgd7nXKL43UkukWa8AnhZUD+/axWE1tasgNDWCQDUnft/0DsLA==}
+  canvas-linux-x86-gnu@4.0.0-rc4:
+    resolution: {integrity: sha512-jzKHpaxw8gfTQOyhAytoHcc4+gvfRO2xmuYLbyucScpFdWiE93SGbX6jInM4ovMIt2A0ejMUgF0KnqRYHt7wWw==}
     cpu: [ia32]
     os: [linux]
 
-  canvas-linux-x86-musl@4.0.0-rc3:
-    resolution: {integrity: sha512-9Nj/zANM9DgwG7VkUCIDj6n1FE2oiK7V1MtqD7EoG+yFU0D3+P/FbIL3jngBX5QxTD4O+luirpfOLeWgGmyzaQ==}
+  canvas-linux-x86-musl@4.0.0-rc4:
+    resolution: {integrity: sha512-R/Vtu+GoWzn1/OS4cMTFaKWYZrsDMFSj/VOpM0yH9ckrgzbJql5YSAZDZwV24bhRpPdFXcxiR3GdjzgCcDwtnw==}
     cpu: [ia32]
     os: [linux]
 
-  canvas-win32-arm64@4.0.0-rc3:
-    resolution: {integrity: sha512-t/w8L7CAY8Lr0g1o/OLm7Fd0vFGixrxWNZ1mN5dMtACKm/kV7s7qjJ4OxOb7C5s/bIU+VdrY+3zfHM4bhNbwPg==}
+  canvas-win32-arm64@4.0.0-rc4:
+    resolution: {integrity: sha512-A9LaU63Ep0jYqOknihDJiKJjC1f3HO4Svk2lL3AERyh4d/nZwFwxv1kMJHYksLuIw2fQ6fACKwMdhuzbHv7+tQ==}
     cpu: [arm64]
     os: [win32]
 
-  canvas-win32-x64@4.0.0-rc3:
-    resolution: {integrity: sha512-XEKWQ7wAHIwrQfUIY/6wi/5qooDn8Q42ki18l2uu2TUM+KGDnXnrA4YcmbNBuPksQ8gPPQdvovVceJGaoHgQ5w==}
+  canvas-win32-x64@4.0.0-rc4:
+    resolution: {integrity: sha512-VhLchGlQFVv/5BV39PhBB/Ixe6F2iP2zllGwNOuIPVvdULCh/PL1fpGxH1o3r0cqPj0TyYiAoYiMGN1NyK4H9A==}
     cpu: [x64]
     os: [win32]
 
-  canvas-win32-x86@4.0.0-rc3:
-    resolution: {integrity: sha512-66KN1IPc6zMS9c7hvdpwBKwV4Ez/BXS4M1vxsPiVTNu6ExHUd1EcZBYYC5J7gqW42kxQs2yLnDRJgm0iNP5mDQ==}
+  canvas-win32-x86@4.0.0-rc4:
+    resolution: {integrity: sha512-6k2hF5N+BnH8B3Plx9c11zZgm2lSujp25NIExetk23xXUKniTOuRijYC+ocmSebByEuvC9N0kVSq8cyQHa+Iiw==}
     cpu: [ia32]
     os: [win32]
 
-  canvas@4.0.0-rc3:
-    resolution: {integrity: sha512-qFyT+0P7f1+kWf8L0oNXHXqkIfwMix/NkP6zfrgPl84PlBeODMTPsVeDoLI3zIyWdqgFud+6TCdk/eRH0ODO/w==}
+  canvas@4.0.0-rc4:
+    resolution: {integrity: sha512-GMbj0ZGgt0d98OJaBbJaR8asptjqtk1ZQvotWBkuyZ2/qWlZu5QoH4wMmCl1pQtuTeSYJBTBlehwn3SnYby+qQ==}
     engines: {node: '>= 22'}
 
   commander@7.2.0:
@@ -1712,60 +1712,60 @@ snapshots:
       keyv: 5.6.0
       qified: 0.10.1
 
-  canvas-darwin-arm64@4.0.0-rc3:
+  canvas-darwin-arm64@4.0.0-rc4:
     optional: true
 
-  canvas-darwin-x64@4.0.0-rc3:
+  canvas-darwin-x64@4.0.0-rc4:
     optional: true
 
-  canvas-linux-arm-gnueabihf@4.0.0-rc3:
+  canvas-linux-arm-gnueabihf@4.0.0-rc4:
     optional: true
 
-  canvas-linux-arm64-gnu@4.0.0-rc3:
+  canvas-linux-arm64-gnu@4.0.0-rc4:
     optional: true
 
-  canvas-linux-arm64-musl@4.0.0-rc3:
+  canvas-linux-arm64-musl@4.0.0-rc4:
     optional: true
 
-  canvas-linux-riscv64-gnu@4.0.0-rc3:
+  canvas-linux-riscv64-gnu@4.0.0-rc4:
     optional: true
 
-  canvas-linux-x64-gnu@4.0.0-rc3:
+  canvas-linux-x64-gnu@4.0.0-rc4:
     optional: true
 
-  canvas-linux-x64-musl@4.0.0-rc3:
+  canvas-linux-x64-musl@4.0.0-rc4:
     optional: true
 
-  canvas-linux-x86-gnu@4.0.0-rc3:
+  canvas-linux-x86-gnu@4.0.0-rc4:
     optional: true
 
-  canvas-linux-x86-musl@4.0.0-rc3:
+  canvas-linux-x86-musl@4.0.0-rc4:
     optional: true
 
-  canvas-win32-arm64@4.0.0-rc3:
+  canvas-win32-arm64@4.0.0-rc4:
     optional: true
 
-  canvas-win32-x64@4.0.0-rc3:
+  canvas-win32-x64@4.0.0-rc4:
     optional: true
 
-  canvas-win32-x86@4.0.0-rc3:
+  canvas-win32-x86@4.0.0-rc4:
     optional: true
 
-  canvas@4.0.0-rc3:
+  canvas@4.0.0-rc4:
     optionalDependencies:
-      canvas-darwin-arm64: 4.0.0-rc3
-      canvas-darwin-x64: 4.0.0-rc3
-      canvas-linux-arm-gnueabihf: 4.0.0-rc3
-      canvas-linux-arm64-gnu: 4.0.0-rc3
-      canvas-linux-arm64-musl: 4.0.0-rc3
-      canvas-linux-riscv64-gnu: 4.0.0-rc3
-      canvas-linux-x64-gnu: 4.0.0-rc3
-      canvas-linux-x64-musl: 4.0.0-rc3
-      canvas-linux-x86-gnu: 4.0.0-rc3
-      canvas-linux-x86-musl: 4.0.0-rc3
-      canvas-win32-arm64: 4.0.0-rc3
-      canvas-win32-x64: 4.0.0-rc3
-      canvas-win32-x86: 4.0.0-rc3
+      canvas-darwin-arm64: 4.0.0-rc4
+      canvas-darwin-x64: 4.0.0-rc4
+      canvas-linux-arm-gnueabihf: 4.0.0-rc4
+      canvas-linux-arm64-gnu: 4.0.0-rc4
+      canvas-linux-arm64-musl: 4.0.0-rc4
+      canvas-linux-riscv64-gnu: 4.0.0-rc4
+      canvas-linux-x64-gnu: 4.0.0-rc4
+      canvas-linux-x64-musl: 4.0.0-rc4
+      canvas-linux-x86-gnu: 4.0.0-rc4
+      canvas-linux-x86-musl: 4.0.0-rc4
+      canvas-win32-arm64: 4.0.0-rc4
+      canvas-win32-x64: 4.0.0-rc4
+      canvas-win32-x86: 4.0.0-rc4
 
   commander@7.2.0: {}
 
@@ -2149,7 +2149,7 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
-  linkedom@0.18.15(canvas@4.0.0-rc3):
+  linkedom@0.18.15(canvas@4.0.0-rc4):
     dependencies:
       css-select: 7.0.0
       cssomnom: 0.1.12
@@ -2157,7 +2157,7 @@ snapshots:
       htmlparser2: 10.1.0
       uhyphen: 0.2.0
     optionalDependencies:
-      canvas: 4.0.0-rc3
+      canvas: 4.0.0-rc4
 
   locate-path@6.0.0:
     dependencies:
