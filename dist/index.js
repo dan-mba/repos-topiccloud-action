@@ -1,20 +1,20 @@
 import './sourcemap-register.cjs';import { createRequire as __WEBPACK_EXTERNAL_createRequire } from "module";
 /******/ var __webpack_modules__ = ({
 
-/***/ 8994:
+/***/ 5327:
 /***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
 
 var __webpack_unused_export__;
-const Canvas = __nccwpck_require__(7392)
-const Image = __nccwpck_require__(123)
-const CanvasRenderingContext2D = __nccwpck_require__(127)
-const CanvasPattern = __nccwpck_require__(9028)
-const packageJson = __nccwpck_require__(3583)
-const bindings = __nccwpck_require__(8914)
-const PNGStream = __nccwpck_require__(3685)
-const PDFStream = __nccwpck_require__(6084)
-const JPEGStream = __nccwpck_require__(2534)
-const { DOMPoint, DOMMatrix } = __nccwpck_require__(1907)
+const Canvas = __nccwpck_require__(7983)
+const Image = __nccwpck_require__(3994)
+const CanvasRenderingContext2D = __nccwpck_require__(706)
+const CanvasPattern = __nccwpck_require__(3497)
+const packageJson = __nccwpck_require__(8762)
+const bindings = __nccwpck_require__(2733)
+const PNGStream = __nccwpck_require__(0)
+const PDFStream = __nccwpck_require__(3685)
+const JPEGStream = __nccwpck_require__(693)
+const { DOMPoint, DOMMatrix } = __nccwpck_require__(8034)
 
 bindings.setDOMMatrix(DOMMatrix)
 
@@ -74,15 +74,13 @@ __webpack_unused_export__ = bindings.jpegVersion
 __webpack_unused_export__ = bindings.gifVersion ? bindings.gifVersion.replace(/[^.\d]/g, '') : undefined
 /** freetype version. */
 __webpack_unused_export__ = bindings.freetypeVersion
-/** rsvg version. */
-__webpack_unused_export__ = bindings.rsvgVersion
-/** pango version. */
-__webpack_unused_export__ = bindings.pangoVersion
+/** lunasvg version. */
+__webpack_unused_export__ = bindings.lunasvgVersion
 
 
 /***/ }),
 
-/***/ 1907:
+/***/ 8034:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 
@@ -615,7 +613,7 @@ class DOMMatrix {
     return new DOMMatrix(init)
   }
 
-  [util.inspect.custom || 'inspect'] (depth, options) {
+  [util.inspect.custom] (depth, options) {
     if (depth < 0) return '[DOMMatrix]'
 
     return `DOMMatrix [
@@ -767,7 +765,7 @@ module.exports = { DOMMatrix, DOMPoint }
 
 /***/ }),
 
-/***/ 8914:
+/***/ 2733:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 
@@ -842,7 +840,7 @@ function requireAddon() {
         case 'x64':
           switch (getLibc()) {
             case 'musl': return __nccwpck_require__(1408);
-            default: return __nccwpck_require__(2752);
+            default: return __nccwpck_require__(5451);
           }
       }
       break;
@@ -908,7 +906,7 @@ Object.defineProperty(bindings.FontFace.prototype, Symbol.toStringTag, {
 
 /***/ }),
 
-/***/ 7392:
+/***/ 7983:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 
@@ -919,17 +917,16 @@ Object.defineProperty(bindings.FontFace.prototype, Symbol.toStringTag, {
  * MIT Licensed
  */
 
-const bindings = __nccwpck_require__(8914)
+const bindings = __nccwpck_require__(2733)
 const Canvas = module.exports = bindings.Canvas
-const Context2d = __nccwpck_require__(127)
-const PNGStream = __nccwpck_require__(3685)
-const PDFStream = __nccwpck_require__(6084)
-const JPEGStream = __nccwpck_require__(2534)
+const Context2d = __nccwpck_require__(706)
+const PNGStream = __nccwpck_require__(0)
+const PDFStream = __nccwpck_require__(3685)
+const JPEGStream = __nccwpck_require__(693)
 const FORMATS = ['image/png', 'image/jpeg']
 const util = __nccwpck_require__(9023)
 
-// TODO || is for Node.js pre-v6.6.0
-Canvas.prototype[util.inspect.custom || 'inspect'] = function () {
+Canvas.prototype[util.inspect.custom] = function () {
   return `[Canvas ${this.width}x${this.height}]`
 }
 
@@ -1028,7 +1025,7 @@ Canvas.prototype.toDataURL = function (a1, a2, a3) {
 
 /***/ }),
 
-/***/ 127:
+/***/ 706:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 
@@ -1039,14 +1036,14 @@ Canvas.prototype.toDataURL = function (a1, a2, a3) {
  * MIT Licensed
  */
 
-const bindings = __nccwpck_require__(8914)
+const bindings = __nccwpck_require__(2733)
 
 module.exports = bindings.CanvasRenderingContext2d
 
 
 /***/ }),
 
-/***/ 123:
+/***/ 3994:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 
@@ -1061,7 +1058,7 @@ module.exports = bindings.CanvasRenderingContext2d
  * Module dependencies.
  */
 
-const bindings = __nccwpck_require__(8914)
+const bindings = __nccwpck_require__(2733)
 const Image = module.exports = bindings.Image
 const util = __nccwpck_require__(9023)
 const { resolveObjectURL } = __nccwpck_require__(4573)
@@ -1142,8 +1139,7 @@ Object.defineProperty(Image.prototype, 'src', {
   configurable: true
 })
 
-// TODO || is for Node.js pre-v6.6.0
-Image.prototype[util.inspect.custom || 'inspect'] = function () {
+Image.prototype[util.inspect.custom] = function () {
   return '[Image' +
     (this.complete ? ':' + this.width + 'x' + this.height : '') +
     (this.src ? ' ' + this.src : '') +
@@ -1163,7 +1159,7 @@ function setSource (img, src, origSrc) {
 
 /***/ }),
 
-/***/ 2534:
+/***/ 693:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 
@@ -1207,7 +1203,7 @@ module.exports = JPEGStream
 
 /***/ }),
 
-/***/ 9028:
+/***/ 3497:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 
@@ -1218,7 +1214,7 @@ module.exports = JPEGStream
  * MIT Licensed
  */
 
-const bindings = __nccwpck_require__(8914)
+const bindings = __nccwpck_require__(2733)
 
 module.exports = bindings.CanvasPattern
 
@@ -1229,7 +1225,7 @@ bindings.CanvasPattern.prototype.toString = function () {
 
 /***/ }),
 
-/***/ 6084:
+/***/ 3685:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 
@@ -1271,7 +1267,7 @@ module.exports = PDFStream
 
 /***/ }),
 
-/***/ 3685:
+/***/ 0:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 
@@ -30219,7 +30215,7 @@ __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 /* harmony import */ var fs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__nccwpck_require__.n(fs__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(4213);
 /* harmony import */ var _lib_topics_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(8618);
-/* harmony import */ var _lib_word_cloud_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(1478);
+/* harmony import */ var _lib_word_cloud_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(6064);
 
 
 
@@ -32006,7 +32002,7 @@ async function getTopics(login, myToken) {
 
 /***/ }),
 
-/***/ 1478:
+/***/ 6064:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
 
@@ -33299,8 +33295,8 @@ function normalizeStrategyCandidate(value) {
   throw new TypeError("strategy candidates must be {x, y} or null");
 }
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/canvas@4.0.0-rc3/node_modules/canvas/index.js
-var canvas = __nccwpck_require__(8994);
+// EXTERNAL MODULE: ./node_modules/.pnpm/canvas@4.0.0-rc4/node_modules/canvas/index.js
+var canvas = __nccwpck_require__(5327);
 ;// CONCATENATED MODULE: ./lib/build-cloud.ts
 
 
@@ -34401,7 +34397,7 @@ function drawCloud(words, layout, document) {
 }
 /* harmony default export */ const draw_cloud = (drawCloud);
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/symbols.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/symbols.js
 // used in Attr to signal changes
 const CHANGED = Symbol('changed');
 
@@ -39057,7 +39053,7 @@ function parseFeed(feed, options = parseFeedDefaultOptions) {
 }
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/constants.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/constants.js
 // Internal
 const constants_NODE_END = -1;
 
@@ -39092,7 +39088,7 @@ const DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC = 0x20;
 // SVG
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/object.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/object.js
 const {
   assign: object_assign,
   create: object_create,
@@ -39105,7 +39101,7 @@ const {
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/utils.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/utils.js
 
 
 
@@ -39170,10 +39166,10 @@ const htmlToFragment = (ownerDocument, html) => {
 
   return fragment;
 };
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/shadow-roots.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/shadow-roots.js
 const shadowRoots = new WeakMap;
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/custom-element-registry.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/custom-element-registry.js
 
 
 
@@ -39380,7 +39376,7 @@ class CustomElementRegistry {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/parse-from-string.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/parse-from-string.js
 
 
 
@@ -39504,7 +39500,7 @@ const parseFromString = (document, isHTML, markupLanguage) => {
   return document;
 };
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/register-html-class.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/register-html-class.js
 const register_html_class_htmlClasses = new Map;
 
 const registerHTMLClass = (names, Class) => {
@@ -39514,7 +39510,7 @@ const registerHTMLClass = (names, Class) => {
   }
 };
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/jsdon.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/jsdon.js
 
 
 
@@ -39581,7 +39577,7 @@ const elementAsJSON = (element, json) => {
   loopSegment(element, json);
 };
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/mutation-observer.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/mutation-observer.js
 
 
 const createRecord =
@@ -39764,7 +39760,7 @@ class MutationObserverClass {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/attributes.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/attributes.js
 
 
 
@@ -39870,7 +39866,7 @@ export const nullableAttribute = {
 };
 */
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/event-target.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/event-target.js
 // https://dom.spec.whatwg.org/#interface-eventtarget
 
 const wm = new WeakMap();
@@ -39960,7 +39956,7 @@ class DOMEventTarget {
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/node-list.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/node-list.js
 // https://dom.spec.whatwg.org/#interface-nodelist
 
 /**
@@ -39970,7 +39966,7 @@ class NodeList extends Array {
   item(i) { return i < this.length ? this[i] : null; }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/node.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/node.js
 // https://dom.spec.whatwg.org/#node
 
 
@@ -40161,7 +40157,7 @@ class node_Node extends DOMEventTarget {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/text-escaper.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/text-escaper.js
 const {replace} = '';
 
 // escape
@@ -40185,7 +40181,7 @@ const pe = m => esca[m];
  */
 const text_escaper_escape = es => replace.call(es, ca, pe);
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/attr.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/attr.js
 
 
 
@@ -40244,7 +40240,7 @@ class attr_Attr extends node_Node {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/node.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/node.js
 
 
 
@@ -40287,7 +40283,7 @@ const nextSibling = node => {
   return next && (next.nodeType === constants_NODE_END ? null : next);
 };
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/mixin/non-document-type-child-node.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/mixin/non-document-type-child-node.js
 // https://dom.spec.whatwg.org/#nondocumenttypechildnode
 // CharacterData, Element
 
@@ -40309,7 +40305,7 @@ const previousElementSibling = node => {
   return prev;
 };
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/mixin/child-node.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/mixin/child-node.js
 // https://dom.spec.whatwg.org/#childnode
 // CharacterData, DocumentType, Element
 
@@ -40373,7 +40369,7 @@ const child_node_remove = (prev, current, next) => {
   }
 };
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/character-data.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/character-data.js
 // https://dom.spec.whatwg.org/#interface-characterdata
 
 
@@ -40459,7 +40455,7 @@ class CharacterData extends node_Node {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/cdata-section.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/cdata-section.js
 
 
 
@@ -40481,7 +40477,7 @@ class cdata_section_CDATASection extends CharacterData {
   toString() { return `<![CDATA[${this[VALUE]}]]>`; }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/comment.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/comment.js
 
 
 
@@ -44439,7 +44435,7 @@ function dist_is(element, query, options) {
  */
 /* harmony default export */ const css_select_dist = ((/* unused pure expression or super */ null && (dist_selectAll)));
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/matches.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/matches.js
 
 
 
@@ -44559,7 +44555,7 @@ const matches = (element, selectors) => dist_is(
   }
 );
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/text.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/text.js
 
 
 
@@ -44603,7 +44599,7 @@ class text_Text extends CharacterData {
   toString() { return text_escaper_escape(this[VALUE]); }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/mixin/parent-node.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/mixin/parent-node.js
 // https://dom.spec.whatwg.org/#interface-parentnode
 // Document, DocumentFragment, Element
 
@@ -44890,7 +44886,7 @@ class ParentNode extends node_Node {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/mixin/non-element-parent-node.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/mixin/non-element-parent-node.js
 // https://dom.spec.whatwg.org/#interface-nonelementparentnode
 // Document, DocumentFragment
 
@@ -44934,7 +44930,7 @@ class NonElementParentNode extends ParentNode {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/document-fragment.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/document-fragment.js
 
 
 
@@ -44947,7 +44943,7 @@ class DocumentFragment extends NonElementParentNode {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/document-type.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/document-type.js
 
 
 
@@ -44990,7 +44986,7 @@ class document_type_DocumentType extends node_Node {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/mixin/inner-html.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/mixin/inner-html.js
 
 
 
@@ -45032,7 +45028,7 @@ function setOwnerDocument(node) {
 /* harmony default export */ const uhyphen_esm = (camel => camel.replace(/(([A-Z0-9])([A-Z0-9][a-z]))|(([a-z0-9]+)([A-Z]))/g, '$2$5-$3$6')
                              .toLowerCase());
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/dom/string-map.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/dom/string-map.js
 
 
 
@@ -45079,7 +45075,7 @@ class DOMStringMap {
 
 setPrototypeOf(DOMStringMap.prototype, null);
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/dom/token-list.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/dom/token-list.js
 
 
 
@@ -45182,7 +45178,7 @@ class DOMTokenList extends Set {
   supports() { return true; }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/css-style-declaration.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/css-style-declaration.js
 
 
 
@@ -45312,7 +45308,7 @@ function push(value, key) {
     this.push(`${key}:${value}`);
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/event.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/event.js
 // https://dom.spec.whatwg.org/#interface-event
 
 /* c8 ignore start */
@@ -45378,7 +45374,7 @@ class GlobalEvent {
 
 /* c8 ignore stop */
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/named-node-map.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/named-node-map.js
 /**
  * @implements globalThis.NamedNodeMap
  */
@@ -45422,7 +45418,7 @@ class NamedNodeMap extends Array {
   /* c8 ignore stop */
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/shadow-root.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/shadow-root.js
 
 
 
@@ -45444,7 +45440,7 @@ class ShadowRoot extends NonElementParentNode {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/element.js
 // https://dom.spec.whatwg.org/#interface-element
 
 
@@ -45938,7 +45934,7 @@ class element_Element extends ParentNode {
   /* c8 ignore stop */
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/svg/element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/svg/element.js
 
 
 
@@ -45998,7 +45994,7 @@ class element_SVGElement extends element_Element {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/facades.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/facades.js
 
 
 
@@ -46077,7 +46073,7 @@ const Facades = {
   SVGElement: facades_SVGElement
 };
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/element.js
 
 
 
@@ -46398,7 +46394,7 @@ class element_HTMLElement extends element_Element {
 
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/template-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/template-element.js
 
 
 
@@ -46430,7 +46426,7 @@ registerHTMLClass(tagName, HTMLTemplateElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/html-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/html-element.js
 
 
 /**
@@ -46442,7 +46438,7 @@ class HTMLHtmlElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/text-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/text-element.js
 
 
 const {toString: text_element_toString} = element_HTMLElement.prototype;
@@ -46458,7 +46454,7 @@ class TextElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/script-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/script-element.js
 
 
 
@@ -46539,7 +46535,7 @@ registerHTMLClass(script_element_tagName, HTMLScriptElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/frame-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/frame-element.js
 
 
 /**
@@ -46551,7 +46547,7 @@ class HTMLFrameElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/i-frame-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/i-frame-element.js
 
 
 
@@ -46595,7 +46591,7 @@ registerHTMLClass(i_frame_element_tagName, HTMLIFrameElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/object-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/object-element.js
 
 
 /**
@@ -46607,7 +46603,7 @@ class HTMLObjectElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/head-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/head-element.js
 
 
 /**
@@ -46619,7 +46615,7 @@ class HTMLHeadElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/body-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/body-element.js
 
 
 /**
@@ -56236,7 +56232,7 @@ applyWebIDLInterface(CSSPositionTryDescriptors);
 applyWebIDLInterface(CSSMarginDescriptors);
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/style-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/style-element.js
 
 
 
@@ -56290,7 +56286,7 @@ registerHTMLClass(style_element_tagName, HTMLStyleElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/time-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/time-element.js
 
 
 
@@ -56315,7 +56311,7 @@ registerHTMLClass('time', HTMLTimeElement)
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/field-set-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/field-set-element.js
 
 
 /**
@@ -56327,7 +56323,7 @@ class HTMLFieldSetElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/embed-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/embed-element.js
 
 
 /**
@@ -56339,7 +56335,7 @@ class HTMLEmbedElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/hr-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/hr-element.js
 
 
 /**
@@ -56351,7 +56347,7 @@ class HTMLHRElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/progress-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/progress-element.js
 
 
 /**
@@ -56363,7 +56359,7 @@ class HTMLProgressElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/paragraph-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/paragraph-element.js
 
 
 /**
@@ -56375,7 +56371,7 @@ class HTMLParagraphElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/table-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/table-element.js
 
 
 /**
@@ -56387,7 +56383,7 @@ class HTMLTableElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/frame-set-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/frame-set-element.js
 
 
 /**
@@ -56399,7 +56395,7 @@ class HTMLFrameSetElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/li-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/li-element.js
 
 
 /**
@@ -56411,7 +56407,7 @@ class HTMLLIElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/base-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/base-element.js
 
 
 /**
@@ -56423,7 +56419,7 @@ class HTMLBaseElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/data-list-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/data-list-element.js
 
 
 /**
@@ -56435,7 +56431,7 @@ class HTMLDataListElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/input-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/input-element.js
 
 
 
@@ -56476,7 +56472,7 @@ registerHTMLClass(input_element_tagName, HTMLInputElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/param-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/param-element.js
 
 
 /**
@@ -56488,7 +56484,7 @@ class HTMLParamElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/media-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/media-element.js
 
 
 /**
@@ -56500,7 +56496,7 @@ class HTMLMediaElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/audio-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/audio-element.js
 
 
 /**
@@ -56512,7 +56508,7 @@ class HTMLAudioElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/heading-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/heading-element.js
 
 
 
@@ -56532,7 +56528,7 @@ registerHTMLClass([heading_element_tagName, 'h2', 'h3', 'h4', 'h5', 'h6'], HTMLH
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/directory-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/directory-element.js
 
 
 /**
@@ -56544,7 +56540,7 @@ class HTMLDirectoryElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/quote-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/quote-element.js
 
 
 /**
@@ -56556,9 +56552,9 @@ class HTMLQuoteElement extends element_HTMLElement {
   }
 }
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/commonjs/canvas.cjs
-var commonjs_canvas = __nccwpck_require__(9190);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/canvas-element.js
+// EXTERNAL MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/commonjs/canvas.cjs
+var commonjs_canvas = __nccwpck_require__(6029);
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/canvas-element.js
 
 
 
@@ -56612,7 +56608,7 @@ registerHTMLClass(canvas_element_tagName, HTMLCanvasElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/legend-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/legend-element.js
 
 
 /**
@@ -56624,7 +56620,7 @@ class HTMLLegendElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/option-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/option-element.js
 
 
 
@@ -56657,7 +56653,7 @@ registerHTMLClass(option_element_tagName, HTMLOptionElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/span-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/span-element.js
 
 
 /**
@@ -56669,7 +56665,7 @@ class HTMLSpanElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/meter-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/meter-element.js
 
 
 /**
@@ -56681,7 +56677,7 @@ class HTMLMeterElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/video-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/video-element.js
 
 
 /**
@@ -56693,7 +56689,7 @@ class HTMLVideoElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/table-cell-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/table-cell-element.js
 
 
 /**
@@ -56705,7 +56701,7 @@ class HTMLTableCellElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/title-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/title-element.js
 
 
 
@@ -56725,7 +56721,7 @@ registerHTMLClass(title_element_tagName, HTMLTitleElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/output-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/output-element.js
 
 
 /**
@@ -56737,7 +56733,7 @@ class HTMLOutputElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/table-row-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/table-row-element.js
 
 
 /**
@@ -56749,7 +56745,7 @@ class HTMLTableRowElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/data-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/data-element.js
 
 
 /**
@@ -56761,7 +56757,7 @@ class HTMLDataElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/menu-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/menu-element.js
 
 
 /**
@@ -56773,7 +56769,7 @@ class HTMLMenuElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/select-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/select-element.js
 
 
 
@@ -56819,7 +56815,7 @@ registerHTMLClass(select_element_tagName, HTMLSelectElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/br-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/br-element.js
 
 
 /**
@@ -56831,7 +56827,7 @@ class HTMLBRElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/button-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/button-element.js
 
 
 
@@ -56863,7 +56859,7 @@ registerHTMLClass(button_element_tagName, HTMLButtonElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/map-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/map-element.js
 
 
 /**
@@ -56875,7 +56871,7 @@ class HTMLMapElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/opt-group-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/opt-group-element.js
 
 
 /**
@@ -56887,7 +56883,7 @@ class HTMLOptGroupElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/d-list-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/d-list-element.js
 
 
 /**
@@ -56899,7 +56895,7 @@ class HTMLDListElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/text-area-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/text-area-element.js
 
 
 
@@ -56937,7 +56933,7 @@ registerHTMLClass(text_area_element_tagName, HTMLTextAreaElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/font-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/font-element.js
 
 
 /**
@@ -56949,7 +56945,7 @@ class HTMLFontElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/div-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/div-element.js
 
 
 /**
@@ -56961,7 +56957,7 @@ class HTMLDivElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/link-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/link-element.js
 
 
 
@@ -57003,7 +56999,7 @@ registerHTMLClass(link_element_tagName, HTMLLinkElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/slot-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/slot-element.js
 
 
 
@@ -57066,7 +57062,7 @@ registerHTMLClass(slot_element_tagName, HTMLSlotElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/form-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/form-element.js
 
 
 /**
@@ -57078,7 +57074,7 @@ class HTMLFormElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/image-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/image-element.js
 
 
 
@@ -57122,7 +57118,7 @@ registerHTMLClass(image_element_tagName, HTMLImageElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/pre-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/pre-element.js
 
 
 /**
@@ -57134,7 +57130,7 @@ class HTMLPreElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/u-list-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/u-list-element.js
 
 
 /**
@@ -57146,7 +57142,7 @@ class HTMLUListElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/meta-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/meta-element.js
 
 
 
@@ -57182,7 +57178,7 @@ class HTMLMetaElement extends element_HTMLElement {
 registerHTMLClass(meta_element_tagName, HTMLMetaElement);
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/picture-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/picture-element.js
 
 
 /**
@@ -57194,7 +57190,7 @@ class HTMLPictureElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/area-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/area-element.js
 
 
 /**
@@ -57206,7 +57202,7 @@ class HTMLAreaElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/o-list-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/o-list-element.js
 
 
 /**
@@ -57218,7 +57214,7 @@ class HTMLOListElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/table-caption-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/table-caption-element.js
 
 
 /**
@@ -57230,7 +57226,7 @@ class HTMLTableCaptionElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/anchor-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/anchor-element.js
 
 
 
@@ -57269,7 +57265,7 @@ registerHTMLClass(anchor_element_tagName, HTMLAnchorElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/label-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/label-element.js
 
 
 /**
@@ -57281,7 +57277,7 @@ class HTMLLabelElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/unknown-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/unknown-element.js
 
 
 /**
@@ -57293,7 +57289,7 @@ class HTMLUnknownElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/mod-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/mod-element.js
 
 
 /**
@@ -57305,7 +57301,7 @@ class HTMLModElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/details-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/details-element.js
 
 
 /**
@@ -57317,7 +57313,7 @@ class HTMLDetailsElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/source-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/source-element.js
 
 
 
@@ -57352,7 +57348,7 @@ registerHTMLClass(source_element_tagName, HTMLSourceElement);
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/track-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/track-element.js
 
 
 /**
@@ -57364,7 +57360,7 @@ class HTMLTrackElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/marquee-element.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/marquee-element.js
 
 
 /**
@@ -57376,7 +57372,7 @@ class HTMLMarqueeElement extends element_HTMLElement {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/html-classes.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/html-classes.js
 
 
 
@@ -57519,7 +57515,7 @@ const HTMLClasses = {
   HTMLMarqueeElement: HTMLMarqueeElement
 };
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/mime.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/mime.js
 // TODO: ensure all these are text only
 // /^(?:plaintext|script|style|textarea|title|xmp)$/i
 
@@ -57552,7 +57548,7 @@ const Mime = {
   }
 };
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/custom-event.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/custom-event.js
 // https://dom.spec.whatwg.org/#interface-customevent
 
 /* c8 ignore start */
@@ -57573,7 +57569,7 @@ class CustomEvent extends GlobalEvent {
 
 /* c8 ignore stop */
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/input-event.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/input-event.js
 // https://dom.spec.whatwg.org/#interface-customevent
 
 /* c8 ignore start */
@@ -57597,7 +57593,7 @@ class InputEvent extends GlobalEvent {
 }
 /* c8 ignore stop */
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/image.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/image.js
 
 
 const ImageClass = ownerDocument =>
@@ -57620,7 +57616,7 @@ class Image extends HTMLImageElement {
   }
 };
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/range.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/range.js
 // https://dom.spec.whatwg.org/#concept-live-range
 
 
@@ -57749,7 +57745,7 @@ class Range {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/tree-walker.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/tree-walker.js
 
 
 
@@ -57798,7 +57794,7 @@ class TreeWalker {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/document.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/document.js
 
 
 
@@ -58084,7 +58080,7 @@ setPrototypeOf(
   document_Document
 ).prototype = document_Document.prototype;
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/html/document.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/html/document.js
 
 
 
@@ -58189,7 +58185,7 @@ class document_HTMLDocument extends document_Document {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/svg/document.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/svg/document.js
 
 
 
@@ -58203,7 +58199,7 @@ class SVGDocument extends document_Document {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/xml/document.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/xml/document.js
 
 
 
@@ -58217,7 +58213,7 @@ class XMLDocument extends document_Document {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/dom/parser.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/dom/parser.js
 
 
 
@@ -58258,7 +58254,7 @@ class DOMParser {
   }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/shared/parse-json.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/shared/parse-json.js
 
 
 
@@ -58381,7 +58377,7 @@ const parseJSON = value => {
  */
 const toJSON = node => node.toJSON();
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/interface/node-filter.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/interface/node-filter.js
 
 
 class NodeFilter {
@@ -58392,7 +58388,7 @@ class NodeFilter {
   static get SHOW_TEXT() { return SHOW_TEXT; }
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc3/node_modules/linkedom/esm/index.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/linkedom@0.18.15_canvas@4.0.0-rc4/node_modules/linkedom/esm/index.js
 
 
 
@@ -58451,7 +58447,7 @@ async function genSVG(words) {
 
 /***/ }),
 
-/***/ 2752:
+/***/ 5451:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)(__nccwpck_require__.ab + "canvas.node")
@@ -58772,7 +58768,7 @@ module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("util");
 
 /***/ }),
 
-/***/ 7448:
+/***/ 5065:
 /***/ ((module) => {
 
 class Canvas {
@@ -58795,14 +58791,14 @@ module.exports = {
 
 /***/ }),
 
-/***/ 9190:
+/***/ 6029:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
 /* c8 ignore start */
 try {
-  module.exports = __nccwpck_require__(8994);
+  module.exports = __nccwpck_require__(5327);
 } catch (fallback) {
-  module.exports = __nccwpck_require__(7448);
+  module.exports = __nccwpck_require__(5065);
 }
 /* c8 ignore stop */
 
@@ -61732,10 +61728,10 @@ function getIDToken(aud) {
 
 /***/ }),
 
-/***/ 3583:
+/***/ 8762:
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"name":"canvas","description":"Canvas graphics API backed by Cairo","version":"4.0.0-rc3","author":"TJ Holowaychuk <tj@learnboost.com>","main":"index.js","browser":"browser.js","types":"index.d.ts","contributors":["Nathan Rajlich <nathan@tootallnate.net>","Rod Vagg <r@va.gg>","Juriy Zaytsev <kangax@gmail.com>"],"keywords":["canvas","graphic","graphics","pixman","cairo","image","images","pdf"],"homepage":"https://github.com/Automattic/node-canvas","repository":{"type":"git","url":"https://github.com/Automattic/node-canvas"},"scripts":{"prebenchmark":"zig build","benchmark":"node benchmarks/run.js","lint":"standard examples/*.js test/server.js test/public/*.js benchmarks/run.js lib/context2d.js util/has_lib.js browser.js index.js","test":"mocha test/*.test.js","pretest-server":"zig build","test-server":"node test/server.js","generate-wpt":"node ./test/wpt/generate.js","test-wpt":"mocha test/wpt/generated/*.js","tsd":"tsd"},"files":["build.zig","build.zig.zon","browser.js","index.d.ts","index.js","lib/","pkg/","src/","util/","!.zig-cache"],"workspaces":["./npm/*"],"devDependencies":{"@types/node":"^10.12.18","assert-rejects":"^1.0.0","express":"^4.16.3","js-yaml":"^4.1.0","mocha":"^11.7.6","pixelmatch":"^4.0.2","standard":"^12.0.1","tsd":"^0.29.0","typescript":"^4.2.2"},"optionalDependencies":{"canvas-darwin-arm64":"4.0.0-rc3","canvas-darwin-x64":"4.0.0-rc3","canvas-linux-arm-gnueabihf":"4.0.0-rc3","canvas-linux-x86-musl":"4.0.0-rc3","canvas-linux-x86-gnu":"4.0.0-rc3","canvas-linux-arm64-musl":"4.0.0-rc3","canvas-linux-arm64-gnu":"4.0.0-rc3","canvas-linux-riscv64-gnu":"4.0.0-rc3","canvas-linux-x64-musl":"4.0.0-rc3","canvas-linux-x64-gnu":"4.0.0-rc3","canvas-win32-arm64":"4.0.0-rc3","canvas-win32-x64":"4.0.0-rc3","canvas-win32-x86":"4.0.0-rc3"},"engines":{"node":">= 22"},"license":"MIT"}');
+module.exports = /*#__PURE__*/JSON.parse('{"name":"canvas","description":"Canvas graphics API backed by Cairo","version":"4.0.0-rc4","author":"TJ Holowaychuk <tj@learnboost.com>","main":"index.js","browser":"browser.js","types":"index.d.ts","contributors":["Nathan Rajlich <nathan@tootallnate.net>","Rod Vagg <r@va.gg>","Juriy Zaytsev <kangax@gmail.com>"],"keywords":["canvas","graphic","graphics","pixman","cairo","image","images","pdf"],"homepage":"https://github.com/Automattic/node-canvas","repository":{"type":"git","url":"https://github.com/Automattic/node-canvas"},"scripts":{"prebenchmark":"zig build","benchmark":"node benchmarks/run.js","lint":"standard examples/*.js test/server.js test/public/*.js benchmarks/run.js lib/context2d.js util/has_lib.js browser.js index.js","test":"mocha test/*.test.js","pretest-server":"zig build","test-server":"node test/server.js","generate-wpt":"node ./test/wpt/generate.js","test-wpt":"mocha test/wpt/generated/*.js","tsd":"tsd"},"files":["build.zig","build.zig.zon","browser.js","index.d.ts","index.js","lib/","pkg/","src/","util/","!.zig-cache"],"workspaces":["./npm/*"],"devDependencies":{"@types/node":"^10.12.18","assert-rejects":"^1.0.0","express":"^4.16.3","js-yaml":"^4.1.0","mocha":"^11.7.6","pixelmatch":"^4.0.2","standard":"^12.0.1","tsd":"^0.29.0","typescript":"^4.2.2"},"optionalDependencies":{"canvas-darwin-arm64":"4.0.0-rc4","canvas-darwin-x64":"4.0.0-rc4","canvas-linux-arm-gnueabihf":"4.0.0-rc4","canvas-linux-arm64-gnu":"4.0.0-rc4","canvas-linux-arm64-musl":"4.0.0-rc4","canvas-linux-riscv64-gnu":"4.0.0-rc4","canvas-linux-x64-gnu":"4.0.0-rc4","canvas-linux-x64-musl":"4.0.0-rc4","canvas-linux-x86-gnu":"4.0.0-rc4","canvas-linux-x86-musl":"4.0.0-rc4","canvas-win32-arm64":"4.0.0-rc4","canvas-win32-x64":"4.0.0-rc4","canvas-win32-x86":"4.0.0-rc4"},"engines":{"node":">= 22"},"license":"MIT"}');
 
 /***/ })
 
