@@ -2131,34 +2131,34 @@ __webpack_unused_export__ = debug; // for test
 
 /***/ },
 
-/***/ 6012
+/***/ 8045
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 var __webpack_unused_export__;
 
 
-const Client = __nccwpck_require__(3833)
-const Dispatcher = __nccwpck_require__(3727)
-const Pool = __nccwpck_require__(2288)
-const BalancedPool = __nccwpck_require__(4961)
-const Agent = __nccwpck_require__(9145)
-const ProxyAgent = __nccwpck_require__(3644)
-const EnvHttpProxyAgent = __nccwpck_require__(9165)
-const RetryAgent = __nccwpck_require__(2582)
-const errors = __nccwpck_require__(9775)
-const util = __nccwpck_require__(3828)
+const Client = __nccwpck_require__(2132)
+const Dispatcher = __nccwpck_require__(8278)
+const Pool = __nccwpck_require__(2601)
+const BalancedPool = __nccwpck_require__(6766)
+const Agent = __nccwpck_require__(378)
+const ProxyAgent = __nccwpck_require__(2435)
+const EnvHttpProxyAgent = __nccwpck_require__(3032)
+const RetryAgent = __nccwpck_require__(3377)
+const errors = __nccwpck_require__(542)
+const util = __nccwpck_require__(737)
 const { InvalidArgumentError } = errors
-const api = __nccwpck_require__(395)
-const buildConnector = __nccwpck_require__(5788)
-const MockClient = __nccwpck_require__(6977)
-const MockAgent = __nccwpck_require__(4929)
-const MockPool = __nccwpck_require__(8344)
-const mockErrors = __nccwpck_require__(249)
-const RetryHandler = __nccwpck_require__(6796)
-const { getGlobalDispatcher, setGlobalDispatcher } = __nccwpck_require__(6001)
-const DecoratorHandler = __nccwpck_require__(4583)
-const RedirectHandler = __nccwpck_require__(9358)
-const createRedirectInterceptor = __nccwpck_require__(1152)
+const api = __nccwpck_require__(4462)
+const buildConnector = __nccwpck_require__(4327)
+const MockClient = __nccwpck_require__(8746)
+const MockAgent = __nccwpck_require__(972)
+const MockPool = __nccwpck_require__(5671)
+const mockErrors = __nccwpck_require__(8502)
+const RetryHandler = __nccwpck_require__(5989)
+const { getGlobalDispatcher, setGlobalDispatcher } = __nccwpck_require__(2050)
+const DecoratorHandler = __nccwpck_require__(8206)
+const RedirectHandler = __nccwpck_require__(2709)
+const createRedirectInterceptor = __nccwpck_require__(1247)
 
 Object.assign(Dispatcher.prototype, api)
 
@@ -2176,10 +2176,10 @@ __webpack_unused_export__ = DecoratorHandler
 __webpack_unused_export__ = RedirectHandler
 __webpack_unused_export__ = createRedirectInterceptor
 __webpack_unused_export__ = {
-  redirect: __nccwpck_require__(6494),
-  retry: __nccwpck_require__(8294),
-  dump: __nccwpck_require__(7336),
-  dns: __nccwpck_require__(7399)
+  redirect: __nccwpck_require__(705),
+  retry: __nccwpck_require__(1799),
+  dump: __nccwpck_require__(4687),
+  dns: __nccwpck_require__(6750)
 }
 
 __webpack_unused_export__ = buildConnector
@@ -2241,7 +2241,7 @@ function makeDispatcher (fn) {
 __webpack_unused_export__ = setGlobalDispatcher
 __webpack_unused_export__ = getGlobalDispatcher
 
-const fetchImpl = (__nccwpck_require__(5666).fetch)
+const fetchImpl = (__nccwpck_require__(7447).fetch)
 __webpack_unused_export__ = async function fetch (init, options = undefined) {
   try {
     return await fetchImpl(init, options)
@@ -2253,39 +2253,39 @@ __webpack_unused_export__ = async function fetch (init, options = undefined) {
     throw err
   }
 }
-/* unused reexport */ __nccwpck_require__(3768).Headers
-/* unused reexport */ __nccwpck_require__(607).Response
-/* unused reexport */ __nccwpck_require__(7531).Request
-/* unused reexport */ __nccwpck_require__(3234).FormData
+/* unused reexport */ __nccwpck_require__(7273).Headers
+/* unused reexport */ __nccwpck_require__(3312).Response
+/* unused reexport */ __nccwpck_require__(5054).Request
+/* unused reexport */ __nccwpck_require__(1029).FormData
 __webpack_unused_export__ = globalThis.File ?? (__nccwpck_require__(4573).File)
-/* unused reexport */ __nccwpck_require__(5799).FileReader
+/* unused reexport */ __nccwpck_require__(9164).FileReader
 
-const { setGlobalOrigin, getGlobalOrigin } = __nccwpck_require__(8919)
+const { setGlobalOrigin, getGlobalOrigin } = __nccwpck_require__(4408)
 
 __webpack_unused_export__ = setGlobalOrigin
 __webpack_unused_export__ = getGlobalOrigin
 
-const { CacheStorage } = __nccwpck_require__(3353)
-const { kConstruct } = __nccwpck_require__(1713)
+const { CacheStorage } = __nccwpck_require__(7734)
+const { kConstruct } = __nccwpck_require__(1140)
 
 // Cache & CacheStorage are tightly coupled with fetch. Even if it may run
 // in an older version of Node, it doesn't have any use without fetch.
 __webpack_unused_export__ = new CacheStorage(kConstruct)
 
-const { deleteCookie, getCookies, getSetCookies, setCookie } = __nccwpck_require__(6617)
+const { deleteCookie, getCookies, getSetCookies, setCookie } = __nccwpck_require__(9532)
 
 __webpack_unused_export__ = deleteCookie
 __webpack_unused_export__ = getCookies
 __webpack_unused_export__ = getSetCookies
 __webpack_unused_export__ = setCookie
 
-const { parseMIMEType, serializeAMimeType } = __nccwpck_require__(2696)
+const { parseMIMEType, serializeAMimeType } = __nccwpck_require__(59)
 
 __webpack_unused_export__ = parseMIMEType
 __webpack_unused_export__ = serializeAMimeType
 
-const { CloseEvent, ErrorEvent, MessageEvent } = __nccwpck_require__(3984)
-/* unused reexport */ __nccwpck_require__(2546).WebSocket
+const { CloseEvent, ErrorEvent, MessageEvent } = __nccwpck_require__(1859)
+/* unused reexport */ __nccwpck_require__(8031).WebSocket
 __webpack_unused_export__ = CloseEvent
 __webpack_unused_export__ = ErrorEvent
 __webpack_unused_export__ = MessageEvent
@@ -2301,18 +2301,18 @@ __webpack_unused_export__ = MockPool
 __webpack_unused_export__ = MockAgent
 __webpack_unused_export__ = mockErrors
 
-const { EventSource } = __nccwpck_require__(4906)
+const { EventSource } = __nccwpck_require__(6135)
 
 __webpack_unused_export__ = EventSource
 
 
 /***/ },
 
-/***/ 1826
+/***/ 5317
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
-const { addAbortListener } = __nccwpck_require__(3828)
-const { RequestAbortedError } = __nccwpck_require__(9775)
+const { addAbortListener } = __nccwpck_require__(737)
+const { RequestAbortedError } = __nccwpck_require__(542)
 
 const kListener = Symbol('kListener')
 const kSignal = Symbol('kSignal')
@@ -2372,16 +2372,16 @@ module.exports = {
 
 /***/ },
 
-/***/ 96
+/***/ 89
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const assert = __nccwpck_require__(4589)
 const { AsyncResource } = __nccwpck_require__(6698)
-const { InvalidArgumentError, SocketError } = __nccwpck_require__(9775)
-const util = __nccwpck_require__(3828)
-const { addSignal, removeSignal } = __nccwpck_require__(1826)
+const { InvalidArgumentError, SocketError } = __nccwpck_require__(542)
+const util = __nccwpck_require__(737)
+const { addSignal, removeSignal } = __nccwpck_require__(5317)
 
 class ConnectHandler extends AsyncResource {
   constructor (opts, callback) {
@@ -2487,7 +2487,7 @@ module.exports = connect
 
 /***/ },
 
-/***/ 682
+/***/ 6785
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -2501,10 +2501,10 @@ const {
   InvalidArgumentError,
   InvalidReturnValueError,
   RequestAbortedError
-} = __nccwpck_require__(9775)
-const util = __nccwpck_require__(3828)
+} = __nccwpck_require__(542)
+const util = __nccwpck_require__(737)
 const { AsyncResource } = __nccwpck_require__(6698)
-const { addSignal, removeSignal } = __nccwpck_require__(1826)
+const { addSignal, removeSignal } = __nccwpck_require__(5317)
 const assert = __nccwpck_require__(4589)
 
 const kResume = Symbol('resume')
@@ -2745,16 +2745,16 @@ module.exports = pipeline
 
 /***/ },
 
-/***/ 7999
+/***/ 5882
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const assert = __nccwpck_require__(4589)
-const { Readable } = __nccwpck_require__(2379)
-const { InvalidArgumentError, RequestAbortedError } = __nccwpck_require__(9775)
-const util = __nccwpck_require__(3828)
-const { getResolveErrorBodyCallback } = __nccwpck_require__(4787)
+const { Readable } = __nccwpck_require__(3764)
+const { InvalidArgumentError, RequestAbortedError } = __nccwpck_require__(542)
+const util = __nccwpck_require__(737)
+const { getResolveErrorBodyCallback } = __nccwpck_require__(2368)
 const { AsyncResource } = __nccwpck_require__(6698)
 
 class RequestHandler extends AsyncResource {
@@ -2966,18 +2966,18 @@ module.exports.RequestHandler = RequestHandler
 
 /***/ },
 
-/***/ 1263
+/***/ 4639
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const assert = __nccwpck_require__(4589)
 const { finished, PassThrough } = __nccwpck_require__(7075)
-const { InvalidArgumentError, InvalidReturnValueError } = __nccwpck_require__(9775)
-const util = __nccwpck_require__(3828)
-const { getResolveErrorBodyCallback } = __nccwpck_require__(4787)
+const { InvalidArgumentError, InvalidReturnValueError } = __nccwpck_require__(542)
+const util = __nccwpck_require__(737)
+const { getResolveErrorBodyCallback } = __nccwpck_require__(2368)
 const { AsyncResource } = __nccwpck_require__(6698)
-const { addSignal, removeSignal } = __nccwpck_require__(1826)
+const { addSignal, removeSignal } = __nccwpck_require__(5317)
 
 class StreamHandler extends AsyncResource {
   constructor (opts, factory, callback) {
@@ -3027,6 +3027,9 @@ class StreamHandler extends AsyncResource {
     this.body = body
     this.onInfo = onInfo || null
     this.throwOnError = throwOnError || false
+    // Set once the factory's writable is tracked: from then on its lifecycle
+    // owns the callback, which must not be invoked from onError.
+    this.responseStarted = false
 
     if (util.isStream(body)) {
       body.on('error', (err) => {
@@ -3105,12 +3108,16 @@ class StreamHandler extends AsyncResource {
         }
 
         this.callback = null
-        this.runInAsyncScope(callback, null, err || null, { opaque, trailers })
+        if (callback) {
+          this.runInAsyncScope(callback, null, err || null, { opaque, trailers })
+        }
 
         if (err) {
           abort()
         }
       })
+
+      this.responseStarted = true
     }
 
     res.on('drain', resume)
@@ -3154,7 +3161,7 @@ class StreamHandler extends AsyncResource {
     if (res) {
       this.res = null
       util.destroy(res, err)
-    } else if (callback) {
+    } else if (callback && !this.responseStarted) {
       this.callback = null
       queueMicrotask(() => {
         this.runInAsyncScope(callback, null, err, { opaque })
@@ -3193,15 +3200,15 @@ module.exports = stream
 
 /***/ },
 
-/***/ 4270
+/***/ 275
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { InvalidArgumentError, SocketError } = __nccwpck_require__(9775)
+const { InvalidArgumentError, SocketError } = __nccwpck_require__(542)
 const { AsyncResource } = __nccwpck_require__(6698)
-const util = __nccwpck_require__(3828)
-const { addSignal, removeSignal } = __nccwpck_require__(1826)
+const util = __nccwpck_require__(737)
+const { addSignal, removeSignal } = __nccwpck_require__(5317)
 const assert = __nccwpck_require__(4589)
 
 class UpgradeHandler extends AsyncResource {
@@ -3308,21 +3315,21 @@ module.exports = upgrade
 
 /***/ },
 
-/***/ 395
+/***/ 4462
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-module.exports.request = __nccwpck_require__(7999)
-module.exports.stream = __nccwpck_require__(1263)
-module.exports.pipeline = __nccwpck_require__(682)
-module.exports.upgrade = __nccwpck_require__(4270)
-module.exports.connect = __nccwpck_require__(96)
+module.exports.request = __nccwpck_require__(5882)
+module.exports.stream = __nccwpck_require__(4639)
+module.exports.pipeline = __nccwpck_require__(6785)
+module.exports.upgrade = __nccwpck_require__(275)
+module.exports.connect = __nccwpck_require__(89)
 
 
 /***/ },
 
-/***/ 2379
+/***/ 3764
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 // Ported from https://github.com/nodejs/undici/pull/907
@@ -3331,9 +3338,9 @@ module.exports.connect = __nccwpck_require__(96)
 
 const assert = __nccwpck_require__(4589)
 const { Readable } = __nccwpck_require__(7075)
-const { RequestAbortedError, NotSupportedError, InvalidArgumentError, AbortError } = __nccwpck_require__(9775)
-const util = __nccwpck_require__(3828)
-const { ReadableStreamFrom } = __nccwpck_require__(3828)
+const { RequestAbortedError, NotSupportedError, InvalidArgumentError, AbortError } = __nccwpck_require__(542)
+const util = __nccwpck_require__(737)
+const { ReadableStreamFrom } = __nccwpck_require__(737)
 
 const kConsume = Symbol('kConsume')
 const kReading = Symbol('kReading')
@@ -3714,15 +3721,15 @@ module.exports = { Readable: BodyReadable, chunksDecode }
 
 /***/ },
 
-/***/ 4787
+/***/ 2368
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 const assert = __nccwpck_require__(4589)
 const {
   ResponseStatusCodeError
-} = __nccwpck_require__(9775)
+} = __nccwpck_require__(542)
 
-const { chunksDecode } = __nccwpck_require__(2379)
+const { chunksDecode } = __nccwpck_require__(3764)
 const CHUNK_LIMIT = 128 * 1024
 
 async function getResolveErrorBodyCallback ({ callback, body, contentType, statusCode, statusMessage, headers }) {
@@ -3814,16 +3821,16 @@ module.exports = {
 
 /***/ },
 
-/***/ 5788
+/***/ 4327
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const net = __nccwpck_require__(7030)
 const assert = __nccwpck_require__(4589)
-const util = __nccwpck_require__(3828)
-const { InvalidArgumentError, ConnectTimeoutError } = __nccwpck_require__(9775)
-const timers = __nccwpck_require__(2935)
+const util = __nccwpck_require__(737)
+const { InvalidArgumentError, ConnectTimeoutError } = __nccwpck_require__(542)
+const timers = __nccwpck_require__(1782)
 
 function noop () {}
 
@@ -4061,7 +4068,7 @@ module.exports = buildConnector
 
 /***/ },
 
-/***/ 8635
+/***/ 5952
 (module) {
 
 
@@ -4186,7 +4193,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 1642
+/***/ 9093
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -4395,7 +4402,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 9775
+/***/ 542
 (module) {
 
 
@@ -4827,7 +4834,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 4739
+/***/ 8540
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -4835,7 +4842,7 @@ module.exports = {
 const {
   InvalidArgumentError,
   NotSupportedError
-} = __nccwpck_require__(9775)
+} = __nccwpck_require__(542)
 const assert = __nccwpck_require__(4589)
 const {
   isValidHTTPToken,
@@ -4850,9 +4857,9 @@ const {
   validateHandler,
   getServerName,
   normalizedMethodRecords
-} = __nccwpck_require__(3828)
-const { channels } = __nccwpck_require__(1642)
-const { headerNameLowerCasedRecord } = __nccwpck_require__(8635)
+} = __nccwpck_require__(737)
+const { channels } = __nccwpck_require__(9093)
+const { headerNameLowerCasedRecord } = __nccwpck_require__(5952)
 
 // Verifies that a given path is valid does not contain control chars \x00 to \x20
 const invalidPathRegex = /[^\u0021-\u00ff]/
@@ -5316,7 +5323,7 @@ module.exports = Request
 
 /***/ },
 
-/***/ 8231
+/***/ 7376
 (module) {
 
 module.exports = {
@@ -5390,7 +5397,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 2524
+/***/ 6985
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -5398,7 +5405,7 @@ module.exports = {
 const {
   wellknownHeaderNames,
   headerNameLowerCasedRecord
-} = __nccwpck_require__(8635)
+} = __nccwpck_require__(5952)
 
 class TstNode {
   /** @type {any} */
@@ -5549,13 +5556,13 @@ module.exports = {
 
 /***/ },
 
-/***/ 3828
+/***/ 737
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const assert = __nccwpck_require__(4589)
-const { kDestroyed, kBodyUsed, kListeners, kBody } = __nccwpck_require__(8231)
+const { kDestroyed, kBodyUsed, kListeners, kBody } = __nccwpck_require__(7376)
 const { IncomingMessage } = __nccwpck_require__(7067)
 const stream = __nccwpck_require__(7075)
 const net = __nccwpck_require__(7030)
@@ -5563,9 +5570,9 @@ const { Blob } = __nccwpck_require__(4573)
 const nodeUtil = __nccwpck_require__(7975)
 const { stringify } = __nccwpck_require__(1792)
 const { EventEmitter: EE } = __nccwpck_require__(8474)
-const { InvalidArgumentError } = __nccwpck_require__(9775)
-const { headerNameLowerCasedRecord } = __nccwpck_require__(8635)
-const { tree } = __nccwpck_require__(2524)
+const { InvalidArgumentError } = __nccwpck_require__(542)
+const { headerNameLowerCasedRecord } = __nccwpck_require__(5952)
+const { tree } = __nccwpck_require__(6985)
 
 const [nodeMajor, nodeMinor] = process.versions.node.split('.').map(v => Number(v))
 
@@ -6275,18 +6282,18 @@ module.exports = {
 
 /***/ },
 
-/***/ 9145
+/***/ 378
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { InvalidArgumentError } = __nccwpck_require__(9775)
-const { kClients, kRunning, kClose, kDestroy, kDispatch, kInterceptors } = __nccwpck_require__(8231)
-const DispatcherBase = __nccwpck_require__(3925)
-const Pool = __nccwpck_require__(2288)
-const Client = __nccwpck_require__(3833)
-const util = __nccwpck_require__(3828)
-const createRedirectInterceptor = __nccwpck_require__(1152)
+const { InvalidArgumentError } = __nccwpck_require__(542)
+const { kClients, kRunning, kClose, kDestroy, kDispatch, kInterceptors } = __nccwpck_require__(7376)
+const DispatcherBase = __nccwpck_require__(3382)
+const Pool = __nccwpck_require__(2601)
+const Client = __nccwpck_require__(2132)
+const util = __nccwpck_require__(737)
+const createRedirectInterceptor = __nccwpck_require__(1247)
 
 const kOnConnect = Symbol('onConnect')
 const kOnDisconnect = Symbol('onDisconnect')
@@ -6415,7 +6422,7 @@ module.exports = Agent
 
 /***/ },
 
-/***/ 4961
+/***/ 6766
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -6423,7 +6430,7 @@ module.exports = Agent
 const {
   BalancedPoolMissingUpstreamError,
   InvalidArgumentError
-} = __nccwpck_require__(9775)
+} = __nccwpck_require__(542)
 const {
   PoolBase,
   kClients,
@@ -6431,10 +6438,10 @@ const {
   kAddClient,
   kRemoveClient,
   kGetDispatcher
-} = __nccwpck_require__(7780)
-const Pool = __nccwpck_require__(2288)
-const { kUrl, kInterceptors } = __nccwpck_require__(8231)
-const { parseOrigin } = __nccwpck_require__(3828)
+} = __nccwpck_require__(2611)
+const Pool = __nccwpck_require__(2601)
+const { kUrl, kInterceptors } = __nccwpck_require__(7376)
+const { parseOrigin } = __nccwpck_require__(737)
 const kFactory = Symbol('factory')
 
 const kOptions = Symbol('options')
@@ -6631,7 +6638,7 @@ module.exports = BalancedPool
 
 /***/ },
 
-/***/ 7969
+/***/ 9794
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -6639,9 +6646,9 @@ module.exports = BalancedPool
 /* global WebAssembly */
 
 const assert = __nccwpck_require__(4589)
-const util = __nccwpck_require__(3828)
-const { channels } = __nccwpck_require__(1642)
-const timers = __nccwpck_require__(2935)
+const util = __nccwpck_require__(737)
+const { channels } = __nccwpck_require__(9093)
+const timers = __nccwpck_require__(1782)
 const {
   RequestContentLengthMismatchError,
   ResponseContentLengthMismatchError,
@@ -6654,7 +6661,7 @@ const {
   BodyTimeoutError,
   HTTPParserError,
   ResponseExceededMaxSizeError
-} = __nccwpck_require__(9775)
+} = __nccwpck_require__(542)
 const {
   kUrl,
   kReset,
@@ -6687,9 +6694,9 @@ const {
   kOnError,
   kResume,
   kHTTPContext
-} = __nccwpck_require__(8231)
+} = __nccwpck_require__(7376)
 
-const constants = __nccwpck_require__(1988)
+const constants = __nccwpck_require__(5435)
 const EMPTY_BUF = Buffer.alloc(0)
 const FastBuffer = Buffer[Symbol.species]
 const addListener = util.addListener
@@ -6701,11 +6708,11 @@ const kSocketUsed = Symbol('kSocketUsed')
 let extractBody
 
 async function lazyllhttp () {
-  const llhttpWasmData = process.env.JEST_WORKER_ID ? __nccwpck_require__(2538) : undefined
+  const llhttpWasmData = process.env.JEST_WORKER_ID ? __nccwpck_require__(629) : undefined
 
   let mod
   try {
-    mod = await WebAssembly.compile(__nccwpck_require__(7478))
+    mod = await WebAssembly.compile(__nccwpck_require__(807))
   } catch (e) {
     /* istanbul ignore next */
 
@@ -6713,7 +6720,7 @@ async function lazyllhttp () {
     // being enabled, but the occurring of this other error
     // * https://github.com/emscripten-core/emscripten/issues/11495
     // got me to remove that check to avoid breaking Node 12.
-    mod = await WebAssembly.compile(llhttpWasmData || __nccwpck_require__(2538))
+    mod = await WebAssembly.compile(llhttpWasmData || __nccwpck_require__(629))
   }
 
   return await WebAssembly.instantiate(mod, {
@@ -6939,9 +6946,31 @@ class Parser {
   finish () {
     assert(currentParser === null)
     assert(this.ptr != null)
-    assert(!this.paused)
 
     const { llhttp } = this
+
+    // The peer closed the connection. If the body parser was paused by
+    // backpressure we must finish parsing before signalling EOF, otherwise
+    // llhttp_finish() would crash (it used to assert !paused) or report a
+    // half-parsed message. Backpressure is advisory here: onData keeps buffering
+    // delivered bytes into the response stream, so resume across pauses and
+    // drain whatever is still buffered on the socket. A Content-Length/chunked
+    // body reaches on_message_complete during execute(); an EOF-delimited body
+    // stays paused (its length is unknown) and is completed by llhttp_finish().
+    if (this.paused) {
+      let data
+      do {
+        llhttp.llhttp_resume(this.ptr)
+        this.paused = false
+        data = this.socket.read() || EMPTY_BUF
+        this.execute(data)
+      } while (this.paused && data.length > 0)
+
+      if (this.paused) {
+        llhttp.llhttp_resume(this.ptr)
+        this.paused = false
+      }
+    }
 
     let ret
 
@@ -7628,7 +7657,7 @@ function writeH1 (client, request) {
 
   if (util.isFormDataLike(body)) {
     if (!extractBody) {
-      extractBody = (__nccwpck_require__(9360).extractBody)
+      extractBody = (__nccwpck_require__(2871).extractBody)
     }
 
     const [bodyStream, contentType] = extractBody(body)
@@ -8151,7 +8180,7 @@ module.exports = connectH1
 
 /***/ },
 
-/***/ 1624
+/***/ 6591
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -8159,13 +8188,13 @@ module.exports = connectH1
 const assert = __nccwpck_require__(4589)
 const { errorMonitor } = __nccwpck_require__(8474)
 const { pipeline } = __nccwpck_require__(7075)
-const util = __nccwpck_require__(3828)
+const util = __nccwpck_require__(737)
 const {
   RequestContentLengthMismatchError,
   RequestAbortedError,
   SocketError,
   InformationalError
-} = __nccwpck_require__(9775)
+} = __nccwpck_require__(542)
 const {
   kUrl,
   kReset,
@@ -8184,7 +8213,7 @@ const {
   kResume,
   kSize,
   kHTTPContext
-} = __nccwpck_require__(8231)
+} = __nccwpck_require__(7376)
 
 const kOpenStreams = Symbol('open streams')
 
@@ -8590,7 +8619,7 @@ function writeH2 (client, request) {
   let contentLength = util.bodyLength(body)
 
   if (util.isFormDataLike(body)) {
-    extractBody ??= (__nccwpck_require__(9360).extractBody)
+    extractBody ??= (__nccwpck_require__(2871).extractBody)
 
     const [bodyStream, contentType] = extractBody(body)
     headers['content-type'] = contentType
@@ -8950,7 +8979,7 @@ module.exports = connectH2
 
 /***/ },
 
-/***/ 3833
+/***/ 2132
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 // @ts-check
@@ -8960,16 +8989,16 @@ module.exports = connectH2
 const assert = __nccwpck_require__(4589)
 const net = __nccwpck_require__(7030)
 const http = __nccwpck_require__(7067)
-const util = __nccwpck_require__(3828)
-const { channels } = __nccwpck_require__(1642)
-const Request = __nccwpck_require__(4739)
-const DispatcherBase = __nccwpck_require__(3925)
+const util = __nccwpck_require__(737)
+const { channels } = __nccwpck_require__(9093)
+const Request = __nccwpck_require__(8540)
+const DispatcherBase = __nccwpck_require__(3382)
 const {
   InvalidArgumentError,
   InformationalError,
   ClientDestroyedError
-} = __nccwpck_require__(9775)
-const buildConnector = __nccwpck_require__(5788)
+} = __nccwpck_require__(542)
+const buildConnector = __nccwpck_require__(4327)
 const {
   kUrl,
   kServerName,
@@ -9011,9 +9040,9 @@ const {
   kHTTPContext,
   kMaxConcurrentStreams,
   kResume
-} = __nccwpck_require__(8231)
-const connectH1 = __nccwpck_require__(7969)
-const connectH2 = __nccwpck_require__(1624)
+} = __nccwpck_require__(7376)
+const connectH1 = __nccwpck_require__(9794)
+const connectH2 = __nccwpck_require__(6591)
 let deprecatedInterceptorWarned = false
 
 const kClosedResolve = Symbol('kClosedResolve')
@@ -9321,7 +9350,7 @@ class Client extends DispatcherBase {
   }
 }
 
-const createRedirectInterceptor = __nccwpck_require__(1152)
+const createRedirectInterceptor = __nccwpck_require__(1247)
 
 function onError (client, err) {
   if (
@@ -9581,19 +9610,19 @@ module.exports = Client
 
 /***/ },
 
-/***/ 3925
+/***/ 3382
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const buffer = __nccwpck_require__(4573)
-const Dispatcher = __nccwpck_require__(3727)
+const Dispatcher = __nccwpck_require__(8278)
 const {
   ClientDestroyedError,
   ClientClosedError,
   InvalidArgumentError
-} = __nccwpck_require__(9775)
-const { kDestroy, kClose, kClosed, kDestroyed, kDispatch, kInterceptors } = __nccwpck_require__(8231)
+} = __nccwpck_require__(542)
+const { kDestroy, kClose, kClosed, kDestroyed, kDispatch, kInterceptors } = __nccwpck_require__(7376)
 
 const kOnDestroyed = Symbol('onDestroyed')
 const kOnClosed = Symbol('onClosed')
@@ -9796,7 +9825,7 @@ module.exports = DispatcherBase
 
 /***/ },
 
-/***/ 3727
+/***/ 8278
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -9868,15 +9897,15 @@ module.exports = Dispatcher
 
 /***/ },
 
-/***/ 9165
+/***/ 3032
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const DispatcherBase = __nccwpck_require__(3925)
-const { kClose, kDestroy, kClosed, kDestroyed, kDispatch, kNoProxyAgent, kHttpProxyAgent, kHttpsProxyAgent } = __nccwpck_require__(8231)
-const ProxyAgent = __nccwpck_require__(3644)
-const Agent = __nccwpck_require__(9145)
+const DispatcherBase = __nccwpck_require__(3382)
+const { kClose, kDestroy, kClosed, kDestroyed, kDispatch, kNoProxyAgent, kHttpProxyAgent, kHttpsProxyAgent } = __nccwpck_require__(7376)
+const ProxyAgent = __nccwpck_require__(2435)
+const Agent = __nccwpck_require__(378)
 
 const DEFAULT_PORTS = {
   'http:': 80,
@@ -9903,18 +9932,36 @@ class EnvHttpProxyAgent extends DispatcherBase {
 
     const { httpProxy, httpsProxy, noProxy, ...agentOpts } = opts
 
-    this[kNoProxyAgent] = new Agent(agentOpts)
+    // The environment picks the route (direct, NO_PROXY or proxied), so the
+    // TLS options for the target must apply on every route, merged the same
+    // way: field by field, `connect` over `requestTls` over `tls`. The direct
+    // Agent reads them from `connect` and `tls`, a ProxyAgent from
+    // `requestTls`. A `connect` function is a custom connector: it is used
+    // as-is on direct routes and cannot be applied to the target of a proxy.
+    const { connect, tls, requestTls } = agentOpts
+    const connectOpts = typeof connect === 'function' ? undefined : connect
+    const tlsOpts = typeof tls === 'object' ? tls : undefined
+
+    this[kNoProxyAgent] = new Agent(
+      requestTls && typeof connect !== 'function'
+        ? { ...agentOpts, connect: { ...requestTls, ...connect } }
+        : agentOpts
+    )
+
+    const proxyOpts = connectOpts || tlsOpts
+      ? { ...agentOpts, requestTls: { ...tlsOpts, ...requestTls, ...connectOpts } }
+      : agentOpts
 
     const HTTP_PROXY = httpProxy ?? process.env.http_proxy ?? process.env.HTTP_PROXY
     if (HTTP_PROXY) {
-      this[kHttpProxyAgent] = new ProxyAgent({ ...agentOpts, uri: HTTP_PROXY })
+      this[kHttpProxyAgent] = new ProxyAgent({ ...proxyOpts, uri: HTTP_PROXY })
     } else {
       this[kHttpProxyAgent] = this[kNoProxyAgent]
     }
 
     const HTTPS_PROXY = httpsProxy ?? process.env.https_proxy ?? process.env.HTTPS_PROXY
     if (HTTPS_PROXY) {
-      this[kHttpsProxyAgent] = new ProxyAgent({ ...agentOpts, uri: HTTPS_PROXY })
+      this[kHttpsProxyAgent] = new ProxyAgent({ ...proxyOpts, uri: HTTPS_PROXY })
     } else {
       this[kHttpsProxyAgent] = this[kHttpProxyAgent]
     }
@@ -10035,7 +10082,7 @@ module.exports = EnvHttpProxyAgent
 
 /***/ },
 
-/***/ 9056
+/***/ 3895
 (module) {
 
 /* eslint-disable */
@@ -10159,15 +10206,15 @@ module.exports = class FixedQueue {
 
 /***/ },
 
-/***/ 7780
+/***/ 2611
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const DispatcherBase = __nccwpck_require__(3925)
-const FixedQueue = __nccwpck_require__(9056)
-const { kConnected, kSize, kRunning, kPending, kQueued, kBusy, kFree, kUrl, kClose, kDestroy, kDispatch } = __nccwpck_require__(8231)
-const PoolStats = __nccwpck_require__(2642)
+const DispatcherBase = __nccwpck_require__(3382)
+const FixedQueue = __nccwpck_require__(3895)
+const { kConnected, kSize, kRunning, kPending, kQueued, kBusy, kFree, kUrl, kClose, kDestroy, kDispatch } = __nccwpck_require__(7376)
+const PoolStats = __nccwpck_require__(7279)
 
 const kClients = Symbol('clients')
 const kNeedDrain = Symbol('needDrain')
@@ -10360,10 +10407,10 @@ module.exports = {
 
 /***/ },
 
-/***/ 2642
+/***/ 7279
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
-const { kFree, kConnected, kPending, kQueued, kRunning, kSize } = __nccwpck_require__(8231)
+const { kFree, kConnected, kPending, kQueued, kRunning, kSize } = __nccwpck_require__(7376)
 const kPool = Symbol('pool')
 
 class PoolStats {
@@ -10401,7 +10448,7 @@ module.exports = PoolStats
 
 /***/ },
 
-/***/ 2288
+/***/ 2601
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -10412,14 +10459,14 @@ const {
   kNeedDrain,
   kAddClient,
   kGetDispatcher
-} = __nccwpck_require__(7780)
-const Client = __nccwpck_require__(3833)
+} = __nccwpck_require__(2611)
+const Client = __nccwpck_require__(2132)
 const {
   InvalidArgumentError
-} = __nccwpck_require__(9775)
-const util = __nccwpck_require__(3828)
-const { kUrl, kInterceptors } = __nccwpck_require__(8231)
-const buildConnector = __nccwpck_require__(5788)
+} = __nccwpck_require__(542)
+const util = __nccwpck_require__(737)
+const { kUrl, kInterceptors } = __nccwpck_require__(7376)
+const buildConnector = __nccwpck_require__(4327)
 
 const kOptions = Symbol('options')
 const kConnections = Symbol('connections')
@@ -10515,19 +10562,19 @@ module.exports = Pool
 
 /***/ },
 
-/***/ 3644
+/***/ 2435
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { kProxy, kClose, kDestroy, kDispatch, kInterceptors } = __nccwpck_require__(8231)
+const { kProxy, kClose, kDestroy, kDispatch, kInterceptors } = __nccwpck_require__(7376)
 const { URL } = __nccwpck_require__(3136)
-const Agent = __nccwpck_require__(9145)
-const Pool = __nccwpck_require__(2288)
-const DispatcherBase = __nccwpck_require__(3925)
-const { InvalidArgumentError, RequestAbortedError, SecureProxyConnectionError } = __nccwpck_require__(9775)
-const buildConnector = __nccwpck_require__(5788)
-const Client = __nccwpck_require__(3833)
+const Agent = __nccwpck_require__(378)
+const Pool = __nccwpck_require__(2601)
+const DispatcherBase = __nccwpck_require__(3382)
+const { InvalidArgumentError, RequestAbortedError, SecureProxyConnectionError } = __nccwpck_require__(542)
+const buildConnector = __nccwpck_require__(4327)
+const Client = __nccwpck_require__(2132)
 
 const kAgent = Symbol('proxy agent')
 const kClient = Symbol('proxy client')
@@ -10634,7 +10681,10 @@ class ProxyAgent extends DispatcherBase {
       : []
     this[kRequestTls] = opts.requestTls
     this[kProxyTls] = opts.proxyTls
-    this[kProxyHeaders] = opts.headers || {}
+    // Copy the caller's headers: proxy-authorization is added below, and it
+    // must not leak into an object the caller shares with other agents (such
+    // as the HTTP and HTTPS proxies of an EnvHttpProxyAgent) or requests.
+    this[kProxyHeaders] = { ...opts.headers }
     this[kTunnelProxy] = proxyTunnel
 
     if (opts.auth && opts.token) {
@@ -10796,13 +10846,13 @@ module.exports = ProxyAgent
 
 /***/ },
 
-/***/ 2582
+/***/ 3377
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const Dispatcher = __nccwpck_require__(3727)
-const RetryHandler = __nccwpck_require__(6796)
+const Dispatcher = __nccwpck_require__(8278)
+const RetryHandler = __nccwpck_require__(5989)
 
 class RetryAgent extends Dispatcher {
   #agent = null
@@ -10838,7 +10888,7 @@ module.exports = RetryAgent
 
 /***/ },
 
-/***/ 6001
+/***/ 2050
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -10846,8 +10896,11 @@ module.exports = RetryAgent
 // We include a version number for the Dispatcher API. In case of breaking changes,
 // this version number must be increased to avoid conflicts.
 const globalDispatcher = Symbol.for('undici.globalDispatcher.1')
-const { InvalidArgumentError } = __nccwpck_require__(9775)
-const Agent = __nccwpck_require__(9145)
+const { InvalidArgumentError } = __nccwpck_require__(542)
+const Agent = __nccwpck_require__(378)
+
+// Fallback storage for when globalThis is not extensible (e.g. frozen)
+let fallbackDispatcher
 
 if (getGlobalDispatcher() === undefined) {
   setGlobalDispatcher(new Agent())
@@ -10857,16 +10910,27 @@ function setGlobalDispatcher (agent) {
   if (!agent || typeof agent.dispatch !== 'function') {
     throw new InvalidArgumentError('Argument agent must implement Agent')
   }
-  Object.defineProperty(globalThis, globalDispatcher, {
-    value: agent,
-    writable: true,
-    enumerable: false,
-    configurable: false
-  })
+
+  try {
+    Object.defineProperty(globalThis, globalDispatcher, {
+      value: agent,
+      writable: true,
+      enumerable: false,
+      configurable: false
+    })
+  } catch (err) {
+    // globalThis is not extensible (e.g. Object.freeze(globalThis))
+    // Use fallback storage instead
+    if (err instanceof TypeError) {
+      fallbackDispatcher = agent
+      return
+    }
+    throw err
+  }
 }
 
 function getGlobalDispatcher () {
-  return globalThis[globalDispatcher]
+  return globalThis[globalDispatcher] ?? fallbackDispatcher
 }
 
 module.exports = {
@@ -10877,7 +10941,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 4583
+/***/ 8206
 (module) {
 
 
@@ -10928,15 +10992,15 @@ module.exports = class DecoratorHandler {
 
 /***/ },
 
-/***/ 9358
+/***/ 2709
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const util = __nccwpck_require__(3828)
-const { kBodyUsed } = __nccwpck_require__(8231)
+const util = __nccwpck_require__(737)
+const { kBodyUsed } = __nccwpck_require__(7376)
 const assert = __nccwpck_require__(4589)
-const { InvalidArgumentError } = __nccwpck_require__(9775)
+const { InvalidArgumentError } = __nccwpck_require__(542)
 const EE = __nccwpck_require__(8474)
 
 const redirectableStatusCodes = [300, 301, 302, 303, 307, 308]
@@ -11049,8 +11113,17 @@ class RedirectHandler {
     // Remove headers referring to the original URL.
     // By default it is Host only, unless it's a 303 (see below), which removes also all Content-* headers.
     // https://tools.ietf.org/html/rfc7231#section-6.4
-    this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, this.opts.origin !== origin)
+    // this.opts.origin may be a URL object or a non-canonical string, while
+    // origin is always URL.origin, so compare normalized origins.
+    const crossOrigin = !this.opts.origin || new URL(this.opts.origin).origin !== origin
+    this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, crossOrigin)
     this.opts.path = path
+    if (crossOrigin && this.opts.servername != null) {
+      // A TLS servername chosen for the original host must not be used to
+      // verify the certificate of another origin. Let the next request derive
+      // it from the new host instead.
+      this.opts.servername = null
+    }
     this.opts.origin = origin
     this.opts.maxRedirections = 0
     this.opts.query = null
@@ -11167,20 +11240,20 @@ module.exports = RedirectHandler
 
 /***/ },
 
-/***/ 6796
+/***/ 5989
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const assert = __nccwpck_require__(4589)
 
-const { kRetryHandlerDefaultRetry } = __nccwpck_require__(8231)
-const { RequestRetryError } = __nccwpck_require__(9775)
+const { kRetryHandlerDefaultRetry } = __nccwpck_require__(7376)
+const { RequestRetryError } = __nccwpck_require__(542)
 const {
   isDisturbed,
   parseHeaders,
   parseRangeHeader,
   wrapRequestBody
-} = __nccwpck_require__(3828)
+} = __nccwpck_require__(737)
 
 function calculateRetryAfterHeader (retryAfter) {
   const current = Date.now()
@@ -11611,14 +11684,14 @@ module.exports = RetryHandler
 
 /***/ },
 
-/***/ 7399
+/***/ 6750
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const { isIP } = __nccwpck_require__(7030)
 const { lookup } = __nccwpck_require__(610)
-const DecoratorHandler = __nccwpck_require__(4583)
-const { InvalidArgumentError, InformationalError } = __nccwpck_require__(9775)
+const DecoratorHandler = __nccwpck_require__(8206)
+const { InvalidArgumentError, InformationalError } = __nccwpck_require__(542)
 const maxInt = Math.pow(2, 31) - 1
 
 class DNSInstance {
@@ -11993,14 +12066,14 @@ module.exports = interceptorOpts => {
 
 /***/ },
 
-/***/ 7336
+/***/ 4687
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const util = __nccwpck_require__(3828)
-const { InvalidArgumentError, RequestAbortedError } = __nccwpck_require__(9775)
-const DecoratorHandler = __nccwpck_require__(4583)
+const util = __nccwpck_require__(737)
+const { InvalidArgumentError, RequestAbortedError } = __nccwpck_require__(542)
+const DecoratorHandler = __nccwpck_require__(8206)
 
 class DumpHandler extends DecoratorHandler {
   #maxSize = 1024 * 1024
@@ -12123,12 +12196,12 @@ module.exports = createDumpInterceptor
 
 /***/ },
 
-/***/ 1152
+/***/ 1247
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const RedirectHandler = __nccwpck_require__(9358)
+const RedirectHandler = __nccwpck_require__(2709)
 
 function createRedirectInterceptor ({ maxRedirections: defaultMaxRedirections }) {
   return (dispatch) => {
@@ -12151,11 +12224,11 @@ module.exports = createRedirectInterceptor
 
 /***/ },
 
-/***/ 6494
+/***/ 705
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
-const RedirectHandler = __nccwpck_require__(9358)
+const RedirectHandler = __nccwpck_require__(2709)
 
 module.exports = opts => {
   const globalMaxRedirections = opts?.maxRedirections
@@ -12182,11 +12255,11 @@ module.exports = opts => {
 
 /***/ },
 
-/***/ 8294
+/***/ 1799
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
-const RetryHandler = __nccwpck_require__(6796)
+const RetryHandler = __nccwpck_require__(5989)
 
 module.exports = globalOpts => {
   return dispatch => {
@@ -12208,13 +12281,13 @@ module.exports = globalOpts => {
 
 /***/ },
 
-/***/ 1988
+/***/ 5435
 (__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.SPECIAL_HEADERS = exports.HEADER_STATE = exports.MINOR = exports.MAJOR = exports.CONNECTION_TOKEN_CHARS = exports.HEADER_CHARS = exports.TOKEN = exports.STRICT_TOKEN = exports.HEX = exports.URL_CHAR = exports.STRICT_URL_CHAR = exports.USERINFO_CHARS = exports.MARK = exports.ALPHANUM = exports.NUM = exports.HEX_MAP = exports.NUM_MAP = exports.ALPHA = exports.FINISH = exports.H_METHOD_MAP = exports.METHOD_MAP = exports.METHODS_RTSP = exports.METHODS_ICE = exports.METHODS_HTTP = exports.METHODS = exports.LENIENT_FLAGS = exports.FLAGS = exports.TYPE = exports.ERROR = void 0;
-const utils_1 = __nccwpck_require__(1768);
+const utils_1 = __nccwpck_require__(8267);
 // C headers
 var ERROR;
 (function (ERROR) {
@@ -12492,7 +12565,7 @@ exports.SPECIAL_HEADERS = {
 
 /***/ },
 
-/***/ 2538
+/***/ 629
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -12504,7 +12577,7 @@ module.exports = Buffer.from('AGFzbQEAAAABJwdgAX8Bf2ADf39/AX9gAX8AYAJ/fwBgBH9/f3
 
 /***/ },
 
-/***/ 7478
+/***/ 807
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -12516,7 +12589,7 @@ module.exports = Buffer.from('AGFzbQEAAAABJwdgAX8Bf2ADf39/AX9gAX8AYAJ/fwBgBH9/f3
 
 /***/ },
 
-/***/ 1768
+/***/ 8267
 (__unused_webpack_module, exports) {
 
 
@@ -12537,13 +12610,13 @@ exports.enumToMap = enumToMap;
 
 /***/ },
 
-/***/ 4929
+/***/ 972
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { kClients } = __nccwpck_require__(8231)
-const Agent = __nccwpck_require__(9145)
+const { kClients } = __nccwpck_require__(7376)
+const Agent = __nccwpck_require__(378)
 const {
   kAgent,
   kMockAgentSet,
@@ -12554,14 +12627,14 @@ const {
   kGetNetConnect,
   kOptions,
   kFactory
-} = __nccwpck_require__(265)
-const MockClient = __nccwpck_require__(6977)
-const MockPool = __nccwpck_require__(8344)
-const { matchValue, buildMockOptions } = __nccwpck_require__(9121)
-const { InvalidArgumentError, UndiciError } = __nccwpck_require__(9775)
-const Dispatcher = __nccwpck_require__(3727)
-const Pluralizer = __nccwpck_require__(5605)
-const PendingInterceptorsFormatter = __nccwpck_require__(3826)
+} = __nccwpck_require__(5416)
+const MockClient = __nccwpck_require__(8746)
+const MockPool = __nccwpck_require__(5671)
+const { matchValue, buildMockOptions } = __nccwpck_require__(9644)
+const { InvalidArgumentError, UndiciError } = __nccwpck_require__(542)
+const Dispatcher = __nccwpck_require__(8278)
+const Pluralizer = __nccwpck_require__(668)
+const PendingInterceptorsFormatter = __nccwpck_require__(1739)
 
 class MockAgent extends Dispatcher {
   constructor (opts) {
@@ -12704,14 +12777,14 @@ module.exports = MockAgent
 
 /***/ },
 
-/***/ 6977
+/***/ 8746
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { promisify } = __nccwpck_require__(7975)
-const Client = __nccwpck_require__(3833)
-const { buildMockDispatch } = __nccwpck_require__(9121)
+const Client = __nccwpck_require__(2132)
+const { buildMockDispatch } = __nccwpck_require__(9644)
 const {
   kDispatches,
   kMockAgent,
@@ -12720,10 +12793,10 @@ const {
   kOrigin,
   kOriginalDispatch,
   kConnected
-} = __nccwpck_require__(265)
-const { MockInterceptor } = __nccwpck_require__(1563)
-const Symbols = __nccwpck_require__(8231)
-const { InvalidArgumentError } = __nccwpck_require__(9775)
+} = __nccwpck_require__(5416)
+const { MockInterceptor } = __nccwpck_require__(1110)
+const Symbols = __nccwpck_require__(7376)
+const { InvalidArgumentError } = __nccwpck_require__(542)
 
 /**
  * MockClient provides an API that extends the Client to influence the mockDispatches.
@@ -12770,12 +12843,12 @@ module.exports = MockClient
 
 /***/ },
 
-/***/ 249
+/***/ 8502
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { UndiciError } = __nccwpck_require__(9775)
+const { UndiciError } = __nccwpck_require__(542)
 
 const kMockNotMatchedError = Symbol.for('undici.error.UND_MOCK_ERR_MOCK_NOT_MATCHED')
 
@@ -12805,13 +12878,13 @@ module.exports = {
 
 /***/ },
 
-/***/ 1563
+/***/ 1110
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 var __webpack_unused_export__;
 
 
-const { getResponseData, buildKey, addMockDispatch } = __nccwpck_require__(9121)
+const { getResponseData, buildKey, addMockDispatch } = __nccwpck_require__(9644)
 const {
   kDispatches,
   kDispatchKey,
@@ -12819,9 +12892,9 @@ const {
   kDefaultTrailers,
   kContentLength,
   kMockDispatch
-} = __nccwpck_require__(265)
-const { InvalidArgumentError } = __nccwpck_require__(9775)
-const { buildURL } = __nccwpck_require__(3828)
+} = __nccwpck_require__(5416)
+const { InvalidArgumentError } = __nccwpck_require__(542)
+const { buildURL } = __nccwpck_require__(737)
 
 /**
  * Defines the scope API for an interceptor reply
@@ -13020,14 +13093,14 @@ __webpack_unused_export__ = MockScope
 
 /***/ },
 
-/***/ 8344
+/***/ 5671
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { promisify } = __nccwpck_require__(7975)
-const Pool = __nccwpck_require__(2288)
-const { buildMockDispatch } = __nccwpck_require__(9121)
+const Pool = __nccwpck_require__(2601)
+const { buildMockDispatch } = __nccwpck_require__(9644)
 const {
   kDispatches,
   kMockAgent,
@@ -13036,10 +13109,10 @@ const {
   kOrigin,
   kOriginalDispatch,
   kConnected
-} = __nccwpck_require__(265)
-const { MockInterceptor } = __nccwpck_require__(1563)
-const Symbols = __nccwpck_require__(8231)
-const { InvalidArgumentError } = __nccwpck_require__(9775)
+} = __nccwpck_require__(5416)
+const { MockInterceptor } = __nccwpck_require__(1110)
+const Symbols = __nccwpck_require__(7376)
+const { InvalidArgumentError } = __nccwpck_require__(542)
 
 /**
  * MockPool provides an API that extends the Pool to influence the mockDispatches.
@@ -13086,7 +13159,7 @@ module.exports = MockPool
 
 /***/ },
 
-/***/ 265
+/***/ 5416
 (module) {
 
 
@@ -13116,20 +13189,20 @@ module.exports = {
 
 /***/ },
 
-/***/ 9121
+/***/ 9644
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { MockNotMatchedError } = __nccwpck_require__(249)
+const { MockNotMatchedError } = __nccwpck_require__(8502)
 const {
   kDispatches,
   kMockAgent,
   kOriginalDispatch,
   kOrigin,
   kGetNetConnect
-} = __nccwpck_require__(265)
-const { buildURL } = __nccwpck_require__(3828)
+} = __nccwpck_require__(5416)
+const { buildURL } = __nccwpck_require__(737)
 const { STATUS_CODES } = __nccwpck_require__(7067)
 const {
   types: {
@@ -13490,7 +13563,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 3826
+/***/ 1739
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -13540,7 +13613,7 @@ module.exports = class PendingInterceptorsFormatter {
 
 /***/ },
 
-/***/ 5605
+/***/ 668
 (module) {
 
 
@@ -13576,7 +13649,7 @@ module.exports = class Pluralizer {
 
 /***/ },
 
-/***/ 2935
+/***/ 1782
 (module) {
 
 
@@ -14006,20 +14079,20 @@ module.exports = {
 
 /***/ },
 
-/***/ 1606
+/***/ 3339
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { kConstruct } = __nccwpck_require__(1713)
-const { urlEquals, getFieldValues } = __nccwpck_require__(1498)
-const { kEnumerableProperty, isDisturbed } = __nccwpck_require__(3828)
-const { webidl } = __nccwpck_require__(8281)
-const { Response, cloneResponse, fromInnerResponse } = __nccwpck_require__(607)
-const { Request, fromInnerRequest } = __nccwpck_require__(7531)
-const { kState } = __nccwpck_require__(975)
-const { fetching } = __nccwpck_require__(5666)
-const { urlIsHttpHttpsScheme, createDeferredPromise, readAllBytes } = __nccwpck_require__(7868)
+const { kConstruct } = __nccwpck_require__(1140)
+const { urlEquals, getFieldValues } = __nccwpck_require__(8957)
+const { kEnumerableProperty, isDisturbed } = __nccwpck_require__(737)
+const { webidl } = __nccwpck_require__(2586)
+const { Response, cloneResponse, fromInnerResponse } = __nccwpck_require__(3312)
+const { Request, fromInnerRequest } = __nccwpck_require__(5054)
+const { kState } = __nccwpck_require__(6618)
+const { fetching } = __nccwpck_require__(7447)
+const { urlIsHttpHttpsScheme, createDeferredPromise, readAllBytes } = __nccwpck_require__(9671)
 const assert = __nccwpck_require__(4589)
 
 /**
@@ -14872,15 +14945,15 @@ module.exports = {
 
 /***/ },
 
-/***/ 3353
+/***/ 7734
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { kConstruct } = __nccwpck_require__(1713)
-const { Cache } = __nccwpck_require__(1606)
-const { webidl } = __nccwpck_require__(8281)
-const { kEnumerableProperty } = __nccwpck_require__(3828)
+const { kConstruct } = __nccwpck_require__(1140)
+const { Cache } = __nccwpck_require__(3339)
+const { webidl } = __nccwpck_require__(2586)
+const { kEnumerableProperty } = __nccwpck_require__(737)
 
 class CacheStorage {
   /**
@@ -15031,26 +15104,26 @@ module.exports = {
 
 /***/ },
 
-/***/ 1713
+/***/ 1140
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 module.exports = {
-  kConstruct: (__nccwpck_require__(8231).kConstruct)
+  kConstruct: (__nccwpck_require__(7376).kConstruct)
 }
 
 
 /***/ },
 
-/***/ 1498
+/***/ 8957
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const assert = __nccwpck_require__(4589)
-const { URLSerializer } = __nccwpck_require__(2696)
-const { isValidHeaderName } = __nccwpck_require__(7868)
+const { URLSerializer } = __nccwpck_require__(59)
+const { isValidHeaderName } = __nccwpck_require__(9671)
 
 /**
  * @see https://url.spec.whatwg.org/#concept-url-equals
@@ -15095,7 +15168,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 7216
+/***/ 993
 (module) {
 
 
@@ -15114,15 +15187,15 @@ module.exports = {
 
 /***/ },
 
-/***/ 6617
+/***/ 9532
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { parseSetCookie } = __nccwpck_require__(190)
-const { stringify } = __nccwpck_require__(8382)
-const { webidl } = __nccwpck_require__(8281)
-const { Headers } = __nccwpck_require__(3768)
+const { parseSetCookie } = __nccwpck_require__(5391)
+const { stringify } = __nccwpck_require__(7374)
+const { webidl } = __nccwpck_require__(2586)
+const { Headers } = __nccwpck_require__(7273)
 
 /**
  * @typedef {Object} Cookie
@@ -15305,14 +15378,14 @@ module.exports = {
 
 /***/ },
 
-/***/ 190
+/***/ 5391
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { maxNameValuePairSize, maxAttributeValueSize } = __nccwpck_require__(7216)
-const { isCTLExcludingHtab } = __nccwpck_require__(8382)
-const { collectASequenceOfCodePointsFast } = __nccwpck_require__(2696)
+const { maxNameValuePairSize, maxAttributeValueSize } = __nccwpck_require__(993)
+const { isCTLExcludingHtab } = __nccwpck_require__(7374)
+const { collectASequenceOfCodePointsFast } = __nccwpck_require__(59)
 const assert = __nccwpck_require__(4589)
 
 /**
@@ -15622,7 +15695,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 8382
+/***/ 7374
 (module) {
 
 
@@ -15981,13 +16054,13 @@ module.exports = {
 
 /***/ },
 
-/***/ 459
+/***/ 4164
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const buffer = __nccwpck_require__(4573)
 const { Transform } = __nccwpck_require__(7075)
-const { isASCIINumber, isValidLastEventId } = __nccwpck_require__(1487)
+const { isASCIINumber, isValidLastEventId } = __nccwpck_require__(9144)
 
 /**
  * @type {number[]} BOM
@@ -16562,23 +16635,23 @@ module.exports = {
 
 /***/ },
 
-/***/ 4906
+/***/ 6135
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { pipeline } = __nccwpck_require__(7075)
-const { fetching } = __nccwpck_require__(5666)
-const { makeRequest } = __nccwpck_require__(7531)
-const { webidl } = __nccwpck_require__(8281)
-const { EventSourceStream } = __nccwpck_require__(459)
-const { parseMIMEType } = __nccwpck_require__(2696)
-const { createFastMessageEvent } = __nccwpck_require__(3984)
-const { isNetworkError } = __nccwpck_require__(607)
-const { delay } = __nccwpck_require__(1487)
-const { kEnumerableProperty } = __nccwpck_require__(3828)
-const { environmentSettingsObject } = __nccwpck_require__(7868)
-const { getGlobalDispatcher } = __nccwpck_require__(6001)
+const { fetching } = __nccwpck_require__(7447)
+const { makeRequest } = __nccwpck_require__(5054)
+const { webidl } = __nccwpck_require__(2586)
+const { EventSourceStream } = __nccwpck_require__(4164)
+const { parseMIMEType } = __nccwpck_require__(59)
+const { createFastMessageEvent } = __nccwpck_require__(1859)
+const { isNetworkError } = __nccwpck_require__(3312)
+const { delay } = __nccwpck_require__(9144)
+const { kEnumerableProperty } = __nccwpck_require__(737)
+const { environmentSettingsObject } = __nccwpck_require__(9671)
+const { getGlobalDispatcher } = __nccwpck_require__(2050)
 
 let experimentalWarned = false
 
@@ -17052,7 +17125,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 1487
+/***/ 9144
 (module) {
 
 
@@ -17096,12 +17169,12 @@ module.exports = {
 
 /***/ },
 
-/***/ 9360
+/***/ 2871
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const util = __nccwpck_require__(3828)
+const util = __nccwpck_require__(737)
 const {
   ReadableStreamFrom,
   isBlobLike,
@@ -17111,16 +17184,16 @@ const {
   fullyReadBody,
   extractMimeType,
   utf8DecodeBytes
-} = __nccwpck_require__(7868)
-const { FormData } = __nccwpck_require__(3234)
-const { kState } = __nccwpck_require__(975)
-const { webidl } = __nccwpck_require__(8281)
+} = __nccwpck_require__(9671)
+const { FormData } = __nccwpck_require__(1029)
+const { kState } = __nccwpck_require__(6618)
+const { webidl } = __nccwpck_require__(2586)
 const { Blob } = __nccwpck_require__(4573)
 const assert = __nccwpck_require__(4589)
 const { isErrored, isDisturbed } = __nccwpck_require__(7075)
 const { isArrayBuffer } = __nccwpck_require__(3429)
-const { serializeAMimeType } = __nccwpck_require__(2696)
-const { multipartFormDataParser } = __nccwpck_require__(520)
+const { serializeAMimeType } = __nccwpck_require__(59)
+const { multipartFormDataParser } = __nccwpck_require__(3229)
 let random
 
 try {
@@ -17632,7 +17705,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 6163
+/***/ 5322
 (module) {
 
 
@@ -17763,7 +17836,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 2696
+/***/ 59
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -18514,12 +18587,12 @@ module.exports = {
 
 /***/ },
 
-/***/ 2177
+/***/ 4626
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { kConnected, kSize } = __nccwpck_require__(8231)
+const { kConnected, kSize } = __nccwpck_require__(7376)
 
 class CompatWeakRef {
   constructor (value) {
@@ -18567,14 +18640,14 @@ module.exports = function () {
 
 /***/ },
 
-/***/ 22
+/***/ 8389
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { Blob, File } = __nccwpck_require__(4573)
-const { kState } = __nccwpck_require__(975)
-const { webidl } = __nccwpck_require__(8281)
+const { kState } = __nccwpck_require__(6618)
+const { webidl } = __nccwpck_require__(2586)
 
 // TODO(@KhafraDev): remove
 class FileLike {
@@ -18700,16 +18773,16 @@ module.exports = { FileLike, isFileLike }
 
 /***/ },
 
-/***/ 520
+/***/ 3229
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { isUSVString, bufferToLowerCasedHeaderName } = __nccwpck_require__(3828)
-const { utf8DecodeBytes } = __nccwpck_require__(7868)
-const { HTTP_TOKEN_CODEPOINTS, isomorphicDecode } = __nccwpck_require__(2696)
-const { isFileLike } = __nccwpck_require__(22)
-const { makeEntry } = __nccwpck_require__(3234)
+const { isUSVString, bufferToLowerCasedHeaderName } = __nccwpck_require__(737)
+const { utf8DecodeBytes } = __nccwpck_require__(9671)
+const { HTTP_TOKEN_CODEPOINTS, isomorphicDecode } = __nccwpck_require__(59)
+const { isFileLike } = __nccwpck_require__(8389)
+const { makeEntry } = __nccwpck_require__(1029)
 const assert = __nccwpck_require__(4589)
 const { File: NodeFile } = __nccwpck_require__(4573)
 
@@ -19181,16 +19254,16 @@ module.exports = {
 
 /***/ },
 
-/***/ 3234
+/***/ 1029
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { isBlobLike, iteratorMixin } = __nccwpck_require__(7868)
-const { kState } = __nccwpck_require__(975)
-const { kEnumerableProperty } = __nccwpck_require__(3828)
-const { FileLike, isFileLike } = __nccwpck_require__(22)
-const { webidl } = __nccwpck_require__(8281)
+const { isBlobLike, iteratorMixin } = __nccwpck_require__(9671)
+const { kState } = __nccwpck_require__(6618)
+const { kEnumerableProperty } = __nccwpck_require__(737)
+const { FileLike, isFileLike } = __nccwpck_require__(8389)
+const { webidl } = __nccwpck_require__(2586)
 const { File: NativeFile } = __nccwpck_require__(4573)
 const nodeUtil = __nccwpck_require__(7975)
 
@@ -19440,7 +19513,7 @@ module.exports = { FormData, makeEntry }
 
 /***/ },
 
-/***/ 8919
+/***/ 4408
 (module) {
 
 
@@ -19487,21 +19560,21 @@ module.exports = {
 
 /***/ },
 
-/***/ 3768
+/***/ 7273
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 // https://github.com/Ethan-Arrowood/undici-fetch
 
 
 
-const { kConstruct } = __nccwpck_require__(8231)
-const { kEnumerableProperty } = __nccwpck_require__(3828)
+const { kConstruct } = __nccwpck_require__(7376)
+const { kEnumerableProperty } = __nccwpck_require__(737)
 const {
   iteratorMixin,
   isValidHeaderName,
   isValidHeaderValue
-} = __nccwpck_require__(7868)
-const { webidl } = __nccwpck_require__(8281)
+} = __nccwpck_require__(9671)
+const { webidl } = __nccwpck_require__(2586)
 const assert = __nccwpck_require__(4589)
 const util = __nccwpck_require__(7975)
 
@@ -20181,7 +20254,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 5666
+/***/ 7447
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 // https://github.com/Ethan-Arrowood/undici-fetch
@@ -20194,9 +20267,9 @@ const {
   filterResponse,
   makeResponse,
   fromInnerResponse
-} = __nccwpck_require__(607)
-const { HeadersList } = __nccwpck_require__(3768)
-const { Request, cloneRequest } = __nccwpck_require__(7531)
+} = __nccwpck_require__(3312)
+const { HeadersList } = __nccwpck_require__(7273)
+const { Request, cloneRequest } = __nccwpck_require__(5054)
 const zlib = __nccwpck_require__(8522)
 const {
   bytesMatch,
@@ -20232,23 +20305,23 @@ const {
   buildContentRange,
   createInflate,
   extractMimeType
-} = __nccwpck_require__(7868)
-const { kState, kDispatcher } = __nccwpck_require__(975)
+} = __nccwpck_require__(9671)
+const { kState, kDispatcher } = __nccwpck_require__(6618)
 const assert = __nccwpck_require__(4589)
-const { safelyExtractBody, extractBody } = __nccwpck_require__(9360)
+const { safelyExtractBody, extractBody } = __nccwpck_require__(2871)
 const {
   redirectStatusSet,
   nullBodyStatus,
   safeMethodsSet,
   requestBodyHeader,
   subresourceSet
-} = __nccwpck_require__(6163)
+} = __nccwpck_require__(5322)
 const EE = __nccwpck_require__(8474)
 const { Readable, pipeline, finished } = __nccwpck_require__(7075)
-const { addAbortListener, isErrored, isReadable, bufferToLowerCasedHeaderName } = __nccwpck_require__(3828)
-const { dataURLProcessor, serializeAMimeType, minimizeSupportedMimeType } = __nccwpck_require__(2696)
-const { getGlobalDispatcher } = __nccwpck_require__(6001)
-const { webidl } = __nccwpck_require__(8281)
+const { addAbortListener, isErrored, isReadable, bufferToLowerCasedHeaderName } = __nccwpck_require__(737)
+const { dataURLProcessor, serializeAMimeType, minimizeSupportedMimeType } = __nccwpck_require__(59)
+const { getGlobalDispatcher } = __nccwpck_require__(2050)
+const { webidl } = __nccwpck_require__(2586)
 const { STATUS_CODES } = __nccwpck_require__(7067)
 const GET_OR_HEAD = ['GET', 'HEAD']
 
@@ -22458,23 +22531,23 @@ module.exports = {
 
 /***/ },
 
-/***/ 7531
+/***/ 5054
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 /* globals AbortController */
 
 
 
-const { extractBody, mixinBody, cloneBody, bodyUnusable } = __nccwpck_require__(9360)
-const { Headers, fill: fillHeaders, HeadersList, setHeadersGuard, getHeadersGuard, setHeadersList, getHeadersList } = __nccwpck_require__(3768)
-const { FinalizationRegistry } = __nccwpck_require__(2177)()
-const util = __nccwpck_require__(3828)
+const { extractBody, mixinBody, cloneBody, bodyUnusable } = __nccwpck_require__(2871)
+const { Headers, fill: fillHeaders, HeadersList, setHeadersGuard, getHeadersGuard, setHeadersList, getHeadersList } = __nccwpck_require__(7273)
+const { FinalizationRegistry } = __nccwpck_require__(4626)()
+const util = __nccwpck_require__(737)
 const nodeUtil = __nccwpck_require__(7975)
 const {
   isValidHTTPToken,
   sameOrigin,
   environmentSettingsObject
-} = __nccwpck_require__(7868)
+} = __nccwpck_require__(9671)
 const {
   forbiddenMethodsSet,
   corsSafeListedMethodsSet,
@@ -22484,12 +22557,12 @@ const {
   requestCredentials,
   requestCache,
   requestDuplex
-} = __nccwpck_require__(6163)
+} = __nccwpck_require__(5322)
 const { kEnumerableProperty, normalizedMethodRecordsBase, normalizedMethodRecords } = util
-const { kHeaders, kSignal, kState, kDispatcher } = __nccwpck_require__(975)
-const { webidl } = __nccwpck_require__(8281)
-const { URLSerializer } = __nccwpck_require__(2696)
-const { kConstruct } = __nccwpck_require__(8231)
+const { kHeaders, kSignal, kState, kDispatcher } = __nccwpck_require__(6618)
+const { webidl } = __nccwpck_require__(2586)
+const { URLSerializer } = __nccwpck_require__(59)
+const { kConstruct } = __nccwpck_require__(7376)
 const assert = __nccwpck_require__(4589)
 const { getMaxListeners, setMaxListeners, getEventListeners, defaultMaxListeners } = __nccwpck_require__(8474)
 
@@ -23502,14 +23575,14 @@ module.exports = { Request, makeRequest, fromInnerRequest, cloneRequest }
 
 /***/ },
 
-/***/ 607
+/***/ 3312
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { Headers, HeadersList, fill, getHeadersGuard, setHeadersGuard, setHeadersList } = __nccwpck_require__(3768)
-const { extractBody, cloneBody, mixinBody, hasFinalizationRegistry, streamRegistry, bodyUnusable } = __nccwpck_require__(9360)
-const util = __nccwpck_require__(3828)
+const { Headers, HeadersList, fill, getHeadersGuard, setHeadersGuard, setHeadersList } = __nccwpck_require__(7273)
+const { extractBody, cloneBody, mixinBody, hasFinalizationRegistry, streamRegistry, bodyUnusable } = __nccwpck_require__(2871)
+const util = __nccwpck_require__(737)
 const nodeUtil = __nccwpck_require__(7975)
 const { kEnumerableProperty } = util
 const {
@@ -23521,16 +23594,16 @@ const {
   isErrorLike,
   isomorphicEncode,
   environmentSettingsObject: relevantRealm
-} = __nccwpck_require__(7868)
+} = __nccwpck_require__(9671)
 const {
   redirectStatusSet,
   nullBodyStatus
-} = __nccwpck_require__(6163)
-const { kState, kHeaders } = __nccwpck_require__(975)
-const { webidl } = __nccwpck_require__(8281)
-const { FormData } = __nccwpck_require__(3234)
-const { URLSerializer } = __nccwpck_require__(2696)
-const { kConstruct } = __nccwpck_require__(8231)
+} = __nccwpck_require__(5322)
+const { kState, kHeaders } = __nccwpck_require__(6618)
+const { webidl } = __nccwpck_require__(2586)
+const { FormData } = __nccwpck_require__(1029)
+const { URLSerializer } = __nccwpck_require__(59)
+const { kConstruct } = __nccwpck_require__(7376)
 const assert = __nccwpck_require__(4589)
 const { types } = __nccwpck_require__(7975)
 
@@ -24119,7 +24192,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 975
+/***/ 6618
 (module) {
 
 
@@ -24135,21 +24208,21 @@ module.exports = {
 
 /***/ },
 
-/***/ 7868
+/***/ 9671
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { Transform } = __nccwpck_require__(7075)
 const zlib = __nccwpck_require__(8522)
-const { redirectStatusSet, referrerPolicySet: referrerPolicyTokens, badPortsSet } = __nccwpck_require__(6163)
-const { getGlobalOrigin } = __nccwpck_require__(8919)
-const { collectASequenceOfCodePoints, collectAnHTTPQuotedString, removeChars, parseMIMEType } = __nccwpck_require__(2696)
+const { redirectStatusSet, referrerPolicySet: referrerPolicyTokens, badPortsSet } = __nccwpck_require__(5322)
+const { getGlobalOrigin } = __nccwpck_require__(4408)
+const { collectASequenceOfCodePoints, collectAnHTTPQuotedString, removeChars, parseMIMEType } = __nccwpck_require__(59)
 const { performance } = __nccwpck_require__(643)
-const { isBlobLike, ReadableStreamFrom, isValidHTTPToken, normalizedMethodRecordsBase } = __nccwpck_require__(3828)
+const { isBlobLike, ReadableStreamFrom, isValidHTTPToken, normalizedMethodRecordsBase } = __nccwpck_require__(737)
 const assert = __nccwpck_require__(4589)
 const { isUint8Array } = __nccwpck_require__(3429)
-const { webidl } = __nccwpck_require__(8281)
+const { webidl } = __nccwpck_require__(2586)
 
 let supportedHashes = []
 
@@ -25774,14 +25847,14 @@ module.exports = {
 
 /***/ },
 
-/***/ 8281
+/***/ 2586
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { types, inspect } = __nccwpck_require__(7975)
 const { markAsUncloneable } = __nccwpck_require__(5919)
-const { toUSVString } = __nccwpck_require__(3828)
+const { toUSVString } = __nccwpck_require__(737)
 
 /** @type {import('../../../types/webidl').Webidl} */
 const webidl = {}
@@ -26476,7 +26549,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 2531
+/***/ 4088
 (module) {
 
 
@@ -26773,7 +26846,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 5799
+/***/ 9164
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -26782,16 +26855,16 @@ const {
   staticPropertyDescriptors,
   readOperation,
   fireAProgressEvent
-} = __nccwpck_require__(8582)
+} = __nccwpck_require__(521)
 const {
   kState,
   kError,
   kResult,
   kEvents,
   kAborted
-} = __nccwpck_require__(1877)
-const { webidl } = __nccwpck_require__(8281)
-const { kEnumerableProperty } = __nccwpck_require__(3828)
+} = __nccwpck_require__(8392)
+const { webidl } = __nccwpck_require__(2586)
+const { kEnumerableProperty } = __nccwpck_require__(737)
 
 class FileReader extends EventTarget {
   constructor () {
@@ -27124,12 +27197,12 @@ module.exports = {
 
 /***/ },
 
-/***/ 6249
+/***/ 7148
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { webidl } = __nccwpck_require__(8281)
+const { webidl } = __nccwpck_require__(2586)
 
 const kState = Symbol('ProgressEvent state')
 
@@ -27209,7 +27282,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 1877
+/***/ 8392
 (module) {
 
 
@@ -27226,7 +27299,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 8582
+/***/ 521
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -27237,10 +27310,10 @@ const {
   kResult,
   kAborted,
   kLastProgressEventFired
-} = __nccwpck_require__(1877)
-const { ProgressEvent } = __nccwpck_require__(6249)
-const { getEncoding } = __nccwpck_require__(2531)
-const { serializeAMimeType, parseMIMEType } = __nccwpck_require__(2696)
+} = __nccwpck_require__(8392)
+const { ProgressEvent } = __nccwpck_require__(7148)
+const { getEncoding } = __nccwpck_require__(4088)
+const { serializeAMimeType, parseMIMEType } = __nccwpck_require__(59)
 const { types } = __nccwpck_require__(7975)
 const { StringDecoder } = __nccwpck_require__(3193)
 const { btoa } = __nccwpck_require__(4573)
@@ -27624,27 +27697,27 @@ module.exports = {
 
 /***/ },
 
-/***/ 173
+/***/ 6826
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { uid, states, sentCloseFrameState, emptyBuffer, opcodes } = __nccwpck_require__(1636)
+const { uid, states, sentCloseFrameState, emptyBuffer, opcodes } = __nccwpck_require__(9045)
 const {
   kReadyState,
   kSentClose,
   kByteParser,
   kReceivedClose,
   kResponse
-} = __nccwpck_require__(5860)
-const { fireEvent, failWebsocketConnection, isClosing, isClosed, isEstablished, parseExtensions } = __nccwpck_require__(9149)
-const { channels } = __nccwpck_require__(1642)
-const { CloseEvent } = __nccwpck_require__(3984)
-const { makeRequest } = __nccwpck_require__(7531)
-const { fetching } = __nccwpck_require__(5666)
-const { Headers, getHeadersList } = __nccwpck_require__(3768)
-const { getDecodeSplit } = __nccwpck_require__(7868)
-const { WebsocketFrameSend } = __nccwpck_require__(2068)
+} = __nccwpck_require__(5585)
+const { fireEvent, failWebsocketConnection, isConnecting, isClosing, isClosed, isEstablished, parseExtensions } = __nccwpck_require__(90)
+const { channels } = __nccwpck_require__(9093)
+const { CloseEvent } = __nccwpck_require__(1859)
+const { makeRequest } = __nccwpck_require__(5054)
+const { fetching } = __nccwpck_require__(7447)
+const { Headers, getHeadersList } = __nccwpck_require__(7273)
+const { getDecodeSplit } = __nccwpck_require__(9671)
+const { WebsocketFrameSend } = __nccwpck_require__(1825)
 
 /** @type {import('crypto')} */
 let crypto
@@ -27736,7 +27809,10 @@ function establishWebSocketConnection (url, protocols, client, ws, onEstablish, 
       // 1. If response is a network error or its status is not 101,
       //    fail the WebSocket connection.
       if (response.type === 'error' || response.status !== 101) {
-        failWebsocketConnection(ws, 'Received network error or non-101 status code.')
+        // close() aborts the fetch after it has already failed the connection.
+        if (isConnecting(ws)) {
+          failWebsocketConnection(ws, 'Received network error or non-101 status code.')
+        }
         return
       }
 
@@ -28002,7 +28078,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 1636
+/***/ 9045
 (module) {
 
 
@@ -28075,14 +28151,14 @@ module.exports = {
 
 /***/ },
 
-/***/ 3984
+/***/ 1859
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { webidl } = __nccwpck_require__(8281)
-const { kEnumerableProperty } = __nccwpck_require__(3828)
-const { kConstruct } = __nccwpck_require__(8231)
+const { webidl } = __nccwpck_require__(2586)
+const { kEnumerableProperty } = __nccwpck_require__(737)
+const { kConstruct } = __nccwpck_require__(7376)
 const { MessagePort } = __nccwpck_require__(5919)
 
 /**
@@ -28411,12 +28487,12 @@ module.exports = {
 
 /***/ },
 
-/***/ 2068
+/***/ 1825
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { maxUnsigned16Bit } = __nccwpck_require__(1636)
+const { maxUnsigned16Bit } = __nccwpck_require__(9045)
 
 const BUFFER_SIZE = 16386
 
@@ -28514,14 +28590,14 @@ module.exports = {
 
 /***/ },
 
-/***/ 1649
+/***/ 9254
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { createInflateRaw, Z_DEFAULT_WINDOWBITS } = __nccwpck_require__(8522)
-const { isValidClientWindowBits } = __nccwpck_require__(9149)
-const { MessageSizeExceededError } = __nccwpck_require__(9775)
+const { isValidClientWindowBits } = __nccwpck_require__(90)
+const { MessageSizeExceededError } = __nccwpck_require__(542)
 
 const tail = Buffer.from([0x00, 0x00, 0xff, 0xff])
 const kBuffer = Symbol('kBuffer')
@@ -28626,16 +28702,16 @@ module.exports = { PerMessageDeflate }
 
 /***/ },
 
-/***/ 3016
+/***/ 2511
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { Writable } = __nccwpck_require__(7075)
 const assert = __nccwpck_require__(4589)
-const { parserStates, opcodes, states, emptyBuffer, sentCloseFrameState } = __nccwpck_require__(1636)
-const { kReadyState, kSentClose, kResponse, kReceivedClose } = __nccwpck_require__(5860)
-const { channels } = __nccwpck_require__(1642)
+const { parserStates, opcodes, states, emptyBuffer, sentCloseFrameState } = __nccwpck_require__(9045)
+const { kReadyState, kSentClose, kResponse, kReceivedClose } = __nccwpck_require__(5585)
+const { channels } = __nccwpck_require__(9093)
 const {
   isValidStatusCode,
   isValidOpcode,
@@ -28645,11 +28721,11 @@ const {
   isControlFrame,
   isTextBinaryFrame,
   isContinuationFrame
-} = __nccwpck_require__(9149)
-const { WebsocketFrameSend } = __nccwpck_require__(2068)
-const { closeWebSocketConnection } = __nccwpck_require__(173)
-const { PerMessageDeflate } = __nccwpck_require__(1649)
-const { MessageSizeExceededError } = __nccwpck_require__(9775)
+} = __nccwpck_require__(90)
+const { WebsocketFrameSend } = __nccwpck_require__(1825)
+const { closeWebSocketConnection } = __nccwpck_require__(6826)
+const { PerMessageDeflate } = __nccwpck_require__(9254)
+const { MessageSizeExceededError } = __nccwpck_require__(542)
 
 function failWebsocketConnectionWithCode (ws, code, reason) {
   closeWebSocketConnection(ws, code, reason, Buffer.byteLength(reason))
@@ -29160,14 +29236,14 @@ module.exports = {
 
 /***/ },
 
-/***/ 7920
+/***/ 3259
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { WebsocketFrameSend } = __nccwpck_require__(2068)
-const { opcodes, sendHints } = __nccwpck_require__(1636)
-const FixedQueue = __nccwpck_require__(9056)
+const { WebsocketFrameSend } = __nccwpck_require__(1825)
+const { opcodes, sendHints } = __nccwpck_require__(9045)
+const FixedQueue = __nccwpck_require__(3895)
 
 /** @type {typeof Uint8Array} */
 const FastBuffer = Buffer[Symbol.species]
@@ -29271,7 +29347,7 @@ module.exports = { SendQueue }
 
 /***/ },
 
-/***/ 5860
+/***/ 5585
 (module) {
 
 
@@ -29290,16 +29366,16 @@ module.exports = {
 
 /***/ },
 
-/***/ 9149
+/***/ 90
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { kReadyState, kController, kResponse, kBinaryType, kWebSocketURL } = __nccwpck_require__(5860)
-const { states, opcodes } = __nccwpck_require__(1636)
-const { ErrorEvent, createFastMessageEvent } = __nccwpck_require__(3984)
+const { kReadyState, kController, kResponse, kBinaryType, kWebSocketURL } = __nccwpck_require__(5585)
+const { states, opcodes } = __nccwpck_require__(9045)
+const { ErrorEvent, CloseEvent, createFastMessageEvent } = __nccwpck_require__(1859)
 const { isUtf8 } = __nccwpck_require__(4573)
-const { collectASequenceOfCodePointsFast, removeHTTPWhitespace } = __nccwpck_require__(2696)
+const { collectASequenceOfCodePointsFast, removeHTTPWhitespace } = __nccwpck_require__(59)
 
 /* globals Blob */
 
@@ -29497,11 +29573,26 @@ function failWebsocketConnection (ws, reason) {
     response.socket.destroy()
   }
 
+  // A connection that was never established has no socket close listener,
+  // so the connection is closed here instead of in onSocketClose.
+  const wasConnecting = isConnecting(ws)
+
+  if (wasConnecting) {
+    ws[kReadyState] = states.CLOSED
+  }
+
   if (reason) {
     // TODO: process.nextTick
     fireEvent('error', ws, (type, init) => new ErrorEvent(type, init), {
       error: new Error(reason),
       message: reason
+    })
+  }
+
+  if (wasConnecting) {
+    fireEvent('close', ws, (type, init) => new CloseEvent(type, init), {
+      wasClean: false,
+      code: 1006
     })
   }
 }
@@ -29619,15 +29710,15 @@ module.exports = {
 
 /***/ },
 
-/***/ 2546
+/***/ 8031
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
-const { webidl } = __nccwpck_require__(8281)
-const { URLSerializer } = __nccwpck_require__(2696)
-const { environmentSettingsObject } = __nccwpck_require__(7868)
-const { staticPropertyDescriptors, states, sentCloseFrameState, sendHints } = __nccwpck_require__(1636)
+const { webidl } = __nccwpck_require__(2586)
+const { URLSerializer } = __nccwpck_require__(59)
+const { environmentSettingsObject } = __nccwpck_require__(9671)
+const { staticPropertyDescriptors, states, sentCloseFrameState, sendHints } = __nccwpck_require__(9045)
 const {
   kWebSocketURL,
   kReadyState,
@@ -29636,21 +29727,21 @@ const {
   kResponse,
   kSentClose,
   kByteParser
-} = __nccwpck_require__(5860)
+} = __nccwpck_require__(5585)
 const {
   isConnecting,
   isEstablished,
   isClosing,
   isValidSubprotocol,
   fireEvent
-} = __nccwpck_require__(9149)
-const { establishWebSocketConnection, closeWebSocketConnection } = __nccwpck_require__(173)
-const { ByteParser } = __nccwpck_require__(3016)
-const { kEnumerableProperty, isBlobLike } = __nccwpck_require__(3828)
-const { getGlobalDispatcher } = __nccwpck_require__(6001)
+} = __nccwpck_require__(90)
+const { establishWebSocketConnection, closeWebSocketConnection } = __nccwpck_require__(6826)
+const { ByteParser } = __nccwpck_require__(2511)
+const { kEnumerableProperty, isBlobLike } = __nccwpck_require__(737)
+const { getGlobalDispatcher } = __nccwpck_require__(2050)
 const { types } = __nccwpck_require__(7975)
-const { ErrorEvent, CloseEvent } = __nccwpck_require__(3984)
-const { SendQueue } = __nccwpck_require__(7920)
+const { ErrorEvent, CloseEvent } = __nccwpck_require__(1859)
+const { SendQueue } = __nccwpck_require__(3259)
 
 // https://websockets.spec.whatwg.org/#interface-definition
 class WebSocket extends EventTarget {
@@ -30227,8 +30318,8 @@ module.exports = {
 __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony import */ var fs__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(4421);
 /* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(250);
-/* harmony import */ var _lib_topics_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(7355);
-/* harmony import */ var _lib_word_cloud_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(7040);
+/* harmony import */ var _lib_topics_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(3533);
+/* harmony import */ var _lib_word_cloud_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(9521);
 
 
 
@@ -30269,7 +30360,7 @@ __webpack_async_result__();
 
 /***/ },
 
-/***/ 7355
+/***/ 3533
 (__unused_webpack_module, __webpack_exports__, __nccwpck_require__) {
 
 
@@ -30933,7 +31024,7 @@ function unescapeQuotedPairs(str, start, end) {
     return result + str.slice(start, end);
 }
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/json-with-bigint@3.5.13/node_modules/json-with-bigint/json-with-bigint.js
+;// ./node_modules/.pnpm/json-with-bigint@3.5.14/node_modules/json-with-bigint/json-with-bigint.js
 const intRegex = /^-?\d+$/;
 const noiseValue = /^-?\d+n+$/; // Noise - strings that match the custom format before being converted to it
 const originalStringify = JSON.stringify;
@@ -31084,20 +31175,33 @@ const stringifyIteratively = (rootValue, replacer, spaceParam) => {
     return originalStringify(rootProcessed);
   }
 
+  /**
+   * Creates an iterative traversal stack frame for an object or array.
+   *
+   * @param {object|Array} parent Parent container.
+   * @param {string} key Property key or array index in parent.
+   * @param {object|Array} val Current container value.
+   * @returns {object} Stack frame descriptor.
+   */
+  const createStackNode = (parent, key, val) => {
+    const isArray = Array.isArray(val);
+
+    return {
+      parent,
+      key,
+      val,
+      isArray,
+      length: isArray ? val.length : 0,
+      keys: isArray ? null : Object.keys(val),
+      index: 0,
+      first: true,
+    };
+  };
+
   const chunks = [];
   let level = 0;
 
-  const stack = [
-    {
-      parent: { "": rootProcessed },
-      key: "",
-      val: rootProcessed,
-      isArray: Array.isArray(rootProcessed),
-      keys: Array.isArray(rootProcessed) ? null : Object.keys(rootProcessed),
-      index: 0,
-      first: true,
-    },
-  ];
+  const stack = [createStackNode({ "": rootProcessed }, "", rootProcessed)];
 
   const visited = new WeakSet([rootProcessed]);
 
@@ -31112,7 +31216,7 @@ const stringifyIteratively = (rootValue, replacer, spaceParam) => {
     let isDone = false;
 
     if (node.isArray) {
-      if (node.index < node.val.length) {
+      if (node.index < node.length) {
         if (!node.first) chunks.push(",");
 
         if (space) chunks.push("\n" + space.repeat(level));
@@ -31136,15 +31240,7 @@ const stringifyIteratively = (rootValue, replacer, spaceParam) => {
 
             visited.add(childVal);
 
-            stack.push({
-              parent: node.val,
-              key: String(node.index),
-              val: childVal,
-              isArray: Array.isArray(childVal),
-              keys: Array.isArray(childVal) ? null : Object.keys(childVal),
-              index: 0,
-              first: true,
-            });
+            stack.push(createStackNode(node.val, String(node.index), childVal));
 
             node.first = false;
             node.index++;
@@ -31189,15 +31285,7 @@ const stringifyIteratively = (rootValue, replacer, spaceParam) => {
 
           visited.add(childVal);
 
-          stack.push({
-            parent: node.val,
-            key: k,
-            val: childVal,
-            isArray: Array.isArray(childVal),
-            keys: Array.isArray(childVal) ? null : Object.keys(childVal),
-            index: 0,
-            first: true,
-          });
+          stack.push(createStackNode(node.val, k, childVal));
 
           node.first = false;
 
@@ -31244,9 +31332,9 @@ const createStringifyReplacer = (replacer, mapBigInt, markNoise) => {
   const propertyList = Array.isArray(replacer)
     ? new Set(replacer.map(String))
     : null;
+  let isTopLevel = true;
 
   return function (key, val) {
-    const isTopLevel = key === "";
     const isPlainHolderObject =
       typeof this === "object" && this !== null && !Array.isArray(this);
     const isFilteredKey =
@@ -31255,6 +31343,7 @@ const createStringifyReplacer = (replacer, mapBigInt, markNoise) => {
       isPlainHolderObject &&
       !propertyList.has(String(key));
 
+    isTopLevel = false;
     if (isFilteredKey) return undefined;
 
     if (isFunctionReplacer) {
@@ -31316,6 +31405,8 @@ const JSONStringify = (value, replacer, space) => {
       createStringifyReplacer(replacer, (val) => val.toString() + "n", true),
       space,
     );
+
+    if (convertedToCustomJSON === undefined) return undefined;
 
     const processedJSON = convertedToCustomJSON.replace(
       bigIntsStringify,
@@ -31428,6 +31519,24 @@ const MAX_DIGITS = MAX_INT.length;
 const stringsOrLargeNumbers =
   /"(?:[^"\\]|\\.)*"|-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?/g;
 const noiseValueWithQuotes = /^"-?\d+n+"$/; // Noise - strings that match the custom format before being converted to it
+const jsonWhitespace = new Set([" ", "\t", "\r", "\n"]);
+
+/**
+ * Checks whether the next non-whitespace character starting at `startIndex` is `:`.
+ *
+ * @param {string} text Full JSON string.
+ * @param {number} startIndex Offset immediately after the matched string token.
+ * @returns {boolean} True if `:` follows optional JSON whitespace.
+ */
+const isFollowedByColon = (text, startIndex) => {
+  let index = startIndex;
+
+  while (jsonWhitespace.has(text[index])) {
+    index++;
+  }
+
+  return text[index] === ":";
+};
 
 /**
  * Iteratively traverses the parsed object bottom-up (post-order),
@@ -31467,9 +31576,14 @@ const applyReviverIteratively = (parsed, userReviver) => {
       const isDeleted = value === undefined;
 
       if (isDeleted) {
-        delete parent[key];
+        Reflect.deleteProperty(parent, key);
       } else {
-        parent[key] = value;
+        Reflect.defineProperty(parent, key, {
+          value,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
       }
 
       stack.pop();
@@ -31488,11 +31602,18 @@ const applyReviverIteratively = (parsed, userReviver) => {
 const serializeBigInts = (text) => {
   return text.replace(
     stringsOrLargeNumbers,
-    (match, digits, fractional, exponential) => {
+    (match, digits, fractional, exponential, offset) => {
       const isString = match[0] === '"';
       const isNoise = isString && noiseValueWithQuotes.test(match);
 
-      if (isNoise) return match.substring(0, match.length - 1) + 'n"'; // Mark noise values with additional "n" to offset the deletion of one "n" during the processing
+      if (isNoise) {
+        const afterMatch = offset + match.length;
+        const isPropertyName = isFollowedByColon(text, afterMatch);
+
+        if (isPropertyName) return match;
+
+        return match.slice(0, -1) + 'n"'; // Mark noise values with additional "n" to offset the deletion of one "n" during the processing
+      }
 
       const hasFractionalOrExponential = fractional || exponential;
 
@@ -31510,6 +31631,26 @@ const serializeBigInts = (text) => {
       return '"' + match + 'n"';
     },
   );
+};
+
+/**
+ * Wraps a reviver callback to record whether an exception originated inside user code.
+ *
+ * @param {Reviver | undefined} reviver User reviver callback.
+ * @param {() => void} onError Callback invoked if `reviver` throws.
+ * @returns {Reviver | undefined} Guarded reviver function or original non-function value.
+ */
+const createGuardedReviver = (reviver, onError) => {
+  if (typeof reviver !== "function") return reviver;
+
+  return function (...args) {
+    try {
+      return Reflect.apply(reviver, this, args);
+    } catch (error) {
+      onError();
+      throw error;
+    }
+  };
 };
 
 /**
@@ -31533,8 +31674,13 @@ const JSONParse = (text, reviver) => {
   // Native JSON.parse coerces non-string input via toString, so delegate to it
   if (typeof text !== "string" || !text) return originalParse(text, reviver);
 
+  let reviverFailed = false;
+  const guardedReviver = createGuardedReviver(reviver, () => {
+    reviverFailed = true;
+  });
+
   try {
-    if (isContextSourceSupported()) return JSONParseV2(text, reviver); // Shortcut to a faster (2x) and simpler version
+    if (isContextSourceSupported()) return JSONParseV2(text, guardedReviver); // Shortcut to a faster (2x) and simpler version
 
     // Find and mark big numbers with "n"
     const serializedData = serializeBigInts(text);
@@ -31545,11 +31691,11 @@ const JSONParse = (text, reviver) => {
         key,
         value,
         context,
-        reviver,
+        guardedReviver,
       );
     });
   } catch (error) {
-    if (error instanceof RangeError) {
+    if (error instanceof RangeError && !reviverFailed) {
       const serializedData = serializeBigInts(text);
       const parsed = originalParse(serializedData);
 
@@ -32015,7 +32161,7 @@ async function getTopics(login, myToken) {
 
 /***/ },
 
-/***/ 7040
+/***/ 9521
 (__unused_webpack_module, __webpack_exports__, __nccwpck_require__) {
 
 
@@ -32031,7 +32177,7 @@ __nccwpck_require__.d(dist_esm_namespaceObject, {
   iX: () => (Parser)
 });
 
-// NAMESPACE OBJECT: ./node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/index.js
+// NAMESPACE OBJECT: ./node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/index.js
 var domutils_dist_namespaceObject = {};
 __nccwpck_require__.r(domutils_dist_namespaceObject);
 __nccwpck_require__.d(domutils_dist_namespaceObject, {
@@ -41568,83 +41714,140 @@ function node_cloneChildren(childs) {
     return children;
 }
 
-;// ./node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/querying.js
+;// ./node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/querying.js
 
-/**
- * Search a node and its children for nodes passing a test function. If `node` is not an array, it will be wrapped in one.
- *
- * @category Querying
- * @param test Function to test nodes on.
- * @param node Node to search. Will be included in the result set if it matches.
- * @param recurse Also consider child nodes.
- * @param limit Maximum number of nodes to return.
- * @returns All nodes passing `test`.
- */
-function dist_querying_filter(test, node, recurse = true, limit = Number.POSITIVE_INFINITY) {
-    return dist_querying_find(test, Array.isArray(node) ? node : [node], recurse, limit);
+function dist_querying_filter(isMatch, node, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+    return dist_querying_find(isMatch, Array.isArray(node) ? node : [node], shouldRecurse, limit);
 }
-/**
- * Search an array of nodes and their children for nodes passing a test function.
- *
- * @category Querying
- * @param test Function to test nodes on.
- * @param nodes Array of nodes to search.
- * @param recurse Also consider child nodes.
- * @param limit Maximum number of nodes to return.
- * @returns All nodes passing `test`.
- */
-function dist_querying_find(test, nodes, recurse, limit) {
+function dist_querying_find(isMatch, nodes, shouldRecurse, limit) {
     const result = [];
+    if (limit <= 0)
+        return result;
+    if (!shouldRecurse) {
+        const searchedNodes = Array.isArray(nodes) ? nodes : [nodes];
+        // eslint-disable-next-line unicorn/no-for-loop -- indices and the live length, as the stack below reads them
+        for (let index = 0; index < searchedNodes.length; index++) {
+            const node = searchedNodes[index];
+            if (!isMatch(node))
+                continue;
+            result.push(node);
+            if (--limit <= 0)
+                break;
+        }
+        return result;
+    }
     /** Stack of the arrays we are looking at. */
     const nodeStack = [Array.isArray(nodes) ? nodes : [nodes]];
     /** Stack of the indices within the arrays. */
     const indexStack = [0];
-    for (;;) {
+    while (true) {
+        const top = nodeStack.length - 1;
         // First, check if the current array has any more elements to look at.
-        if (indexStack[0] >= nodeStack[0].length) {
+        if (indexStack[top] >= nodeStack[top].length) {
             // If we have no more arrays to look at, we are done.
             if (indexStack.length === 1) {
                 return result;
             }
             // Otherwise, remove the current array from the stack.
-            nodeStack.shift();
-            indexStack.shift();
+            nodeStack.pop();
+            indexStack.pop();
             // Loop back to the start to continue with the next array.
             continue;
         }
-        const element = nodeStack[0][indexStack[0]++];
-        if (test(element)) {
+        const element = nodeStack[top][indexStack[top]++];
+        if (isMatch(element)) {
             result.push(element);
             if (--limit <= 0)
                 return result;
         }
-        if (recurse && node_hasChildren(element) && element.children.length > 0) {
+        if (node_hasChildren(element) && element.children.length > 0) {
             /*
              * Add the children to the stack. We are depth-first, so this is
              * the next array we look at.
              */
-            indexStack.unshift(0);
-            nodeStack.unshift(element.children);
+            indexStack.push(0);
+            nodeStack.push(element.children);
         }
     }
 }
-/**
- * Finds one element in a tree that passes a test.
- *
- * @category Querying
- * @param test Function to test nodes on.
- * @param nodes Node or array of nodes to search.
- * @param recurse Also consider child nodes.
- * @returns The first node that passes `test`.
- */
-function querying_findOne(test, nodes, recurse = true) {
+function querying_findOne(isMatch, nodes, shouldRecurse = true) {
     const searchedNodes = Array.isArray(nodes) ? nodes : [nodes];
     for (const node of searchedNodes) {
-        if (dist_node_isTag(node) && test(node)) {
+        if (dist_node_isTag(node) && isMatch(node))
+            return node;
+        if (!(shouldRecurse && node_hasChildren(node)))
+            continue;
+        const { children } = node;
+        if (children.length > 0) {
+            const found = findOneNested(isMatch, children, 1);
+            if (found)
+                return found;
+        }
+    }
+    return null;
+}
+/**
+ * `findOne` that recurses for the first levels of nesting only.
+ *
+ * @param isMatch Function to test nodes on.
+ * @param nodes Array of nodes to search.
+ * @param depth Number of levels above `nodes` that were searched recursively.
+ * @returns The first node that passes `isMatch`.
+ */
+function findOneNested(isMatch, nodes, depth) {
+    if (depth > 256) {
+        // One iterator and its `next` per open child list, innermost last, as `for...of` reads them.
+        const root = nodes[Symbol.iterator]();
+        const stack = [{ iterator: root, next: root.next }];
+        let found = null;
+        let failure;
+        try {
+            while (stack.length > 0) {
+                // Off the stack while read: `for...of` does not close an iterator whose `next` or result throws.
+                const list = stack.pop();
+                const next = Reflect.apply(list.next, list.iterator, []);
+                if (next.done)
+                    continue;
+                const node = next.value;
+                stack.push(list);
+                if (dist_node_isTag(node) && isMatch(node)) {
+                    found = node;
+                    break;
+                }
+                if (!node_hasChildren(node))
+                    continue;
+                const { children } = node;
+                if (children.length > 0) {
+                    const iterator = children[Symbol.iterator]();
+                    stack.push({ iterator, next: iterator.next });
+                }
+            }
+        }
+        catch (error) {
+            failure = { error };
+        }
+        // Close the open lists innermost first; as with nested `for...of`, the first error wins.
+        while (stack.length > 0) {
+            try {
+                stack.pop()?.iterator.return?.();
+            }
+            catch (error) {
+                failure ??= { error };
+            }
+        }
+        if (failure)
+            throw failure.error;
+        return found;
+    }
+    for (const node of nodes) {
+        if (dist_node_isTag(node) && isMatch(node)) {
             return node;
         }
-        if (recurse && node_hasChildren(node) && node.children.length > 0) {
-            const found = querying_findOne(test, node.children, true);
+        if (!node_hasChildren(node))
+            continue;
+        const { children } = node;
+        if (children.length > 0) {
+            const found = findOneNested(isMatch, children, depth + 1);
             if (found)
                 return found;
         }
@@ -41655,1105 +41858,41 @@ function querying_findOne(test, nodes, recurse = true) {
  * Checks if a tree of nodes contains at least one node passing a test.
  *
  * @category Querying
- * @param test Function to test nodes on.
+ * @param isMatch Function to test nodes on.
  * @param nodes Array of nodes to search.
  * @returns Whether a tree of nodes contains at least one node passing the test.
  */
-function querying_existsOne(test, nodes) {
-    return (Array.isArray(nodes) ? nodes : [nodes]).some((node) => (dist_node_isTag(node) && test(node)) ||
-        (node_hasChildren(node) && querying_existsOne(test, node.children)));
+// eslint-disable-next-line unicorn/consistent-boolean-name -- Preserve the existing exported function name.
+function querying_existsOne(isMatch, nodes) {
+    return querying_findOne(isMatch, nodes) !== null;
 }
-/**
- * Search an array of nodes and their children for elements passing a test function.
- *
- * Same as `find`, but limited to elements and with less options, leading to reduced complexity.
- *
- * @category Querying
- * @param test Function to test nodes on.
- * @param nodes Array of nodes to search.
- * @returns All nodes passing `test`.
- */
-function querying_findAll(test, nodes) {
+function querying_findAll(isMatch, nodes) {
     const result = [];
     const nodeStack = [Array.isArray(nodes) ? nodes : [nodes]];
     const indexStack = [0];
-    for (;;) {
-        if (indexStack[0] >= nodeStack[0].length) {
+    while (true) {
+        const top = nodeStack.length - 1;
+        if (indexStack[top] >= nodeStack[top].length) {
             if (nodeStack.length === 1) {
                 return result;
             }
             // Otherwise, remove the current array from the stack.
-            nodeStack.shift();
-            indexStack.shift();
+            nodeStack.pop();
+            indexStack.pop();
             // Loop back to the start to continue with the next array.
             continue;
         }
-        const element = nodeStack[0][indexStack[0]++];
-        if (dist_node_isTag(element) && test(element))
+        const element = nodeStack[top][indexStack[top]++];
+        if (dist_node_isTag(element) && isMatch(element))
             result.push(element);
         if (node_hasChildren(element) && element.children.length > 0) {
-            indexStack.unshift(0);
-            nodeStack.unshift(element.children);
+            indexStack.push(0);
+            nodeStack.push(element.children);
         }
     }
 }
 //# sourceMappingURL=querying.js.map
-;// ./node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/legacy.js
-
-
-/**
- * A map of functions to check nodes against.
- */
-const legacy_Checks = {
-    tag_name(name) {
-        if (typeof name === "function") {
-            return (element) => dist_node_isTag(element) && name(element.name);
-        }
-        if (name === "*") {
-            return dist_node_isTag;
-        }
-        return (element) => dist_node_isTag(element) && element.name === name;
-    },
-    tag_type(type) {
-        if (typeof type === "function") {
-            return (element) => type(element.type);
-        }
-        return (element) => element.type === type;
-    },
-    tag_contains(data) {
-        if (typeof data === "function") {
-            return (element) => node_isText(element) && data(element.data);
-        }
-        return (element) => node_isText(element) && element.data === data;
-    },
-};
-/**
- * Returns a function to check whether a node has an attribute with a particular
- * value.
- *
- * @param attrib Attribute to check.
- * @param value Attribute value to look for.
- * @returns A function to check whether the a node has an attribute with a
- *   particular value.
- */
-function legacy_getAttribCheck(attrib, value) {
-    if (typeof value === "function") {
-        return (element) => dist_node_isTag(element) && value(element.attribs[attrib]);
-    }
-    return (element) => dist_node_isTag(element) && element.attribs[attrib] === value;
-}
-/**
- * Returns a function that returns `true` if either of the input functions
- * returns `true` for a node.
- *
- * @param a First function to combine.
- * @param b Second function to combine.
- * @returns A function taking a node and returning `true` if either of the input
- *   functions returns `true` for the node.
- */
-function legacy_combineFuncs(a, b) {
-    return (element) => a(element) || b(element);
-}
-/**
- * Returns a function that executes all checks in `options` and returns `true`
- * if any of them match a node.
- *
- * @param options An object describing nodes to look for.
- * @returns A function that executes all checks in `options` and returns `true`
- *   if any of them match a node.
- */
-function legacy_compileTest(options) {
-    const funcs = Object.keys(options).map((key) => {
-        const value = options[key];
-        return Object.hasOwn(legacy_Checks, key)
-            ? legacy_Checks[key](value)
-            : legacy_getAttribCheck(key, value);
-    });
-    return funcs.length === 0 ? null : funcs.reduce(legacy_combineFuncs);
-}
-/**
- * Checks whether a node matches the description in `options`.
- *
- * @category Legacy Query Functions
- * @param options An object describing nodes to look for.
- * @param node The element to test.
- * @returns Whether the element matches the description in `options`.
- */
-function legacy_testElement(options, node) {
-    const test = legacy_compileTest(options);
-    return test ? test(node) : true;
-}
-/**
- * Returns all nodes that match `options`.
- *
- * @category Legacy Query Functions
- * @param options An object describing nodes to look for.
- * @param nodes Nodes to search through.
- * @param recurse Also consider child nodes.
- * @param limit Maximum number of nodes to return.
- * @returns All nodes that match `options`.
- */
-function legacy_getElements(options, nodes, recurse, limit = Number.POSITIVE_INFINITY) {
-    const test = legacy_compileTest(options);
-    return test ? dist_querying_filter(test, nodes, recurse, limit) : [];
-}
-/**
- * Returns the node with the supplied ID.
- *
- * @category Legacy Query Functions
- * @param id The unique ID attribute value to look for.
- * @param nodes Nodes to search through.
- * @param recurse Also consider child nodes.
- * @returns The node with the supplied ID.
- */
-function legacy_getElementById(id, nodes, recurse = true) {
-    if (!Array.isArray(nodes))
-        nodes = [nodes];
-    return querying_findOne(legacy_getAttribCheck("id", id), nodes, recurse);
-}
-/**
- * Returns all nodes with the supplied `tagName`.
- *
- * @category Legacy Query Functions
- * @param tagName Tag name to search for.
- * @param nodes Nodes to search through.
- * @param recurse Also consider child nodes.
- * @param limit Maximum number of nodes to return.
- * @returns All nodes with the supplied `tagName`.
- */
-function legacy_getElementsByTagName(tagName, nodes, recurse = true, limit = Number.POSITIVE_INFINITY) {
-    return dist_querying_filter(legacy_Checks["tag_name"](tagName), nodes, recurse, limit);
-}
-/**
- * Returns all nodes with the supplied `className`.
- *
- * @category Legacy Query Functions
- * @param className Class name to search for.
- * @param nodes Nodes to search through.
- * @param recurse Also consider child nodes.
- * @param limit Maximum number of nodes to return.
- * @returns All nodes with the supplied `className`.
- */
-function legacy_getElementsByClassName(className, nodes, recurse = true, limit = Number.POSITIVE_INFINITY) {
-    return dist_querying_filter(legacy_getAttribCheck("class", className), nodes, recurse, limit);
-}
-/**
- * Returns all nodes with the supplied `type`.
- *
- * @category Legacy Query Functions
- * @param type Element type to look for.
- * @param nodes Nodes to search through.
- * @param recurse Also consider child nodes.
- * @param limit Maximum number of nodes to return.
- * @returns All nodes with the supplied `type`.
- */
-function legacy_getElementsByTagType(type, nodes, recurse = true, limit = Number.POSITIVE_INFINITY) {
-    return dist_querying_filter(legacy_Checks["tag_type"](type), nodes, recurse, limit);
-}
-//# sourceMappingURL=legacy.js.map
-;// ./node_modules/.pnpm/entities@8.1.0/node_modules/entities/dist/escape.js
-/**
- * Get the named reference for an XML special character or U+00A0.
- * @param char Code unit matched by one of the escape regexes.
- */
-function getEscape(char) {
-    return char === 34
-        ? "&quot;"
-        : char === 38
-            ? "&amp;"
-            : char === 39
-                ? "&apos;"
-                : char === 60
-                    ? "&lt;"
-                    : char === 62
-                        ? "&gt;"
-                        : "&nbsp;";
-}
-/**
- * Read a code point at a given index.
- * @param input String to read the code point from.
- * @param index Current read position in the input string.
- * @returns The code point at `index`, or `undefined` if `index` is out of range.
- * @deprecated Use `String.prototype.codePointAt` directly instead; this export
- *   will be removed in the next major.
- */
-const escape_getCodePoint = (input, index) => input.codePointAt(index);
-/**
- * Bitset for ASCII characters that need to be escaped in XML.
- */
-const XML_BITSET_VALUE = 0x50_00_00_c4; // 32..63 -> 34 ("),38 (&),39 ('),60 (<),62 (>)
-/**
- * Matches exactly the characters `encodeXML` escapes: the five XML special
- * characters plus every non-ASCII code unit (lone surrogates included — no
- * `u` flag). Kept in sync with `XML_BITSET_VALUE`.
- *
- * Shared with `encodeNonAsciiHTML` in `encode.ts`. Because the regex is
- * stateful (`g` flag), every call site must set `lastIndex` before use.
- */
-// eslint-disable-next-line unicorn/prefer-unicode-code-point-escapes -- the `\u{...}` form requires the `u` flag, which we deliberately omit so lone surrogates match by code unit
-const xmlEncodeRegex = /["&'<>\u0080-\uFFFF]/g;
-/**
- * Whether `code` (a UTF-16 code unit) is escaped by {@link encodeXML}: a
- * non-ASCII unit, or one of the five XML specials flagged in
- * `XML_BITSET_VALUE` (which is only meaningful for code units 32-63).
- * @param code Code unit to test.
- */
-function isXmlEscapable(code) {
-    return (code >= 0x80 ||
-        (code >= 32 && code < 64 && ((XML_BITSET_VALUE >>> code) & 1) === 1));
-}
-/**
- * Encodes all non-ASCII characters, as well as characters not valid in XML
- * documents using XML entities.
- *
- * If a character has no equivalent entity, a numeric hexadecimal reference
- * (eg. `&#xfc;`) will be used.
- * @param input Input string to encode.
- */
-function escape_encodeXML(input) {
-    const { length } = input;
-    let out;
-    let last = 0;
-    let index = 0;
-    while (index < length) {
-        const char = input.charCodeAt(index);
-        /*
-         * Find the next character to escape: scan a short window inline
-         * (escapable characters cluster in markup-heavy input), then fall
-         * back to the regex, which skips clean spans in native code.
-         */
-        if (!isXmlEscapable(char)) {
-            const bound = Math.min(index + 32, length);
-            let next = index + 1;
-            while (next < bound && !isXmlEscapable(input.charCodeAt(next))) {
-                next++;
-            }
-            if (next < bound) {
-                index = next;
-                continue;
-            }
-            if (next >= length)
-                break;
-            xmlEncodeRegex.lastIndex = next;
-            if (!xmlEncodeRegex.test(input))
-                break;
-            index = xmlEncodeRegex.lastIndex - 1;
-            continue;
-        }
-        if (out === undefined)
-            out = input.substring(0, index);
-        else if (last !== index)
-            out += input.substring(last, index);
-        if (char < 64) {
-            // Known replacement
-            out += getEscape(char);
-            last = index += 1;
-            continue;
-        }
-        // Non-ASCII: encode as numeric entity (handle surrogate pair)
-        const cp = input.codePointAt(index);
-        out += `&#x${cp.toString(16)};`;
-        if (cp !== char)
-            index++; // Skip trailing surrogate
-        last = index += 1;
-    }
-    if (out === undefined)
-        return input;
-    if (last < length)
-        out += input.substr(last);
-    return out;
-}
-/**
- * Encodes all non-ASCII characters, as well as characters not valid in XML
- * documents using numeric hexadecimal reference (eg. `&#xfc;`).
- *
- * Have a look at `escapeUTF8` if you want a more concise output at the expense
- * of reduced transportability.
- * @param data String to escape.
- */
-const dist_escape_escape = (/* unused pure expression or super */ null && (escape_encodeXML));
-/**
- * Escape `data` using `re`, mapping each matched character to its entity.
- * Every match is one UTF-16 code unit, so its index is `lastIndex - 1`.
- * @param re Global regex matching exactly the characters to escape
- *   (`"`, `&`, `'`, `<`, `>`, `\u00A0` at most).
- * @param data String to escape.
- */
-function escapeWithRegex(re, data) {
-    re.lastIndex = 0;
-    if (!re.test(data))
-        return data;
-    let out = "";
-    let last = 0;
-    do {
-        const index = re.lastIndex - 1;
-        if (last !== index)
-            out += data.substring(last, index);
-        const char = data.charCodeAt(index);
-        out += getEscape(char);
-        last = index + 1;
-    } while (re.test(data));
-    return out + data.substring(last);
-}
-const xmlEscapeRegex = /["&'<>]/g;
-/**
- * Encodes all characters not valid in XML documents using XML entities.
- *
- * Note that the output will be character-set dependent.
- * @param data String to escape.
- */
-function escape_escapeUTF8(data) {
-    return escapeWithRegex(xmlEscapeRegex, data);
-}
-const attributeEscapeRegex = /["&\u{A0}]/gu;
-/**
- * Encodes all characters that have to be escaped in HTML attributes,
- * following {@link https://html.spec.whatwg.org/multipage/parsing.html#escapingString}.
- * @param data String to escape.
- */
-function escape_escapeAttribute(data) {
-    return escapeWithRegex(attributeEscapeRegex, data);
-}
-const textEscapeRegex = /[&<>\u{A0}]/gu;
-/**
- * Encodes all characters that have to be escaped in HTML text,
- * following {@link https://html.spec.whatwg.org/multipage/parsing.html#escapingString}.
- * @param data String to escape.
- */
-function escape_escapeText(data) {
-    return escapeWithRegex(textEscapeRegex, data);
-}
-//# sourceMappingURL=escape.js.map
-;// ./node_modules/.pnpm/dom-serializer@3.1.1/node_modules/dom-serializer/dist/foreign-names.js
-/**
- * Mixed-case SVG and MathML element names recognized in foreign content.
- * @see https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign
- */
-const foreign_names_elementNames = new Map("altGlyph altGlyphDef altGlyphItem animateColor animateMotion animateTransform clipPath feBlend feColorMatrix feComponentTransfer feComposite feConvolveMatrix feDiffuseLighting feDisplacementMap feDistantLight feDropShadow feFlood feFuncA feFuncB feFuncG feFuncR feGaussianBlur feImage feMerge feMergeNode feMorphology feOffset fePointLight feSpecularLighting feSpotLight feTile feTurbulence foreignObject glyphRef linearGradient radialGradient textPath"
-    .split(" ")
-    .map((name) => [name.toLowerCase(), name]));
-/**
- * Mixed-case SVG and MathML attribute names recognized in foreign content.
- * @see https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign
- */
-const foreign_names_attributeNames = new Map("definitionURL attributeName attributeType baseFrequency baseProfile calcMode clipPathUnits diffuseConstant edgeMode filterUnits glyphRef gradientTransform gradientUnits kernelMatrix kernelUnitLength keyPoints keySplines keyTimes lengthAdjust limitingConeAngle markerHeight markerUnits markerWidth maskContentUnits maskUnits numOctaves pathLength patternContentUnits patternTransform patternUnits pointsAtX pointsAtY pointsAtZ preserveAlpha preserveAspectRatio primitiveUnits refX refY repeatCount repeatDur requiredExtensions requiredFeatures specularConstant specularExponent spreadMethod startOffset stdDeviation stitchTiles surfaceScale systemLanguage tableValues targetX targetY textLength viewBox viewTarget xChannelSelector yChannelSelector zoomAndPan"
-    .split(" ")
-    .map((name) => [name.toLowerCase(), name]));
-//# sourceMappingURL=foreign-names.js.map
-;// ./node_modules/.pnpm/dom-serializer@3.1.1/node_modules/dom-serializer/dist/index.js
-
-
-
-// ── Constants ────────────────────────────────────────────────────────
-/** Elements whose text content is never entity-encoded. */
-const dist_unencodedElements = new Set("style script xmp iframe noembed noframes plaintext noscript".split(" "));
-/** HTML void elements — they cannot have children. */
-const dist_voidElements = new Set("area base basefont br col command embed frame hr img input isindex keygen link meta param source track wbr".split(" "));
-/** Elements that switch the parser into foreign (XML-like) mode. */
-const dist_foreignElements = new Set(["svg", "math"]);
-/**
- * Foreign-mode integration points: children of these elements are parsed
- * as HTML again, not as foreign content.
- */
-const dist_foreignModeIntegrationPoints = new Set("mi mo mn ms mtext annotation-xml foreignObject desc title".split(" "));
-// ── Public API ───────────────────────────────────────────────────────
-/**
- * Renders a DOM node or an array of DOM nodes to a string.
- *
- * Can be thought of as the equivalent of the `outerHTML` of the passed
- * node(s).
- * @param node Node to be rendered.
- * @param options Changes serialization behavior
- */
-function dist_render(node, options = {}) {
-    const nodes = "length" in node ? node : [node];
-    /*
-     * `xmlMode` is threaded as a separate argument through the internal
-     * functions so that foreign-mode transitions (svg/mathml ↔ html) can
-     * adjust it without copying the options object on every element.
-     */
-    const xmlMode = options.xmlMode ?? false;
-    let output = "";
-    // eslint-disable-next-line unicorn/no-for-loop
-    for (let index = 0; index < nodes.length; index++) {
-        output += dist_renderNode(nodes[index], options, xmlMode);
-    }
-    return output;
-}
-/* harmony default export */ const dist = (dist_render);
-// ── Internal rendering ───────────────────────────────────────────────
-/**
- * Render an array of child nodes (skips the single-node wrapping in `render`).
- * @param children The child nodes to render.
- * @param options The serialization options.
- * @param xmlMode The XML mode to use.
- */
-function renderChildren(children, options, xmlMode) {
-    let output = "";
-    // eslint-disable-next-line unicorn/no-for-loop
-    for (let index = 0; index < children.length; index++) {
-        output += dist_renderNode(children[index], options, xmlMode);
-    }
-    return output;
-}
-function dist_renderNode(node, options, xmlMode) {
-    switch (node.type) {
-        case dist_Root: {
-            return renderChildren(node.children, options, xmlMode);
-        }
-        case dist_Directive: {
-            return `<${node.data}>`;
-        }
-        case dist_Comment: {
-            return `<!--${node.data}-->`;
-        }
-        case dist_CDATA: {
-            return `<![CDATA[${node.children[0].data}]]>`;
-        }
-        case dist_Script:
-        case dist_Style:
-        case dist_Tag: {
-            return dist_renderTag(node, options, xmlMode);
-        }
-        case dist_Text: {
-            const element = node;
-            const data = element.data || "";
-            /*
-             * Skip encoding when entities weren't decoded on input, or when
-             * inside a raw-text element (script, style, etc.) in HTML mode.
-             */
-            if ((options.encodeEntities ?? options.decodeEntities) !== false &&
-                !(!xmlMode &&
-                    element.parent &&
-                    dist_unencodedElements.has(element.parent.name))) {
-                // `xmlMode: "foreign"` is truthy
-                return xmlMode || options.encodeEntities !== "utf8"
-                    ? escape_encodeXML(data)
-                    : escape_escapeText(data);
-            }
-            return data;
-        }
-    }
-}
-function dist_renderTag(element, options, xmlMode) {
-    if (xmlMode === "foreign") {
-        // Correct lowercase element names back to their canonical mixed-case form
-        element.name = foreign_names_elementNames.get(element.name) ?? element.name;
-        // Integration points exit foreign mode: their children are HTML
-        if (element.parent &&
-            dist_foreignModeIntegrationPoints.has(element.parent.name)) {
-            xmlMode = false;
-        }
-    }
-    if (!xmlMode && dist_foreignElements.has(element.name)) {
-        xmlMode = "foreign";
-    }
-    const { name, children } = element;
-    // Cache the void-element check — used for both self-closing and closing-tag logic
-    const isVoid = !xmlMode && dist_voidElements.has(name);
-    let tag = `<${name}${dist_formatAttributes(element.attribs, options, xmlMode)}`;
-    if (children.length === 0 &&
-        (xmlMode
-            ? options.selfClosingTags !== false
-            : options.selfClosingTags && isVoid)) {
-        // XML: `<br/>`, HTML: `<br />`
-        tag += xmlMode ? "/>" : " />";
-    }
-    else {
-        tag += ">";
-        if (children.length > 0) {
-            tag += renderChildren(children, options, xmlMode);
-        }
-        if (!isVoid) {
-            tag += `</${name}>`;
-        }
-    }
-    return tag;
-}
-// ── Attribute formatting ─────────────────────────────────────────────
-function dist_replaceQuotes(value) {
-    return value.replaceAll('"', "&quot;");
-}
-/**
- * Serialize an element's attribute map to a string.
- *
- * Returns a string with a leading space before each attribute, or an
- * empty string if there are no attributes. This convention lets the
- * caller unconditionally concatenate the result onto the tag name.
- * @param attributes
- * @param options
- * @param xmlMode
- */
-function dist_formatAttributes(attributes, options, xmlMode) {
-    if (!attributes)
-        return "";
-    /*
-     * Pick the right encoder:
-     *  - Encoding disabled → only escape double-quotes (for valid attributes)
-     *  - XML / non-utf8    → full numeric entity encoding (encodeXML)
-     *  - HTML + utf8       → minimal escaping (escapeAttribute)
-     */
-    const encode = (options.encodeEntities ?? options.decodeEntities) === false
-        ? dist_replaceQuotes
-        : xmlMode || options.encodeEntities !== "utf8"
-            ? escape_encodeXML
-            : escape_escapeAttribute;
-    const isForeign = xmlMode === "foreign";
-    const showEmpty = !!(options.emptyAttrs ?? xmlMode);
-    let result = "";
-    for (const key in attributes) {
-        if (!Object.hasOwn(attributes, key))
-            continue;
-        const value = attributes[key];
-        const k = isForeign ? (foreign_names_attributeNames.get(key) ?? key) : key;
-        result +=
-            !showEmpty && (value == null || value === "")
-                ? ` ${k}`
-                : ` ${k}="${encode(value == null ? "" : String(value))}"`;
-    }
-    return result;
-}
-//# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/stringify.js
-
-
-
-/**
- * @category Stringify
- * @deprecated Use the `dom-serializer` module directly.
- * @param node Node to get the outer HTML of.
- * @param options Options for serialization.
- * @returns `node`'s outer HTML.
- */
-function stringify_getOuterHTML(node, options) {
-    return dist(node, options);
-}
-/**
- * @category Stringify
- * @deprecated Use the `dom-serializer` module directly.
- * @param node Node to get the inner HTML of.
- * @param options Options for serialization.
- * @returns `node`'s inner HTML.
- */
-function stringify_getInnerHTML(node, options) {
-    return node_hasChildren(node)
-        ? node.children.map((node) => stringify_getOuterHTML(node, options)).join("")
-        : "";
-}
-/**
- * Get a node's inner text. Same as `textContent`, but inserts newlines for `<br>` tags. Ignores comments.
- *
- * @category Stringify
- * @deprecated Use `textContent` instead.
- * @param node Node to get the inner text of.
- * @returns `node`'s inner text.
- */
-function stringify_getText(node) {
-    if (Array.isArray(node))
-        return node.map(stringify_getText).join("");
-    if (dist_node_isTag(node))
-        return node.name === "br" ? "\n" : stringify_getText(node.children);
-    if (node_isCDATA(node))
-        return stringify_getText(node.children);
-    if (node_isText(node))
-        return node.data;
-    return "";
-}
-/**
- * Get a node's text content. Ignores comments.
- *
- * @category Stringify
- * @param node Node to get the text content of.
- * @returns `node`'s text content.
- * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent}
- */
-function stringify_textContent(node) {
-    if (Array.isArray(node))
-        return node.map(stringify_textContent).join("");
-    if (node_hasChildren(node) && !node_isComment(node)) {
-        return stringify_textContent(node.children);
-    }
-    if (node_isText(node))
-        return node.data;
-    return "";
-}
-/**
- * Get a node's inner text, ignoring `<script>` and `<style>` tags. Ignores comments.
- *
- * @category Stringify
- * @param node Node to get the inner text of.
- * @returns `node`'s inner text.
- * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/Node/innerText}
- */
-function stringify_innerText(node) {
-    if (Array.isArray(node))
-        return node.map(stringify_innerText).join("");
-    if (node_hasChildren(node) && (node.type === dist_ElementType.Tag || node_isCDATA(node))) {
-        return stringify_innerText(node.children);
-    }
-    if (node_isText(node))
-        return node.data;
-    return "";
-}
-//# sourceMappingURL=stringify.js.map
-;// ./node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/feeds.js
-
-
-/**
- * Get the feed object from the root of a DOM tree.
- *
- * @category Feeds
- * @param document The DOM to extract the feed from.
- * @returns The feed.
- */
-function feeds_getFeed(document) {
-    const feedRoot = feeds_getOneElement(feeds_isValidFeed, document);
-    return feedRoot
-        ? feedRoot.name === "feed"
-            ? feeds_getAtomFeed(feedRoot)
-            : feeds_getRssFeed(feedRoot)
-        : null;
-}
-/**
- * Parse an Atom feed.
- *
- * @param feedRoot The root of the feed.
- * @returns The parsed feed.
- */
-function feeds_getAtomFeed(feedRoot) {
-    const childs = feedRoot.children;
-    const feed = {
-        type: "atom",
-        items: legacy_getElementsByTagName("entry", childs).map((item) => {
-            const { children } = item;
-            const entry = { media: feeds_getMediaElements(children) };
-            feeds_addConditionally(entry, "id", "id", children);
-            feeds_addConditionally(entry, "title", "title", children);
-            const href = feeds_getOneElement("link", children)?.attribs["href"];
-            if (href) {
-                entry.link = href;
-            }
-            const description = feeds_fetch("summary", children) || feeds_fetch("content", children);
-            if (description) {
-                entry.description = description;
-            }
-            const pubDate = feeds_fetch("updated", children);
-            if (pubDate) {
-                entry.pubDate = new Date(pubDate);
-            }
-            return entry;
-        }),
-    };
-    feeds_addConditionally(feed, "id", "id", childs);
-    feeds_addConditionally(feed, "title", "title", childs);
-    const href = feeds_getOneElement("link", childs)?.attribs["href"];
-    if (href) {
-        feed.link = href;
-    }
-    feeds_addConditionally(feed, "description", "subtitle", childs);
-    const updated = feeds_fetch("updated", childs);
-    if (updated) {
-        feed.updated = new Date(updated);
-    }
-    feeds_addConditionally(feed, "author", "email", childs, true);
-    return feed;
-}
-/**
- * Parse a RSS feed.
- *
- * @param feedRoot The root of the feed.
- * @returns The parsed feed.
- */
-function feeds_getRssFeed(feedRoot) {
-    const childs = feeds_getOneElement("channel", feedRoot.children)?.children ?? [];
-    const feed = {
-        type: feedRoot.name.substr(0, 3),
-        id: "",
-        items: legacy_getElementsByTagName("item", feedRoot.children).map((item) => {
-            const { children } = item;
-            const entry = { media: feeds_getMediaElements(children) };
-            feeds_addConditionally(entry, "id", "guid", children);
-            feeds_addConditionally(entry, "title", "title", children);
-            feeds_addConditionally(entry, "link", "link", children);
-            feeds_addConditionally(entry, "description", "description", children);
-            const pubDate = feeds_fetch("pubDate", children) || feeds_fetch("dc:date", children);
-            if (pubDate)
-                entry.pubDate = new Date(pubDate);
-            return entry;
-        }),
-    };
-    feeds_addConditionally(feed, "title", "title", childs);
-    feeds_addConditionally(feed, "link", "link", childs);
-    feeds_addConditionally(feed, "description", "description", childs);
-    const updated = feeds_fetch("lastBuildDate", childs);
-    if (updated) {
-        feed.updated = new Date(updated);
-    }
-    feeds_addConditionally(feed, "author", "managingEditor", childs, true);
-    return feed;
-}
-const feeds_MEDIA_KEYS_STRING = ["url", "type", "lang"];
-const feeds_MEDIA_KEYS_INT = [
-    "fileSize",
-    "bitrate",
-    "framerate",
-    "samplingrate",
-    "channels",
-    "duration",
-    "height",
-    "width",
-];
-/**
- * Get all media elements of a feed item.
- *
- * @param where Nodes to search in.
- * @returns Media elements.
- */
-function feeds_getMediaElements(where) {
-    return legacy_getElementsByTagName("media:content", where).map((element) => {
-        const { attribs } = element;
-        const media = {
-            medium: attribs["medium"],
-            isDefault: !!attribs["isDefault"],
-        };
-        for (const attrib of feeds_MEDIA_KEYS_STRING) {
-            if (attribs[attrib]) {
-                media[attrib] = attribs[attrib];
-            }
-        }
-        for (const attrib of feeds_MEDIA_KEYS_INT) {
-            if (attribs[attrib]) {
-                media[attrib] = Number.parseInt(attribs[attrib], 10);
-            }
-        }
-        if (attribs["expression"]) {
-            media.expression = attribs["expression"];
-        }
-        return media;
-    });
-}
-/**
- * Get one element by tag name.
- *
- * @param tagName Tag name to look for
- * @param node Node to search in
- * @returns The element or null
- */
-function feeds_getOneElement(tagName, node) {
-    return legacy_getElementsByTagName(tagName, node, true, 1)[0];
-}
-/**
- * Get the text content of an element with a certain tag name.
- *
- * @param tagName Tag name to look for.
- * @param where Node to search in.
- * @param recurse Whether to recurse into child nodes.
- * @returns The text content of the element.
- */
-function feeds_fetch(tagName, where, recurse = false) {
-    return stringify_textContent(legacy_getElementsByTagName(tagName, where, recurse, 1)).trim();
-}
-/**
- * Adds a property to an object if it has a value.
- *
- * @param object Object to be extended.
- * @param property Property name.
- * @param tagName Tag name that contains the conditionally added property.
- * @param where Element to search for the property.
- * @param recurse Whether to recurse into child nodes.
- */
-function feeds_addConditionally(object, property, tagName, where, recurse = false) {
-    const value = feeds_fetch(tagName, where, recurse);
-    if (value)
-        object[property] = value;
-}
-/**
- * Checks if an element is a feed root node.
- *
- * @param value The name of the element to check.
- * @returns Whether an element is a feed root node.
- */
-function feeds_isValidFeed(value) {
-    return value === "rss" || value === "feed" || value === "rdf:RDF";
-}
-//# sourceMappingURL=feeds.js.map
-;// ./node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/helpers.js
-
-/**
- * Given an array of nodes, remove any member that is contained by another
- * member.
- *
- * @category Helpers
- * @param nodes Nodes to filter.
- * @returns Remaining nodes that aren't contained by other nodes.
- */
-function helpers_removeSubsets(nodes) {
-    let index = nodes.length;
-    /*
-     * Check if each node (or one of its ancestors) is already contained in the
-     * array.
-     */
-    while (--index >= 0) {
-        const node = nodes[index];
-        /*
-         * Remove the node if it is not unique.
-         * We are going through the array from the end, so we only
-         * have to check nodes that preceed the node under consideration in the array.
-         */
-        if (index > 0 && nodes.lastIndexOf(node, index - 1) >= 0) {
-            nodes.splice(index, 1);
-            continue;
-        }
-        for (let ancestor = node.parent; ancestor; ancestor = ancestor.parent) {
-            if (nodes.includes(ancestor)) {
-                nodes.splice(index, 1);
-                break;
-            }
-        }
-    }
-    return nodes;
-}
-/**
- * @category Helpers
- * @see {@link http://dom.spec.whatwg.org/#dom-node-comparedocumentposition}
- */
-var helpers_DocumentPosition;
-(function (DocumentPosition) {
-    DocumentPosition[DocumentPosition["DISCONNECTED"] = 1] = "DISCONNECTED";
-    DocumentPosition[DocumentPosition["PRECEDING"] = 2] = "PRECEDING";
-    DocumentPosition[DocumentPosition["FOLLOWING"] = 4] = "FOLLOWING";
-    DocumentPosition[DocumentPosition["CONTAINS"] = 8] = "CONTAINS";
-    DocumentPosition[DocumentPosition["CONTAINED_BY"] = 16] = "CONTAINED_BY";
-})(helpers_DocumentPosition || (helpers_DocumentPosition = {}));
-/**
- * Compare the position of one node against another node in any other document,
- * returning a bitmask with the values from {@link DocumentPosition}.
- *
- * Document order:
- * > There is an ordering, document order, defined on all the nodes in the
- * > document corresponding to the order in which the first character of the
- * > XML representation of each node occurs in the XML representation of the
- * > document after expansion of general entities. Thus, the document element
- * > node will be the first node. Element nodes occur before their children.
- * > Thus, document order orders element nodes in order of the occurrence of
- * > their start-tag in the XML (after expansion of entities). The attribute
- * > nodes of an element occur after the element and before its children. The
- * > relative order of attribute nodes is implementation-dependent.
- *
- * Source:
- * http://www.w3.org/TR/DOM-Level-3-Core/glossary.html#dt-document-order
- *
- * @category Helpers
- * @param nodeA The first node to use in the comparison
- * @param nodeB The second node to use in the comparison
- * @returns A bitmask describing the input nodes' relative position.
- *
- * See http://dom.spec.whatwg.org/#dom-node-comparedocumentposition for
- * a description of these values.
- */
-function helpers_compareDocumentPosition(nodeA, nodeB) {
-    const aParents = [];
-    const bParents = [];
-    if (nodeA === nodeB) {
-        return 0;
-    }
-    let current = node_hasChildren(nodeA) ? nodeA : nodeA.parent;
-    while (current) {
-        aParents.unshift(current);
-        current = current.parent;
-    }
-    current = node_hasChildren(nodeB) ? nodeB : nodeB.parent;
-    while (current) {
-        bParents.unshift(current);
-        current = current.parent;
-    }
-    const maxIndex = Math.min(aParents.length, bParents.length);
-    let index = 0;
-    while (index < maxIndex && aParents[index] === bParents[index]) {
-        index++;
-    }
-    if (index === 0) {
-        return helpers_DocumentPosition.DISCONNECTED;
-    }
-    const sharedParent = aParents[index - 1];
-    const siblings = sharedParent.children;
-    const aSibling = aParents[index];
-    const bSibling = bParents[index];
-    if (siblings.indexOf(aSibling) > siblings.indexOf(bSibling)) {
-        if (sharedParent === nodeB) {
-            return helpers_DocumentPosition.FOLLOWING | helpers_DocumentPosition.CONTAINED_BY;
-        }
-        return helpers_DocumentPosition.FOLLOWING;
-    }
-    if (sharedParent === nodeA) {
-        return helpers_DocumentPosition.PRECEDING | helpers_DocumentPosition.CONTAINS;
-    }
-    return helpers_DocumentPosition.PRECEDING;
-}
-/**
- * Sort an array of nodes based on their relative position in the document,
- * removing any duplicate nodes. If the array contains nodes that do not belong
- * to the same document, sort order is unspecified.
- *
- * @category Helpers
- * @param nodes Array of DOM nodes.
- * @returns Collection of unique nodes, sorted in document order.
- */
-function helpers_uniqueSort(nodes) {
-    nodes = nodes.filter((node, index, array) => !array.includes(node, index + 1));
-    nodes.sort((a, b) => {
-        const relative = helpers_compareDocumentPosition(a, b);
-        if (relative & helpers_DocumentPosition.PRECEDING) {
-            return -1;
-        }
-        if (relative & helpers_DocumentPosition.FOLLOWING) {
-            return 1;
-        }
-        return 0;
-    });
-    return nodes;
-}
-//# sourceMappingURL=helpers.js.map
-;// ./node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/manipulation.js
-/**
- * Remove an element from the dom
- *
- * @category Manipulation
- * @param element The element to be removed.
- */
-function removeElement(element) {
-    if (element.prev)
-        element.prev.next = element.next;
-    if (element.next)
-        element.next.prev = element.prev;
-    if (element.parent) {
-        const childs = element.parent.children;
-        const childsIndex = childs.lastIndexOf(element);
-        if (childsIndex !== -1) {
-            childs.splice(childsIndex, 1);
-        }
-    }
-    element.next = null;
-    element.prev = null;
-    element.parent = null;
-}
-/**
- * Replace an element in the dom
- *
- * @category Manipulation
- * @param element The element to be replaced.
- * @param replacement The element to be added
- */
-function replaceElement(element, replacement) {
-    replacement.prev = element.prev;
-    if (replacement.prev) {
-        replacement.prev.next = replacement;
-    }
-    replacement.next = element.next;
-    if (replacement.next) {
-        replacement.next.prev = replacement;
-    }
-    replacement.parent = element.parent;
-    if (replacement.parent) {
-        const { children } = replacement.parent;
-        const elementIndex = children.lastIndexOf(element);
-        if (elementIndex === -1) {
-            return;
-        }
-        children[elementIndex] = replacement;
-        element.parent = null;
-    }
-}
-/**
- * Append a child to an element.
- *
- * @category Manipulation
- * @param parent The element to append to.
- * @param child The element to be added as a child.
- */
-function appendChild(parent, child) {
-    removeElement(child);
-    child.next = null;
-    child.parent = parent;
-    if (parent.children.push(child) > 1) {
-        const sibling = parent.children[parent.children.length - 2];
-        sibling.next = child;
-        child.prev = sibling;
-    }
-    else {
-        child.prev = null;
-    }
-}
-/**
- * Append an element after another.
- *
- * @category Manipulation
- * @param element The element to append after.
- * @param next The element be added.
- */
-function manipulation_append(element, next) {
-    removeElement(next);
-    const { parent } = element;
-    const currentNext = element.next;
-    next.next = currentNext;
-    next.prev = element;
-    element.next = next;
-    next.parent = parent;
-    if (currentNext) {
-        currentNext.prev = next;
-        if (parent) {
-            const childs = parent.children;
-            childs.splice(childs.lastIndexOf(currentNext), 0, next);
-        }
-    }
-    else if (parent) {
-        parent.children.push(next);
-    }
-}
-/**
- * Prepend a child to an element.
- *
- * @category Manipulation
- * @param parent The element to prepend before.
- * @param child The element to be added as a child.
- */
-function prependChild(parent, child) {
-    removeElement(child);
-    child.parent = parent;
-    child.prev = null;
-    if (parent.children.unshift(child) === 1) {
-        child.next = null;
-    }
-    else {
-        const sibling = parent.children[1];
-        sibling.prev = child;
-        child.next = sibling;
-    }
-}
-/**
- * Prepend an element before another.
- *
- * @category Manipulation
- * @param element The element to prepend before.
- * @param previous The element to be added.
- */
-function prepend(element, previous) {
-    removeElement(previous);
-    const { parent } = element;
-    if (parent) {
-        const childs = parent.children;
-        childs.splice(childs.indexOf(element), 0, previous);
-    }
-    if (element.prev) {
-        element.prev.next = previous;
-    }
-    previous.parent = parent;
-    previous.prev = element.prev;
-    previous.next = element;
-    element.prev = previous;
-}
-//# sourceMappingURL=manipulation.js.map
-;// ./node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/traversal.js
+;// ./node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/traversal.js
 
 /**
  * Get a node's children.
@@ -42786,9 +41925,11 @@ function traversal_getSiblings(element) {
     const siblings = [element];
     let { prev, next } = element;
     while (prev != null) {
-        siblings.unshift(prev);
+        siblings.push(prev);
         ({ prev } = prev);
     }
+    if (siblings.length > 1)
+        siblings.reverse();
     while (next != null) {
         siblings.push(next);
         ({ next } = next);
@@ -42805,7 +41946,9 @@ function traversal_getSiblings(element) {
  */
 function traversal_getAttributeValue(element, name) {
     const { attribs } = element;
-    return attribs?.[name];
+    return attribs != null && Object.hasOwn(attribs, name)
+        ? attribs[name]
+        : undefined;
 }
 /**
  * Checks whether an element has an attribute.
@@ -42851,7 +41994,6 @@ function traversal_nextElementSibling(element) {
  * @returns `element`'s previous sibling that is a tag, or `null` if there is no
  * previous sibling.
  */
-// eslint-disable-next-line unicorn/prevent-abbreviations -- Keep public API name for backwards compatibility.
 function traversal_prevElementSibling(element) {
     let { prev } = element;
     while (prev !== null && !dist_node_isTag(prev))
@@ -42859,7 +42001,2948 @@ function traversal_prevElementSibling(element) {
     return prev;
 }
 //# sourceMappingURL=traversal.js.map
-;// ./node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/index.js
+;// ./node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/legacy.js
+
+
+
+/**
+ * A map of functions to check nodes against.
+ */
+const legacy_Checks = {
+    tag_name(name) {
+        if (typeof name === "function") {
+            return (element) => dist_node_isTag(element) && name(element.name);
+        }
+        if (name === "*") {
+            return dist_node_isTag;
+        }
+        return (element) => dist_node_isTag(element) && element.name === name;
+    },
+    tag_type(type) {
+        if (typeof type === "function") {
+            return (element) => type(element.type);
+        }
+        return (element) => element.type === type;
+    },
+    tag_contains(data) {
+        if (typeof data === "function") {
+            return (element) => node_isText(element) && data(element.data);
+        }
+        return (element) => node_isText(element) && element.data === data;
+    },
+};
+/**
+ * Returns a function to check whether a node has an attribute with a particular
+ * value.
+ *
+ * @param attrib Attribute to check.
+ * @param value Attribute value to look for.
+ * @returns A function to check whether the a node has an attribute with a
+ *   particular value.
+ */
+function legacy_getAttribCheck(attrib, value) {
+    if (typeof value === "function") {
+        return (element) => dist_node_isTag(element) &&
+            /*
+             * Absent attributes are passed as `undefined`, although the declared parameter type is `string`.
+             * TODO(next major): Type the parameter of attribute predicates in `TestElementOpts` as `string | undefined`.
+             */
+            value(traversal_getAttributeValue(element, attrib));
+    }
+    return (element) => dist_node_isTag(element) && traversal_getAttributeValue(element, attrib) === value;
+}
+/**
+ * Returns a function that returns `true` if either of the input functions
+ * returns `true` for a node.
+ *
+ * @param isFirstMatch First function to combine.
+ * @param isSecondMatch Second function to combine.
+ * @returns A function taking a node and returning `true` if either of the input
+ *   functions returns `true` for the node.
+ */
+function legacy_combineFuncs(isFirstMatch, isSecondMatch) {
+    return (element) => isFirstMatch(element) || isSecondMatch(element);
+}
+/**
+ * Returns a function that executes all checks in `options` and returns `true`
+ * if any of them match a node.
+ *
+ * @param options An object describing nodes to look for.
+ * @returns A function that executes all checks in `options` and returns `true`
+ *   if any of them match a node.
+ */
+function legacy_compileTest(options) {
+    const funcs = Object.entries(options).map(([key, value]) => Object.hasOwn(legacy_Checks, key)
+        ? legacy_Checks[key](value)
+        : legacy_getAttribCheck(key, value));
+    return funcs.length === 0 ? null : funcs.reduce(legacy_combineFuncs);
+}
+/**
+ * Checks whether a node matches the description in `options`.
+ *
+ * @category Legacy Query Functions
+ * @param options An object describing nodes to look for.
+ * @param node The element to test.
+ * @returns Whether the element matches the description in `options`.
+ */
+// eslint-disable-next-line unicorn/consistent-boolean-name -- Preserve the existing exported function name.
+function legacy_testElement(options, node) {
+    const test = legacy_compileTest(options);
+    return test ? test(node) : true;
+}
+/**
+ * Returns all nodes that match `options`.
+ *
+ * @category Legacy Query Functions
+ * @param options An object describing nodes to look for.
+ * @param nodes Nodes to search through.
+ * @param shouldRecurse Also consider child nodes.
+ * @param limit Maximum number of nodes to return.
+ * @returns All nodes that match `options`.
+ */
+function legacy_getElements(options, nodes, shouldRecurse, limit = Number.POSITIVE_INFINITY) {
+    const test = legacy_compileTest(options);
+    return test ? dist_querying_filter(test, nodes, shouldRecurse, limit) : [];
+}
+/**
+ * Returns the node with the supplied ID.
+ *
+ * @category Legacy Query Functions
+ * @param id The unique ID attribute value to look for.
+ * @param nodes Nodes to search through.
+ * @param shouldRecurse Also consider child nodes.
+ * @returns The node with the supplied ID.
+ */
+function legacy_getElementById(id, nodes, shouldRecurse = true) {
+    if (!Array.isArray(nodes))
+        nodes = [nodes];
+    return querying_findOne(legacy_getAttribCheck("id", id), nodes, shouldRecurse);
+}
+/**
+ * Returns all nodes with the supplied `tagName`.
+ *
+ * @category Legacy Query Functions
+ * @param tagName Tag name to search for.
+ * @param nodes Nodes to search through.
+ * @param shouldRecurse Also consider child nodes.
+ * @param limit Maximum number of nodes to return.
+ * @returns All nodes with the supplied `tagName`.
+ */
+function legacy_getElementsByTagName(tagName, nodes, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+    return dist_querying_filter(legacy_Checks["tag_name"](tagName), nodes, shouldRecurse, limit);
+}
+/**
+ * Returns all nodes with the supplied `className`.
+ *
+ * @category Legacy Query Functions
+ * @param className Class name to search for.
+ * @param nodes Nodes to search through.
+ * @param shouldRecurse Also consider child nodes.
+ * @param limit Maximum number of nodes to return.
+ * @returns All nodes with the supplied `className`.
+ */
+function legacy_getElementsByClassName(className, nodes, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+    return dist_querying_filter(legacy_getAttribCheck("class", className), nodes, shouldRecurse, limit);
+}
+/**
+ * Returns all nodes with the supplied `type`.
+ *
+ * @category Legacy Query Functions
+ * @param type Element type to look for.
+ * @param nodes Nodes to search through.
+ * @param shouldRecurse Also consider child nodes.
+ * @param limit Maximum number of nodes to return.
+ * @returns All nodes with the supplied `type`.
+ */
+function legacy_getElementsByTagType(type, nodes, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+    return dist_querying_filter(legacy_Checks["tag_type"](type), nodes, shouldRecurse, limit);
+}
+//# sourceMappingURL=legacy.js.map
+;// ./node_modules/.pnpm/entities@9.0.0/node_modules/entities/dist/escape.js
+/**
+ * Get the named reference for an XML special character or U+00A0.
+ * @param char Code unit matched by one of the escape regexes.
+ */
+function getEscape(char) {
+    return char === 34
+        ? "&quot;"
+        : char === 38
+            ? "&amp;"
+            : char === 39
+                ? "&apos;"
+                : char === 60
+                    ? "&lt;"
+                    : char === 62
+                        ? "&gt;"
+                        : "&nbsp;";
+}
+/**
+ * Bitset for ASCII characters that need to be escaped in XML.
+ */
+const XML_BITSET_VALUE = 0x50_00_00_c4; // 32..63 -> 34 ("),38 (&),39 ('),60 (<),62 (>)
+/**
+ * Matches exactly the characters `encodeXML` escapes: the five XML special
+ * characters plus every non-ASCII code unit (lone surrogates included — no
+ * `u` flag). Kept in sync with `XML_BITSET_VALUE`.
+ *
+ * Shared with `encodeNonAsciiHTML` in `encode.ts`. Because the regex is
+ * stateful (`g` flag), every call site must set `lastIndex` before use.
+ */
+// eslint-disable-next-line unicorn/prefer-unicode-code-point-escapes -- the `\u{...}` form requires the `u` flag, which we deliberately omit so lone surrogates match by code unit
+const xmlEncodeRegex = /["&'<>\u0080-\uFFFF]/g;
+/**
+ * Whether `code` (a UTF-16 code unit) is escaped by {@link encodeXML}: a
+ * non-ASCII unit, or one of the five XML specials flagged in
+ * `XML_BITSET_VALUE` (which is only meaningful for code units 32-63).
+ * @param code Code unit to test.
+ */
+function isXmlEscapable(code) {
+    return (code >= 0x80 ||
+        (code >= 32 && code < 64 && ((XML_BITSET_VALUE >>> code) & 1) === 1));
+}
+/**
+ * Encodes all non-ASCII characters, as well as characters not valid in XML
+ * documents using XML entities.
+ *
+ * If a character has no equivalent entity, a numeric decimal reference
+ * (eg. `&#252;`) will be used.
+ * @param input Input string to encode.
+ */
+function escape_encodeXML(input) {
+    const { length } = input;
+    let out;
+    let last = 0;
+    let index = 0;
+    while (index < length) {
+        const char = input.charCodeAt(index);
+        /*
+         * Find the next character to escape: scan a short window inline
+         * (escapable characters cluster in markup-heavy input), then fall
+         * back to the regex, which skips clean spans in native code.
+         */
+        if (!isXmlEscapable(char)) {
+            const bound = Math.min(index + 32, length);
+            let next = index + 1;
+            while (next < bound && !isXmlEscapable(input.charCodeAt(next))) {
+                next++;
+            }
+            if (next < bound) {
+                index = next;
+                continue;
+            }
+            if (next >= length)
+                break;
+            xmlEncodeRegex.lastIndex = next;
+            if (!xmlEncodeRegex.test(input))
+                break;
+            index = xmlEncodeRegex.lastIndex - 1;
+            continue;
+        }
+        if (out === undefined)
+            out = input.substring(0, index);
+        else if (last !== index)
+            out += input.substring(last, index);
+        if (char < 64) {
+            // Known replacement
+            out += getEscape(char);
+            last = index += 1;
+            continue;
+        }
+        // Non-ASCII: encode as numeric entity (handle surrogate pair)
+        const cp = input.codePointAt(index);
+        out += `&#${cp};`;
+        if (cp !== char)
+            index++; // Skip trailing surrogate
+        last = index += 1;
+    }
+    if (out === undefined)
+        return input;
+    if (last < length)
+        out += input.substr(last);
+    return out;
+}
+/**
+ * Encodes all non-ASCII characters, as well as characters not valid in XML
+ * documents using numeric decimal reference (eg. `&#252;`).
+ *
+ * Have a look at `escapeUTF8` if you want a more concise output at the expense
+ * of reduced transportability.
+ * @param data String to escape.
+ */
+const dist_escape_escape = (/* unused pure expression or super */ null && (escape_encodeXML));
+/**
+ * Escape `data` using `re`, mapping each matched character to its entity.
+ * Every match is one UTF-16 code unit, so its index is `lastIndex - 1`.
+ * @param re Global regex matching exactly the characters to escape
+ *   (`"`, `&`, `'`, `<`, `>`, `\u00A0` at most).
+ * @param data String to escape.
+ */
+function escapeWithRegex(re, data) {
+    re.lastIndex = 0;
+    if (!re.test(data))
+        return data;
+    let out = "";
+    let last = 0;
+    do {
+        const index = re.lastIndex - 1;
+        if (last !== index)
+            out += data.substring(last, index);
+        const char = data.charCodeAt(index);
+        out += getEscape(char);
+        last = index + 1;
+    } while (re.test(data));
+    return out + data.substring(last);
+}
+const xmlEscapeRegex = /["&'<>]/g;
+/**
+ * Encodes all characters not valid in XML documents using XML entities.
+ *
+ * Note that the output will be character-set dependent.
+ * @param data String to escape.
+ */
+function escape_escapeUTF8(data) {
+    return escapeWithRegex(xmlEscapeRegex, data);
+}
+const attributeEscapeRegex = /["&<>\u{A0}]/gu;
+/**
+ * Encodes all characters that have to be escaped in HTML attributes,
+ * following {@link https://html.spec.whatwg.org/multipage/parsing.html#escapingString}.
+ * @param data String to escape.
+ */
+function escape_escapeAttribute(data) {
+    return escapeWithRegex(attributeEscapeRegex, data);
+}
+const textEscapeRegex = /[&<>\u{A0}]/gu;
+/**
+ * Encodes all characters that have to be escaped in HTML text,
+ * following {@link https://html.spec.whatwg.org/multipage/parsing.html#escapingString}.
+ * @param data String to escape.
+ */
+function escape_escapeText(data) {
+    return escapeWithRegex(textEscapeRegex, data);
+}
+//# sourceMappingURL=escape.js.map
+;// ./node_modules/.pnpm/entities@9.0.0/node_modules/entities/dist/decode-codepoint.js
+// Adapted from https://github.com/mathiasbynens/he/blob/36afe179392226cf1b6ccdb16ebbb7a5a844d93a/src/he.js#L106-L134
+/**
+ * C1 Unicode control character reference replacements (code points 128-159).
+ * Index i gives the replacement for code point 128+i; 0 means "no replacement".
+ */
+const c1 = [
+    8364, 0, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, 352, 8249, 338, 0,
+    381, 0, 0, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, 353, 8250,
+    339, 0, 382, 376,
+];
+/**
+ * True for NUL, UTF-16 surrogates, and values past U+10FFFF.
+ * @param codePoint Unicode code point to check.
+ */
+function isInvalidCodePoint(codePoint) {
+    return (codePoint === 0 ||
+        (codePoint >= 0xd8_00 && codePoint <= 0xdf_ff) ||
+        codePoint > 0x10_ff_ff);
+}
+/**
+ * Replace the given code point with U+FFFD if it is NUL (0), a surrogate, or
+ * outside the valid Unicode range. Code points in the C1 controls range
+ * (128-159) are remapped to their Windows-1252 equivalents, following the
+ * HTML spec. All other code points are returned unchanged.
+ * @param codePoint Unicode code point to convert.
+ */
+function dist_decode_codepoint_replaceCodePoint(codePoint) {
+    if (isInvalidCodePoint(codePoint)) {
+        return 0xff_fd;
+    }
+    if (codePoint >= 128 && codePoint <= 159) {
+        return c1[codePoint - 128] || codePoint;
+    }
+    return codePoint;
+}
+/**
+ * XML numeric character references are the referenced Unicode code point.
+ * Invalid values still become U+FFFD; the HTML Windows-1252 C1 remap is not
+ * applied.
+ * @see https://www.w3.org/TR/xml/#NT-CharRef
+ * @param codePoint Unicode code point to convert.
+ */
+function replaceCodePointXML(codePoint) {
+    return isInvalidCodePoint(codePoint) ? 0xff_fd : codePoint;
+}
+/**
+ * Convert the code point of a decoded numeric entity to a string, replacing
+ * invalid values.
+ *
+ * Fast path for plain BMP code points: [1..0x7F] and [0xA0..0xD7FF] pass
+ * `replaceCodePoint` unchanged (no NUL, C1 remap, surrogate, or out-of-range
+ * handling) and fit a single charCode. 0xd760 = 0xD800 (the first surrogate)
+ * - 0xA0.
+ * @param codePoint Unicode code point to convert.
+ */
+function codePointToString(codePoint) {
+    return (codePoint - 1) >>> 0 < 0x7f || (codePoint - 0xa0) >>> 0 < 0xd7_60
+        ? String.fromCharCode(codePoint)
+        : String.fromCodePoint(dist_decode_codepoint_replaceCodePoint(codePoint));
+}
+//# sourceMappingURL=decode-codepoint.js.map
+;// ./node_modules/.pnpm/entities@9.0.0/node_modules/entities/dist/generated/decode-data-html.js
+// Generated using scripts/write-decode-map.ts
+/* eslint-disable unicorn/prefer-unicode-code-point-escapes -- Fixed-width escapes keep generated source compact. */
+/**
+ * Serialized decode data; the format is documented in
+ * `src/internal/decode-data-format.ts`. `[0]` is one-byte data (all char
+ * codes <= 0xFF: header, front-coded name suffixes, per-name metadata,
+ * cuckoo choice bits); `[1]` holds the replacement values.
+ */
+// biome-ignore format: generated data
+const htmlDecodeData = ["Q=¨`p0AEligMPacutebrevecircyfrgravelphamacrndogonpfpplyFunctionringscrsigntildeumlBackslashrvwedcyecausernoullistafropfrevescrumpeqCHcyOPYacutepitalDifferentialDyleyscaronedilirconintdotedillanterDotfrhiircleDotMinusPlusTimeslockwiseContourIntegralseCurlyDoubleQuoteQuoteolonengruentinttourIntegralpfroductunterClockwiseContourIntegralrossscrupCapDDotrahdJcyScyZcyaggerrrshvcaronyeltafriacriticalAcuteDotubleAcuteGraveTildemondfferentialDopftDotEqualubleContourIntegralDotwnArrowLeftArrowRightArrowTeeongLeftArrowRightArrowRightArrowRightArrowTeeUpArrowDownArrowVerticalBarwnArrowBarUpArrowBreveLeftRightVectorTeeVectorVectorBarRightTeeVectorVectorBarTeeArrowarrowscrtrokENGTHacutecaronircydotfrgravelementmacrptySmallSquareVerySmallSquareogonpfpsilonqualTildeilibriumscrimtaumlxistsponentialEFcyfrilledSmallSquareVerySmallSquareopfrAlluriertrfscrGJcyTammadbrevecedilircydotfrgopfreaterEqualLessFullEqualGreaterLessSlantEqualTildescrtHARDcyacektcircfrilbertSpaceopfrizontalLinescrtrokumpDownHumpEqualIEcyJligOcyacutecircydotfrgravemacrginaryIpliesntegralrsectionvisibleCommaTimesogonpftascrtildeukcymlJcircyfropfscrercyukcyKHcyJcyappacedilyfropfscrLJcyTacutembdangplacetrfrrcaronedilyeftAngleBracketrrowBarRightArrowCeilingDoubleBracketwnTeeVectorVectorBarFloorRightArrowVectorTeeArrowVectorriangleBarEqualUpDownVectorTeeVectorVectorBarVectorBararrowrightarrowssEqualGreaterFullEqualGreaterLessSlantEqualTildefrleftarrowmidotongLeftArrowRightArrowRightArrowleftarrowrightarrowrightarrowpfwerLeftArrowRightArrowscrhtroktMapcyediumSpacellintrffrinusPlusopfscruNJcyacutecaronedilyegativeMediumSpaceThickSpacenSpaceVeryThinSpacestedGreaterGreaterLessLesswLinefroBreaknBreakingSpacepftCongruentupCapDoubleVerticalBarElementqualTildexistsGreaterEqualFullEqualGreaterLessSlantEqualTildeHumpDownHumpEqualLeftTriangleBarEqualssEqualGreaterLessSlantEqualTildeNestedGreaterGreaterLessLessPrecedesEqualSlantEqualReverseElementightTriangleBarEqualSquareSubsetEqualpersetEqualubsetEqualcceedsEqualSlantEqualTildepersetEqualTildeEqualFullEqualTildeVerticalBarscrtildeuOEligacutecircydblacfrgravemacregaicronopfpenCurlyDoubleQuoteQuoterscrlashtildemesumlverBarraceketParenthesisPartialDcyfrhiilusMinusoincareplanepfrecedesEqualSlantEqualTildeimeoductportionalscriQUOTfropfscrRBarrEGacutengrrtlcaronedilyeverseElementquilibriumUpEquilibriumfrhoightAngleBracketrrowBarLeftArrowCeilingDoubleBracketwnTeeVectorVectorBarFloorTeeArrowVectorriangleBarEqualUpDownVectorTeeVectorVectorBarVectorBararrowopfundImpliesrightarrowscrhuleDelayedSHCHcycyOFTcyacutecaronedilircyfrhortDownArrowLeftArrowRightArrowUpArrowigmamallCircleopfqrtuareIntersectionSubsetEqualpersetEqualUnionscrtarubsetEqualcceedsEqualSlantEqualTildehThatmpersetEqualsetTHORNRADESHcycyabucaronedilyfrhereforetaickSpacenSpaceildeEqualFullEqualTildeopfripleDotscrtrokUacuterrocirbrcyevecircydblacfrgravemacrnderBarraceketParenthesisionPlusogonpfpArrowBarDownArrowDownArrowEquilibriumTeeArrowarrowdownarrowperLeftArrowRightArrowsilonringscrtildeumlVDashbarcydashleerbarticalBarLineSeparatorTildeyThinSpacefropfscrvdashWcircedgefropfscrXfriopfscrYAcyIcyUcyacutecircyfropfscrumlZHcyacutecaronydoteroWidthSpacetafropfscraacutebrevecEdircuteyeligfrgravelefsymphphamacrlgpndanddslopevgelemsdaabcdefghrtvbdsphtzarrogonpfpEacireidosproxeqringscrtympeqtildeumlwconintintbNotackcongepsilonprimesimeqrveewedgebrktbrkcongydquoecausemptyvpsirnoutahweenfrigcapircupodotplustimessqcuptartriangledownupuplusveewedgekarowlacklozengesquaretriangledownleftrightnkk12434ocknequivotopfttomwtiexDLRlrHDUduULRlrVHLRhlrboxdLRlrhDUduminusplustimesuLRlrvHLRhlrprimerevevbarscremiimeolbhsubulletmpEeqcacutepandbrcupcapupdotsretoncapsronedilircupssmdotedilmptyvnterdotfrhcyeckmarkiirEceqlearrowleftrightdRSastcircdashefnintmidscirlubsuitoloneqmmatpfnlementxesngdotintpfrodysrrarrossscrubepetdotudarrlreprsclarrppbrcapcapupdotorsrarrmlyeqprecsuccveewedgerenvearrowleftrightveewedwconintintylctydArrHaraggerlethrrshvbkarowlaccaronydaggerrrotseqegltamptyvfishtrharlriamondsuitsegammasinvideontimesonxjcylcornropollarpfteqdotminusplussquareublebarwedgewnarrowdownarrowsharpoonleftrightrbkarowcornropscryoltroktdotrifuarrharwanglezcyigrarreDDototacutestercaronircolonydotefDotrgravesdotlinterslsdotmacrptysetvsp134ngspogonpfparsllussilonvqcircolonsimlantgtrlessualsestivDDvparslrDotarrscrdotimtahumlroxclistpectationonentialefallingdotseqcyemalefiligligligriligjliglatligtnsnofopfrallkvpartintrac123456823534584556878slownscrgElacutemmadpbrevecircydotelqqslantsccdotollesfrggimeljcylEajnEapproxeqqsimopfravescrimeltccirdotlParquestrapproxrrdoteqlessqlesslesssimvertneqqnEhArrairsplfmiltrdcyrcirwbarcirceartsuitlliprconfrksearowwarowoarrmthtokleftarrowrightarrowpfrbarscrlashtrokybullpheniacutecircyecyxclffrgraveiiintntnfinotajligmacrgelinepartthofpedncarefintieodottcalegersrcallarhkprodocygonpftaprodquestscrinEdotsvvtildeukcymljcircyfrmathopfscrercyukcykappavcedilyfrgreenhcyjcyopfscrlAarrrrtailBarrEgHaracuteemptyvgranmbdangdlepquorrbfsfshklpplsimtltailesbarrbrkracekkeslducaronedililubydcaquorrdharusharsheftarrowtailharpoondownupleftarrowsrightarrowsharpoonssquigarrowthreetimesgqqslantsccdotorgessapproxdoteqgtrqgtrgtrsimfishtloorrgEhardulblkjcylarrcornerhardtrimidotoustachenEapproxeqqsimoangrrbrkngleftarrowrightarrowmapstorightarrowoparrowleftrightparflustimeswastbarzengefparltrarrcornerhardmtrisaquocrhimegqbuortroktccirdothreeimeslarrquestrPariefurdsharuharvertneqqnEmDDotacrletesepstodownleftuprkercommaydasheasuredanglefrhoicrodastcirdotnusbdulcpdrnplusodelspfpscrtposultimapmapnGgtvLeftarrowrightarrowltvRightarrowVDashdashablacutengpEidosproxturalsbspumpecapronedilongdotupydasheArrarhkrowdotquivsearimxistsfrgEeqqslantssimtrhArrarrparisdvjcylArrEarrdreftarrowrightarrowqqslantsssimtriemidopftinEdotvabcnivabcparallelsltolintrcueeceqrArrarrcwightarrowtriesccueerhortmidparallelimeqmidparqsubepeubEeseteqqcceqpEeseteqqtglildelgrianglelefteqrightequmerospvDashHarrapdashgetinfinlArretrierArrtriesimwArrarhkrownearoSacutestcircydashblacivotsoldeligfcirrgonravethbarmintlarrcirrossinetmacregaicrondnusopfparerplusrarrderoffmigoforslopevscrlasholtildemesasumlvbarparallelsimltcyercntiodmilptenkfrhivmmatoneitchforkvlanckhkvusacirbcirdouemnsimtwomointintpfundrEapcueecapproxcurlyeqeqnapproxeqqsimsimimesnEapsimodfalarlinesurfptosimurelscriuncspqfrintopfprimescruaternionsintesteqotrAarrrrtailBarrHaraceutedicemptyvngdelequorrapbfscfshklpplsimtlwtailionalsbarrbrkracekkeslducaronedililubydcaldharquorshealinepartsctgfishtloorrhardulovightarrowtailharpoondownupleftarrowsharpoonsrightarrowssquigarrowthreetimesngsingdotseqlarrharmmoustachenmidoangrrbrkparflustimespargtpolintrarrsaquocrhqbuorthreeimesriefltriuluharxsacutebquocEaproncueedilircnEapsimpolintsimydotbeeArrarhkrowctmiswartminusnxtfrownharpchcyyortmidparallelyigmafvmdoteqgElEneplusrarrlarrmallsetminusshpeparslidletesoftcylbarpfpadesuitrqcapsupssubeseteqpesetequareffrarrscretmnmiletarftarfraightepsilonphinsubEdotedotmultnEeplusrarrseteqqneqqimubpccapproxcurlyeqeqnapproxeqqsimsimmngp123EdotsubedothsolublarrmultnEeplusseteqqneqqimubpwArrarhkrownwarzligtargetubrkcaronedilydotelrecfrhere4foretasymvickapproxsimnspkapsimornildemesbardntoeapbotcirforksaprimeradeiangledownlefteqqrighteqdoteminusplussbtimepeziumscryhcytrokwixtoheadleftarrowrightarrowuArrHaracuterrbrcyevecircydarrblacharfishtrgraveharlrblklcornerroptrimacrlogonpfparrowdownarrowharpoonleftrightlussihlonuparrowsrcornerropingtriscrtdotilderifuarrmlwanglevArrBarvDashangrtrepsilonkappanothingphiiroptorhosigmaubsetneqqpsetneqqthetariangleleftrightcydasheebareqlliprbartfrltrinsubpopfproprtriscrubnEepnEezigzagwcircedbargeqierpfropfpreathscrxcapircupdtrifrhArrarrilArrarrmapnisodotpflustimerArrarrscrqcupuplustriveewedgeyacuteycircyenfricyopfscrucymlzacutecaronydoteetrftafrhcyigrarropfscrwjnjC(D%D($(D'%$$ED($'$'$%$'%E$/D'$F%'D(D&#,%%&&$%$)%+%%$E$F$'$&$(#'D&$(%$&4%($(E'%&%($&$)%*$%$%$+)()')($:&5-($'($%*&&&/%%&)%@$'$F$%&&#%%)$&$&$&$(%%%&$(%$$%&%$E$2.&0,.(.(&'%.$F%$&&&(%6)&+*),---&*/1---)-.&)*+,).%*,&,*'('2+,+)1&'1,)2&'&*('($F%'#&D%D($(E&%$$&$ED($)$'%1(2$'%E$)$'((&+$&%%$%D&$(%-#&$E$3)2$F%'%+$&#'D$$'($$($(%&%$$&$E$$$F$./'*,***'*-*($F$$#)$'%$$'$%$.$&%/$&%'$.'(#'$'$&D(D'%$$&$%D($$%&&*%($%&('+%/,($'%E%%$&$($'E%#(%$$E$F$F%'$'#'$&$'$(%$$E$F$F#'D$$(%'%%%+%%$(%'%$$2(',&,-'*'0).+)1&'('-,)'&*(*)(*/&/('/),))/&')-&'('-%1','*'''-'($E$$%+$($/+-'-',+-'-%E%/(-$&%$%'$$#&$%$-%*$E$+$F$&$$#'$($(%'%$$5+-.)+0%5)+%($E$)%1%%%$&,'(&4&*''+H'(&*-(-L-J-'-M-(&O*H&/2F2((%*(***G*M*(&W,K&+.H.-&1'/3F3(&O2(.I4('H,(().H.-.H(I.(&(+(+,+(&.$FD($$#(D(D'%$$($ED($'%&%($F$6,($$$FE'D(&&D&$)('+&'.#+$%$E$%$$$+$/%%$$%)+(+-+(%&%(&*-%$F%$C'$E$&$F#(D%$(%%%%'%$(%'%$$$%/+-*0$%$%$3)'-&-,(*(0*.,)2&(((&+(+))*0&0((/*,*)0&().&(($&%-$-$&%$$-#)%%$($($$%'%'%&%$$E$0(,(-(*$'$-$F$&%')/))/(+)1()($F$&$%&&)(%)+(+-+(&(%$%$&(+(&&C($'$'%%$%%$$(%'%$$E$+&%%K&)$'(((,(($F$+$F%'C)%%''$'&&D'%$$($ED($'$*)',&(.%&('$'%E$)*&*,%,%.%&((%(%,%/(-%%'&$'$F$(D&#($&$%$'($$%%'&$'*+'+,+(&-$E$F$F$(#($'$E$F$F#F$$$F$F#'$&$&D($'%$$E$F$F$&#'$($(%$$&$0%%$%$&$FC)$($$%D%$E&E&%$D'$$%DD($)&%%&$'&%E$$%&&&$&(&$%$&$&%&&)%*$*$*$*$*$*$*$&%(%*$&&'$&'$'%E$$%$%'%$%%%%%')%D'$F%$%&(%D(D&$*%&#'$*'*'('&*%%'&&)%$&''$'%$$'$()$%(%&%'%%&$&'$E$('&'%&''''(&('&&/.%&(&&&($($.()(+0'0'0(&%%&'$&%%&$E&G%%$F%$&&%'%&'$'$'$&$'$'$'$'$&%'$'$'$&$'$'$'$'$'$'$&&&%'$'$'$&$'$'$'$'$&(&'&(&%'$'$'$&$'$'$'$'$'$'$$($'E'$F%&%%'$%%'$''$&'%%%'$'$($#)%$&&&(&&'%&&&D%&&%$'&&E'%&%&(%$&D'%(E%'($E$&%&('%$$%&$&$'%'..()%*$*&*'*'&$&(&&&'$'(&$'($)$%&($&$'%'))&%%'&&&%E&&F$'%$'%&$F%%'$&$'$$'$))$%&&%%')$%$&(&&'%&&&%&D%')$&+*'(&((F&&.-(%&%&$*%&$(#'$&$(%'%%%%'$$)%&$(%$$$%(&%%(D%%&%($(%D$''$$&'&*''$%$%(%&%$F&)*&&$&$(&&$(%E%$&%(&&(&'&)%/%*'-'..($*%'&&$F&$%%%'$'%%'$$'%&$)$&%)#(%%D(%'$(%%G$%'%$$&$$$'%D$$E'%$&&$$%)%$%$&&$'%&(&($%%'%($$%%%$'%E$&'%%&%%'&'$$(&'%&&**'%'&&&%(%%)$'%&$&%&%%$%E$D&%%$&%&%,&,#0$%$($(%&&&%D$'$G$&%&%&$&$F%'&$'$$*D(($H$($($($'%($G%($($'%'%($'%&%%&$F#%%$$(%&($%$$($'%$$&$$%$%$&$&(%$&%&&)$*$&D'%$E$$%$$'$&$$%$%$%$$%%%''%$&$'$%&$F$'$&%%'$'$D$%%&%%&%'%(%*'%&&&)((&'&&$K%E#'$(%%%'%'&$'&'$$&$'$()&%'%'$E$*&($'%'%.'-%E%'$F%'%'$(%'C)$$E&%$$&E&$%%DD($$%'&%%'%&$'$'&%''''&%%%%&$$%'%&(&%'%$&&&(''&(&'$&%&%E%%$'D($F%%'$'&'$($'$$$%'$'E%#(%$$E$'$F$F%'$'#(($$(%$$E$($&$&$F$F#(%%%'$'$$%$$&$(%)%'%'%%'$'%%$E&%%'$(%'%'%'%'%'&'%%$&&&$'D$'%&%'($&%'&)$$(%'&%%%%$$&%&($%(&(%%$$%*,''..%'-'-1$,+,-'-%$%$&$&(%$&%&&)$*$&D'%&*'&'()''&'&$(%'%D$$%$$''$($%&$&$$%&%)%'%&$(%')'$%%%''%$&$'$%&$'&%%&%.+-')'-%.,(%&&D&&%(%'&&%$&'&$$&'%$'%)%&($%$%&$(%E%$%%'$'$%%&%($%'D$%%&%%&%'%'%'%(%'&$'$'$$*&'$K%E#(D&%%&$'&%$&&)')')%%'$(%$$'$/$E$%D'%$&&&&F&%&($($)$$&%%$($(%E$$$F%'$$%)%&#F%D&D$,(-%D%D&D$-$(%'$'%'%E%$&D&E&%&'%&(%*$D&%F(D$&&&%'%&(F%%%$$'$$%&%''$(%%F%'%'&E%')$$E$E%$&$'D'H&D%&%$&$$'%&%&$$%$&$%$$&$'%D%&%%%$&*(-&$'D'H&D'$%&%$&%($$&$FE$&%(D(F(%)$)$&%(%)$)$$&'('E'D%(%$&&&D'$(E$'%&(D(D%,%&($$%&&&D&D%*)+%%'$($%&%&%((%%%'D'$'F*%,D&%(E&$'D'$'F*%,D$&E'%%%.0%,(1%$$%$&&&%$(%'%E%'%E&D%(%'&D&D'F%'&G%F$'%''$(%%'#%D(%%$&G$%$$'%'%%%%%'$'$'%D$&E'%$$'%$$&$'%&&'%&%$$'%&%(&$&&$F$&%&%&$$%&%$&%(%F$F$%'%%%(%$$&E'%%D(&&)%D&$'#&F$''&&'$&$$%$(&&&&&$&'$E$%&$%'%&$$%*%$$()$'%%%'''$'&'%($'$G%'&'&$$$*%EE&$$%$%%%&%$&$')'*'%'*(&(&'&%&($%%&%&&%%&(''''&$'%%&%'$F%$$(#F$&$F$($F$-'&%&(%E%#(%%%'$'$&$F&&%&%)%%'$'$'%E&%%'%'$(%'$'%'%'%'%'&'%'$%'&%('$'%&%'($&%'&)$$(%'&%%%%$$&%(%&($%%$&'&'''$%%E$$(%'%D$''$($%$&$$,-'(./%(-,+(.(-(-%%%-$'%&%$$()'$'$'&%%&%&&D&&%($&'%%)$'$(%E%$%%&%($$(%'%%'$'$''$)$$#)$'$$%$%%&&%&%$&&%&%%&%&&%)%&%$$&'$'$$'%''$(%E%%%%'%)'$%%$E&&$'%'&$%)(+E$$'($($%$&&&$'$&$'$&$'$&%&'&'$'$/&&%)%%&%%$&$'D$(%$&$'%%E$()&&$$'(D&%(D%&($(&+%'$($(&+%%$&&($&$$'$F%'%'%'$&'$%0+&&%$%&$&&&$'&&'&%'$&'&'&&)%+$)&,$'%'%($%%')'*'%'*(&(&'&%$%%%$F$F$F$&$&&'&&$'&&'(%&'&'&%'$&'&&)%+$)&,$'%'%($$'%''$(%%'D'#)%$$&$(%'%$$&$($E$(('&%(&($%,(&&&%&&&E&$'E&($)%($%%$&%$&&&&&D'&%%$($'%)+'+'/%+$+(0%&&&$&(&'&%&'%)$F&$%&%'$'%1*-#'$&D(%%$'&&D'%$$'%'%&$(%DD($''$%&$()%&&%&$'E$$'%E$)%,%.,(%&%%'$'&%+$()%&&%&%&$F$'%'%%'$$'E%$)#'$&'$$'$(%+&(&*&&'$'(&$'%&('K/D(J/D&('..($%$'$%&&&%%'%'&$$E$'$G'D$F$'$'$F%G(D&F(D$)#($(&%($%'$E$F$$$$%'$F#'%&%%$'$E$'%&$$$'%&$&$&$'%E&&%'$'%&$F%'$(%&$&$(C)&$$'%$D%$E$&$F$F$&E%#)$(%$$&$(%%$E$&$)$F$F$%%%0@0000H8H40H000047P00P@001000@0B0HP@:H9T8P000LB8d@800@I0<110000QQ8400P10030005940@410020000Q02000@0200000@P0101@8000440400000000808000000000@00000000P`0000000040400@0004<000000000008000030000000000P020T400020@0@00000000000000000000000000P0000000400400000400220080000100000000000000000P000000000000P000000@00402000000000@00000000000000000000040000000000000", "Æ&Á\u0102Â\u0410\uD835\uDD04À\u0391\u0100\u2A53\u0104\uD835\uDD38\u2061Å\uD835\uDC9C\u2254ÃÄ\u2216\u2AE7\u2306\u0411\u2235\u212C\u0392\uD835\uDD05\uD835\uDD39\u02D8\u212C\u224E\u0427©\u0106\u22D2\u2145\u212D\u010CÇ\u0108\u2230\u010A¸·\u212D\u03A7\u2299\u2296\u2295\u2297\u2232\u201D\u2019\u2237\u2A74\u2261\u222F\u222E\u2102\u2210\u2233\u2A2F\uD835\uDC9E\u22D3\u224D\u2145\u2911\u0402\u0405\u040F\u2021\u21A1\u2AE4\u010E\u0414\u2207\u0394\uD835\uDD07´\u02D9\u02DD`\u02DC\u22C4\u2146\uD835\uDD3B¨\u20DC\u2250\u222F¨\u21D3\u21D0\u21D4\u2AE4\u27F8\u27FA\u27F9\u21D2\u22A8\u21D1\u21D5\u2225\u2193\u2913\u21F5\u0311\u2950\u295E\u21BD\u2956\u295F\u21C1\u2957\u22A4\u21A7\u21D3\uD835\uDC9F\u0110\u014AÐÉ\u011AÊ\u042D\u0116\uD835\uDD08È\u2208\u0112\u25FB\u25AB\u0118\uD835\uDD3C\u0395\u2A75\u2242\u21CC\u2130\u2A73\u0397Ë\u2203\u2147\u0424\uD835\uDD09\u25FC\u25AA\uD835\uDD3D\u2200\u2131\u2131\u0403>\u0393\u03DC\u011E\u0122\u011C\u0413\u0120\uD835\uDD0A\u22D9\uD835\uDD3E\u2265\u22DB\u2267\u2AA2\u2277\u2A7E\u2273\uD835\uDCA2\u226B\u042A\u02C7^\u0124\u210C\u210B\u210D\u2500\u210B\u0126\u224E\u224F\u0415\u0132\u0401ÍÎ\u0418\u0130\u2111Ì\u2111\u012A\u2148\u21D2\u222C\u222B\u22C2\u2063\u2062\u012E\uD835\uDD40\u0399\u2110\u0128\u0406Ï\u0134\u0419\uD835\uDD0D\uD835\uDD41\uD835\uDCA5\u0408\u0404\u0425\u040C\u039A\u0136\u041A\uD835\uDD0E\uD835\uDD42\uD835\uDCA6\u0409<\u0139\u039B\u27EA\u2112\u219E\u013D\u013B\u041B\u27E8\u2190\u21E4\u21C6\u2308\u27E6\u2961\u21C3\u2959\u230A\u2194\u294E\u22A3\u21A4\u295A\u22B2\u29CF\u22B4\u2951\u2960\u21BF\u2958\u21BC\u2952\u21D0\u21D4\u22DA\u2266\u2276\u2AA1\u2A7D\u2272\uD835\uDD0F\u22D8\u21DA\u013F\u27F5\u27F7\u27F6\u27F8\u27FA\u27F9\uD835\uDD43\u2199\u2198\u2112\u21B0\u0141\u226A\u2905\u041C\u205F\u2133\uD835\uDD10\u2213\uD835\uDD44\u2133\u039C\u040A\u0143\u0147\u0145\u041D\u200B\u200B\u200B\u200B\u226B\u226A\n\uD835\uDD11\u2060 \u2115\u2AEC\u2262\u226D\u2226\u2209\u2260\u2242\u0338\u2204\u226F\u2271\u2267\u0338\u226B\u0338\u2279\u2A7E\u0338\u2275\u224E\u0338\u224F\u0338\u22EA\u29CF\u0338\u22EC\u226E\u2270\u2278\u226A\u0338\u2A7D\u0338\u2274\u2AA2\u0338\u2AA1\u0338\u2280\u2AAF\u0338\u22E0\u220C\u22EB\u29D0\u0338\u22ED\u228F\u0338\u22E2\u2290\u0338\u22E3\u2282\u20D2\u2288\u2281\u2AB0\u0338\u22E1\u227F\u0338\u2283\u20D2\u2289\u2241\u2244\u2247\u2249\u2224\uD835\uDCA9Ñ\u039D\u0152ÓÔ\u041E\u0150\uD835\uDD12Ò\u014C\u03A9\u039F\uD835\uDD46\u201C\u2018\u2A54\uD835\uDCAAØÕ\u2A37Ö\u203E\u23DE\u23B4\u23DC\u2202\u041F\uD835\uDD13\u03A6\u03A0±\u210C\u2119\u2ABB\u227A\u2AAF\u227C\u227E\u2033\u220F\u2237\u221D\uD835\uDCAB\u03A8\"\uD835\uDD14\u211A\uD835\uDCAC\u2910®\u0154\u27EB\u21A0\u2916\u0158\u0156\u0420\u211C\u220B\u21CB\u296F\u211C\u03A1\u27E9\u2192\u21E5\u21C4\u2309\u27E7\u295D\u21C2\u2955\u230B\u22A2\u21A6\u295B\u22B3\u29D0\u22B5\u294F\u295C\u21BE\u2954\u21C0\u2953\u21D2\u211D\u2970\u21DB\u211B\u21B1\u29F4\u0429\u0428\u042C\u015A\u2ABC\u0160\u015E\u015C\u0421\uD835\uDD16\u2193\u2190\u2192\u2191\u03A3\u2218\uD835\uDD4A\u221A\u25A1\u2293\u228F\u2291\u2290\u2292\u2294\uD835\uDCAE\u22C6\u22D0\u22D0\u2286\u227B\u2AB0\u227D\u227F\u220B\u2211\u22D1\u2283\u2287\u22D1Þ\u2122\u040B\u0426\t\u03A4\u0164\u0162\u0422\uD835\uDD17\u2234\u0398\u205F\u200A\u2009\u223C\u2243\u2245\u2248\uD835\uDD4B\u20DB\uD835\uDCAF\u0166Ú\u219F\u2949\u040E\u016CÛ\u0423\u0170\uD835\uDD18Ù\u016A_\u23DF\u23B5\u23DD\u22C3\u228E\u0172\uD835\uDD4C\u2191\u2912\u21C5\u2195\u296E\u22A5\u21A5\u21D1\u21D5\u2196\u2197\u03D2\u03A5\u016E\uD835\uDCB0\u0168Ü\u22AB\u2AEB\u0412\u22A9\u2AE6\u22C1\u2016\u2016\u2223|\u2758\u2240\u200A\uD835\uDD19\uD835\uDD4D\uD835\uDCB1\u22AA\u0174\u22C0\uD835\uDD1A\uD835\uDD4E\uD835\uDCB2\uD835\uDD1B\u039E\uD835\uDD4F\uD835\uDCB3\u042F\u0407\u042EÝ\u0176\u042B\uD835\uDD1C\uD835\uDD50\uD835\uDCB4\u0178\u0416\u0179\u017D\u0417\u017B\u200B\u0396\u2128\u2124\uD835\uDCB5á\u0103\u223E\u223E\u0333\u223Fâ´\u0430æ\u2061\uD835\uDD1Eà\u2135\u2135\u03B1\u0101\u2A3F&\u2227\u2A55\u2A5C\u2A58\u2A5A\u2220\u29A4\u2220\u2221\u29A8\u29A9\u29AA\u29AB\u29AC\u29AD\u29AE\u29AF\u221F\u22BE\u299D\u2222Å\u237C\u0105\uD835\uDD52\u2248\u2A70\u2A6F\u224A\u224B'\u2248\u224Aå\uD835\uDCB6*\u2248\u224Dãä\u2233\u2A11\u2AED\u224C\u03F6\u2035\u223D\u22CD\u22BD\u2305\u2305\u23B5\u23B6\u224C\u0431\u201E\u2235\u2235\u29B0\u03F6\u212C\u03B2\u2136\u226C\uD835\uDD1F\u22C2\u25EF\u22C3\u2A00\u2A01\u2A02\u2A06\u2605\u25BD\u25B3\u2A04\u22C1\u22C0\u290D\u29EB\u25AA\u25B4\u25BE\u25C2\u25B8\u2423\u2592\u2591\u2593\u2588=\u20E5\u2261\u20E5\u2310\uD835\uDD53\u22A5\u22A5\u22C8\u2557\u2554\u2556\u2553\u2550\u2566\u2569\u2564\u2567\u255D\u255A\u255C\u2559\u2551\u256C\u2563\u2560\u256B\u2562\u255F\u29C9\u2555\u2552\u2510\u250C\u2500\u2565\u2568\u252C\u2534\u229F\u229E\u22A0\u255B\u2558\u2518\u2514\u2502\u256A\u2561\u255E\u253C\u2524\u251C\u2035\u02D8¦\uD835\uDCB7\u204F\u223D\u22CD\\\u29C5\u27C8\u2022\u2022\u224E\u2AAE\u224F\u224F\u0107\u2229\u2A44\u2A49\u2A4B\u2A47\u2A40\u2229\uFE00\u2041\u02C7\u2A4D\u010Dç\u0109\u2A4C\u2A50\u010B¸\u29B2¢·\uD835\uDD20\u0447\u2713\u2713\u03C7\u25CB\u29C3\u02C6\u2257\u21BA\u21BB®\u24C8\u229B\u229A\u229D\u2257\u2A10\u2AEF\u29C2\u2663\u2663:\u2254\u2254,@\u2201\u2218\u2201\u2102\u2245\u2A6D\u222E\uD835\uDD54\u2210©\u2117\u21B5\u2717\uD835\uDCB8\u2ACF\u2AD1\u2AD0\u2AD2\u22EF\u2938\u2935\u22DE\u22DF\u21B6\u293D\u222A\u2A48\u2A46\u2A4A\u228D\u2A45\u222A\uFE00\u21B7\u293C\u22DE\u22DF\u22CE\u22CF¤\u21B6\u21B7\u22CE\u22CF\u2232\u2231\u232D\u21D3\u2965\u2020\u2138\u2193\u2010\u22A3\u290F\u02DD\u010F\u0434\u2146\u2021\u21CA\u2A77°\u03B4\u29B1\u297F\uD835\uDD21\u21C3\u21C2\u22C4\u22C4\u2666\u2666¨\u03DD\u22F2÷÷\u22C7\u22C7\u0452\u231E\u230D$\uD835\uDD55\u02D9\u2250\u2251\u2238\u2214\u22A1\u2306\u2193\u21CA\u21C3\u21C2\u2910\u231F\u230C\uD835\uDCB9\u0455\u29F6\u0111\u22F1\u25BF\u25BE\u21F5\u296F\u29A6\u045F\u27FF\u2A77\u2251é\u2A6E\u011B\u2256ê\u2255\u044D\u0117\u2147\u2252\uD835\uDD22\u2A9Aè\u2A96\u2A98\u2A99\u23E7\u2113\u2A95\u2A97\u0113\u2205\u2205\u2205\u2003\u2004\u2005\u014B\u2002\u0119\uD835\uDD56\u22D5\u29E3\u2A71\u03B5\u03B5\u03F5\u2256\u2255\u2242\u2A96\u2A95=\u225F\u2261\u2A78\u29E5\u2253\u2971\u212F\u2250\u2242\u03B7ðë\u20AC!\u2203\u2130\u2147\u2252\u0444\u2640\uFB03\uFB00\uFB04\uD835\uDD23\uFB01fj\u266D\uFB02\u25B1\u0192\uD835\uDD57\u2200\u22D4\u2AD9\u2A0D½\u2153¼\u2155\u2159\u215B\u2154\u2156¾\u2157\u215C\u2158\u215A\u215D\u215E\u2044\u2322\uD835\uDCBB\u2267\u2A8C\u01F5\u03B3\u03DD\u2A86\u011F\u011D\u0433\u0121\u2265\u22DB\u2265\u2267\u2A7E\u2A7E\u2AA9\u2A80\u2A82\u2A84\u22DB\uFE00\u2A94\uD835\uDD24\u226B\u22D9\u2137\u0453\u2277\u2A92\u2AA5\u2AA4\u2269\u2A8A\u2A8A\u2A88\u2A88\u2269\u22E7\uD835\uDD58`\u210A\u2273\u2A8E\u2A90>\u2AA7\u2A7A\u22D7\u2995\u2A7C\u2A86\u2978\u22D7\u22DB\u2A8C\u2277\u2273\u2269\uFE00\u2269\uFE00\u21D4\u200A½\u210B\u044A\u2194\u2948\u21AD\u210F\u0125\u2665\u2665\u2026\u22B9\uD835\uDD25\u2925\u2926\u21FF\u223B\u21A9\u21AA\uD835\uDD59\u2015\uD835\uDCBD\u210F\u0127\u2043\u2010í\u2063î\u0438\u0435¡\u21D4\uD835\uDD26ì\u2148\u2A0C\u222D\u29DC\u2129\u0133\u012B\u2111\u2110\u2111\u0131\u22B7\u01B5\u2208\u2105\u221E\u29DD\u0131\u222B\u22BA\u2124\u22BA\u2A17\u2A3C\u0451\u012F\uD835\uDD5A\u03B9\u2A3C¿\uD835\uDCBE\u2208\u22F9\u22F5\u22F4\u22F3\u2208\u2062\u0129\u0456ï\u0135\u0439\uD835\uDD27\u0237\uD835\uDD5B\uD835\uDCBF\u0458\u0454\u03BA\u03F0\u0137\u043A\uD835\uDD28\u0138\u0445\u045C\uD835\uDD5C\uD835\uDCC0\u21DA\u21D0\u291B\u290E\u2266\u2A8B\u2962\u013A\u29B4\u2112\u03BB\u27E8\u2991\u27E8\u2A85«\u2190\u21E4\u291F\u291D\u21A9\u21AB\u2939\u2973\u21A2\u2AAB\u2919\u2AAD\u2AAD\uFE00\u290C\u2772{[\u298B\u298F\u298D\u013E\u013C\u2308{\u043B\u2936\u201C\u201E\u2967\u294B\u21B2\u2264\u2190\u21A2\u21BD\u21BC\u21C7\u2194\u21C6\u21CB\u21AD\u22CB\u22DA\u2264\u2266\u2A7D\u2A7D\u2AA8\u2A7F\u2A81\u2A83\u22DA\uFE00\u2A93\u2A85\u22D6\u22DA\u2A8B\u2276\u2272\u297C\u230A\uD835\uDD29\u2276\u2A91\u21BD\u21BC\u296A\u2584\u0459\u226A\u21C7\u231E\u296B\u25FA\u0140\u23B0\u23B0\u2268\u2A89\u2A89\u2A87\u2A87\u2268\u22E6\u27EC\u21FD\u27E6\u27F5\u27F7\u27FC\u27F6\u21AB\u21AC\u2985\uD835\uDD5D\u2A2D\u2A34\u2217_\u25CA\u25CA\u29EB(\u2993\u21C6\u231F\u21CB\u296D\u200E\u22BF\u2039\uD835\uDCC1\u21B0\u2272\u2A8D\u2A8F[\u2018\u201A\u0142<\u2AA6\u2A79\u22D6\u22CB\u22C9\u2976\u2A7B\u2996\u25C3\u22B4\u25C2\u294A\u2966\u2268\uFE00\u2268\uFE00\u223A¯\u2642\u2720\u2720\u21A6\u21A6\u21A7\u21A4\u21A5\u25AE\u2A29\u043C\u2014\u2221\uD835\uDD2A\u2127µ\u2223*\u2AF0·\u2212\u229F\u2238\u2A2A\u2ADB\u2026\u2213\u22A7\uD835\uDD5E\u2213\uD835\uDCC2\u223E\u03BC\u22B8\u22B8\u22D9\u0338\u226B\u20D2\u226B\u0338\u21CD\u21CE\u22D8\u0338\u226A\u20D2\u226A\u0338\u21CF\u22AF\u22AE\u2207\u0144\u2220\u20D2\u2249\u2A70\u0338\u224B\u0338\u0149\u2249\u266E\u266E\u2115 \u224E\u0338\u224F\u0338\u2A43\u0148\u0146\u2247\u2A6D\u0338\u2A42\u043D\u2013\u2260\u21D7\u2924\u2197\u2197\u2250\u0338\u2262\u2928\u2242\u0338\u2204\u2204\uD835\uDD2B\u2267\u0338\u2271\u2271\u2267\u0338\u2A7E\u0338\u2A7E\u0338\u2275\u226F\u226F\u21CE\u21AE\u2AF2\u220B\u22FC\u22FA\u220B\u045A\u21CD\u2266\u0338\u219A\u2025\u2270\u219A\u21AE\u2270\u2266\u0338\u2A7D\u0338\u2A7D\u0338\u226E\u2274\u226E\u22EA\u22EC\u2224\uD835\uDD5F¬\u2209\u22F9\u0338\u22F5\u0338\u2209\u22F7\u22F6\u220C\u220C\u22FE\u22FD\u2226\u2226\u2AFD\u20E5\u2202\u0338\u2A14\u2280\u22E0\u2AAF\u0338\u2280\u2AAF\u0338\u21CF\u219B\u2933\u0338\u219D\u0338\u219B\u22EB\u22ED\u2281\u22E1\u2AB0\u0338\uD835\uDCC3\u2224\u2226\u2241\u2244\u2244\u2224\u2226\u22E2\u22E3\u2284\u2AC5\u0338\u2288\u2282\u20D2\u2288\u2AC5\u0338\u2281\u2AB0\u0338\u2285\u2AC6\u0338\u2289\u2283\u20D2\u2289\u2AC6\u0338\u2279ñ\u2278\u22EA\u22EC\u22EB\u22ED\u03BD#\u2116\u2007\u22AD\u2904\u224D\u20D2\u22AC\u2265\u20D2>\u20D2\u29DE\u2902\u2264\u20D2<\u20D2\u22B4\u20D2\u2903\u22B5\u20D2\u223C\u20D2\u21D6\u2923\u2196\u2196\u2927\u24C8ó\u229B\u229Aô\u043E\u229D\u0151\u2A38\u2299\u29BC\u0153\u29BF\uD835\uDD2C\u02DBò\u29C1\u29B5\u03A9\u222E\u21BA\u29BE\u29BB\u203E\u29C0\u014D\u03C9\u03BF\u29B6\u2296\uD835\uDD60\u29B7\u29B9\u2295\u2228\u21BB\u2A5D\u2134\u2134ªº\u22B6\u2A56\u2A57\u2A5B\u2134ø\u2298õ\u2297\u2A36ö\u233D\u2225¶\u2225\u2AF3\u2AFD\u2202\u043F%.\u2030\u22A5\u2031\uD835\uDD2D\u03C6\u03D5\u2133\u260E\u03C0\u22D4\u03D6\u210F\u210E\u210F+\u2A23\u229E\u2A22\u2214\u2A25\u2A72±\u2A26\u2A27±\u2A15\uD835\uDD61£\u227A\u2AB3\u2AB7\u227C\u2AAF\u227A\u2AB7\u227C\u2AAF\u2AB9\u2AB5\u22E8\u227E\u2032\u2119\u2AB5\u2AB9\u22E8\u220F\u232E\u2312\u2313\u221D\u221D\u227E\u22B0\uD835\uDCC5\u03C8\u2008\uD835\uDD2E\u2A0C\uD835\uDD62\u2057\uD835\uDCC6\u210D\u2A16?\u225F\"\u21DB\u21D2\u291C\u290F\u2964\u223D\u0331\u0155\u221A\u29B3\u27E9\u2992\u29A5\u27E9»\u2192\u2975\u21E5\u2920\u2933\u291E\u21AA\u21AC\u2945\u2974\u21A3\u219D\u291A\u2236\u211A\u290D\u2773}]\u298C\u298E\u2990\u0159\u0157\u2309}\u0440\u2937\u2969\u201D\u201D\u21B3\u211C\u211B\u211C\u211D\u25AD®\u297D\u230B\uD835\uDD2F\u21C1\u21C0\u296C\u03C1\u03F1\u2192\u21A3\u21C1\u21C0\u21C4\u21CC\u21C9\u219D\u22CC\u02DA\u2253\u21C4\u21CC\u200F\u23B1\u23B1\u2AEE\u27ED\u21FE\u27E7\u2986\uD835\uDD63\u2A2E\u2A35)\u2994\u2A12\u21C9\u203A\uD835\uDCC7\u21B1]\u2019\u2019\u22CC\u22CA\u25B9\u22B5\u25B8\u29CE\u2968\u211E\u015B\u201A\u227B\u2AB4\u2AB8\u0161\u227D\u2AB0\u015F\u015D\u2AB6\u2ABA\u22E9\u2A13\u227F\u0441\u22C5\u22A1\u2A66\u21D8\u2925\u2198\u2198§;\u2929\u2216\u2216\u2736\uD835\uDD30\u2322\u266F\u0449\u0448\u2223\u2225­\u03C3\u03C2\u03C2\u223C\u2A6A\u2243\u2243\u2A9E\u2AA0\u2A9D\u2A9F\u2246\u2A24\u2972\u2190\u2216\u2A33\u29E4\u2223\u2323\u2AAA\u2AAC\u2AAC\uFE00\u044C/\u29C4\u233F\uD835\uDD64\u2660\u2660\u2225\u2293\u2293\uFE00\u2294\u2294\uFE00\u228F\u2291\u228F\u2291\u2290\u2292\u2290\u2292\u25A1\u25A1\u25AA\u25AA\u2192\uD835\uDCC8\u2216\u2323\u22C6\u2606\u2605\u03F5\u03D5¯\u2282\u2AC5\u2ABD\u2286\u2AC3\u2AC1\u2ACB\u228A\u2ABF\u2979\u2282\u2286\u2AC5\u228A\u2ACB\u2AC7\u2AD5\u2AD3\u227B\u2AB8\u227D\u2AB0\u2ABA\u2AB6\u22E9\u227F\u2211\u266A\u2283¹²³\u2AC6\u2ABE\u2AD8\u2287\u2AC4\u27C9\u2AD7\u297B\u2AC2\u2ACC\u228B\u2AC0\u2283\u2287\u2AC6\u228B\u2ACC\u2AC8\u2AD4\u2AD6\u21D9\u2926\u2199\u2199\u292Aß\u2316\u03C4\u23B4\u0165\u0163\u0442\u20DB\u2315\uD835\uDD31\u2234\u2234\u03B8\u03D1\u03D1\u2248\u223C\u2009\u2248\u223Cþ\u02DC×\u22A0\u2A31\u2A30\u222D\u2928\u22A4\u2336\u2AF1\uD835\uDD65\u2ADA\u2929\u2034\u2122\u25B5\u25BF\u25C3\u22B4\u225C\u25B9\u22B5\u25EC\u225C\u2A3A\u2A39\u29CD\u2A3B\u23E2\uD835\uDCC9\u0446\u045B\u0167\u226C\u219E\u21A0\u21D1\u2963ú\u2191\u045E\u016Dû\u0443\u21C5\u0171\u296E\u297E\uD835\uDD32ù\u21BF\u21BE\u2580\u231C\u231C\u230F\u25F8\u016B¨\u0173\uD835\uDD66\u2191\u2195\u21BF\u21BE\u228E\u03C5\u03D2\u03C5\u21C8\u231D\u231D\u230E\u016F\u25F9\uD835\uDCCA\u22F0\u0169\u25B5\u25B4\u21C8ü\u29A7\u21D5\u2AE8\u2AE9\u22A8\u299C\u03F5\u03F0\u2205\u03D5\u03D6\u221D\u2195\u03F1\u03C2\u228A\uFE00\u2ACB\uFE00\u228B\uFE00\u2ACC\uFE00\u03D1\u22B2\u22B3\u0432\u22A2\u2228\u22BB\u225A\u22EE||\uD835\uDD33\u22B2\u2282\u20D2\u2283\u20D2\uD835\uDD67\u221D\u22B3\uD835\uDCCB\u2ACB\uFE00\u228A\uFE00\u2ACC\uFE00\u228B\uFE00\u299A\u0175\u2A5F\u2227\u2259\u2118\uD835\uDD34\uD835\uDD68\u2118\u2240\u2240\uD835\uDCCC\u22C2\u25EF\u22C3\u25BD\uD835\uDD35\u27FA\u27F7\u03BE\u27F8\u27F5\u27FC\u22FB\u2A00\uD835\uDD69\u2A01\u2A02\u27F9\u27F6\uD835\uDCCD\u2A06\u2A04\u25B3\u22C1\u22C0ý\u044F\u0177\u044B¥\uD835\uDD36\u0457\uD835\uDD6A\uD835\uDCCE\u044Eÿ\u017A\u017E\u0437\u017C\u2128\u03B6\uD835\uDD37\u0436\u21DD\uD835\uDD6B\uD835\uDCCF\u200D\u200C"];
+//# sourceMappingURL=decode-data-html.js.map
+;// ./node_modules/.pnpm/entities@9.0.0/node_modules/entities/dist/internal/decode-data-format.js
+/**
+ * Constants and helpers shared between the decode-data generator
+ * (`scripts/write-decode-map.ts`) and the runtime (`src/decode.ts`).
+ *
+ * The format and the algorithms (front-coded names, exact 32-bit keys in a
+ * two-choice cuckoo table, the length-probe front end, and the measured
+ * engineering notes) are documented with references in
+ * `scripts/README.md`.
+ */
+/** Bias added to every meta char so none needs escaping in JS source. */
+const META_BIAS = 0x23;
+/** Bias for header and choice-bit chars. */
+const HEADER_BIAS = 0x30;
+/** Number of header chars: n (2), suffixes length (2), bucket count (2). */
+const HEADER_LENGTH = 6;
+/** Choice bits packed per char. */
+const CHOICE_BITS_PER_CHAR = 6;
+/** Multiplier deriving the first candidate bucket from a key. */
+const BUCKET_HASH_1 = 0x9e_37_79_b1;
+/** Multiplier deriving the second candidate bucket from a key. */
+const BUCKET_HASH_2 = 0x85_eb_ca_6b;
+/** Size of the (c0,c1) class table (10-bit index). */
+const PAIR_TABLE_SIZE = 1024;
+/**
+ * Map an alphanumeric char code to 6 bits (1..62); 0 = not alphanumeric.
+ * Used for the key's last-character field.
+ */
+const CHAR_REMAP = (() => {
+    const remap = new Uint8Array(128);
+    for (let code = 0x30; code <= 0x39; code++)
+        remap[code] = code - 0x2f;
+    for (let code = 0x41; code <= 0x5a; code++)
+        remap[code] = code - 0x36;
+    for (let code = 0x61; code <= 0x7a; code++)
+        remap[code] = code - 0x3c;
+    return remap;
+})();
+/**
+ * The exact 32-bit key for a name occurring at `nameStart` with `length`
+ * chars. Covers the first two and last two characters plus the length;
+ * middle characters are verified separately against the names blob.
+ *
+ * The hot decoder inlines this computation; tests assert both stay in sync
+ * by looking every entity up through the public API.
+ * @param text Text containing the name.
+ * @param nameStart Index of the name's first character.
+ * @param length Length of the name.
+ */
+function exactKey(text, nameStart, length) {
+    return ((text.charCodeAt(nameStart) << 25) |
+        (text.charCodeAt(nameStart + 1) << 18) |
+        (text.charCodeAt(nameStart + length - 2) << 11) |
+        (CHAR_REMAP[text.charCodeAt(nameStart + length - 1)] << 5) |
+        length);
+}
+/**
+ * The 10-bit (c0,c1) class index used by the probe front end. The function
+ * was chosen by exhaustive search over load-free mixers for minimal
+ * candidate-set collisions on the real entity set.
+ * @param c0 First char code of the candidate name.
+ * @param c1 Second char code.
+ */
+function pairIndex(c0, c1) {
+    return (((c0 * 3) << 3) ^ c1) & (PAIR_TABLE_SIZE - 1);
+}
+/**
+ * First candidate bucket for a key in a table of `buckets` buckets.
+ * @param key Exact key.
+ * @param buckets Bucket count.
+ */
+function bucketOne(key, buckets) {
+    return ((Math.imul(key, BUCKET_HASH_1) >>> 16) * buckets) >>> 16;
+}
+/**
+ * Second candidate bucket for a key.
+ * @param key Exact key.
+ * @param buckets Bucket count.
+ */
+function bucketTwo(key, buckets) {
+    return ((Math.imul(key, BUCKET_HASH_2) >>> 16) * buckets) >>> 16;
+}
+/**
+ * Build the lookup structures from a serialized dataset.
+ * @param packed Serialized decode data, see `decode-data-format.ts`.
+ */
+function initDecodeData(packed) {
+    const [data, values] = packed;
+    const nameCount = ((data.charCodeAt(0) - HEADER_BIAS) << 6) |
+        (data.charCodeAt(1) - HEADER_BIAS);
+    const suffixesLength = ((data.charCodeAt(2) - HEADER_BIAS) << 6) |
+        (data.charCodeAt(3) - HEADER_BIAS);
+    const buckets = ((data.charCodeAt(4) - HEADER_BIAS) << 6) |
+        (data.charCodeAt(5) - HEADER_BIAS);
+    const metaStart = HEADER_LENGTH + suffixesLength;
+    const choicesStart = metaStart + 2 * nameCount;
+    const slotCount = 2 * buckets;
+    const keys = new Int32Array(slotCount);
+    const slotMidOff = new Uint16Array(slotCount);
+    const slotValue = new Uint16Array(slotCount);
+    const lengthBits = new Uint32Array(PAIR_TABLE_SIZE);
+    const middleOffsets = new Map();
+    const middles = [];
+    let name = "";
+    let suffixOffset = HEADER_LENGTH;
+    let valueOffset = 0;
+    for (let index = 0; index < nameCount; index++) {
+        const meta0 = data.charCodeAt(metaStart + 2 * index) - META_BIAS;
+        const meta1 = data.charCodeAt(metaStart + 2 * index + 1) - META_BIAS;
+        const prefixLength = meta0 & 31;
+        const length = prefixLength + (meta1 & 31);
+        const valueLength = (meta1 >> 5) + 1;
+        name =
+            name.slice(0, prefixLength) +
+                data.slice(suffixOffset, suffixOffset + length - prefixLength);
+        suffixOffset += length - prefixLength;
+        const key = exactKey(name, 0, length);
+        const choice = (data.charCodeAt(choicesStart + Math.floor(index / CHOICE_BITS_PER_CHAR)) -
+            HEADER_BIAS) &
+            (1 << (index % CHOICE_BITS_PER_CHAR));
+        let slot = 2 * (choice === 0 ? bucketOne : bucketTwo)(key, buckets);
+        if (keys[slot] !== 0)
+            slot += 1;
+        keys[slot] = key;
+        if (length > 4) {
+            const middle = name.slice(2, length - 2);
+            const existing = middleOffsets.get(middle);
+            if (existing === undefined) {
+                middleOffsets.set(middle, middles.length);
+                slotMidOff[slot] = middles.length;
+                for (let middleIndex = 0; middleIndex < middle.length; middleIndex += 2) {
+                    middles.push(middle.charCodeAt(middleIndex) |
+                        (middle.charCodeAt(middleIndex + 1) << 16));
+                }
+            }
+            else {
+                slotMidOff[slot] = existing;
+            }
+        }
+        const pair = pairIndex(name.charCodeAt(0), name.charCodeAt(1));
+        lengthBits[pair] |= length <= 16 ? 1 << (length - 2) : 0x80_00;
+        if ((meta0 & 0x20) !== 0) {
+            lengthBits[pair] |= 1 << (length - 2 + 16);
+        }
+        /*
+         * Values have one or two units, leaving bit 1 for the legacy flag.
+         * The generator checks the 14-bit offset and two-unit value limits.
+         */
+        slotValue[slot] =
+            (valueOffset << 2) | (valueLength - 1) | ((meta0 & 0x20) >> 4);
+        valueOffset += valueLength;
+    }
+    return {
+        keys,
+        buckets,
+        slotMidOff,
+        slotValue,
+        values,
+        lengthBits,
+        middles: new Uint32Array(middles),
+    };
+}
+//# sourceMappingURL=decode-data-format.js.map
+;// ./node_modules/.pnpm/entities@9.0.0/node_modules/entities/dist/decode.js
+/* unused harmony import specifier */ var decode_replaceCodePointXML;
+/* unused harmony import specifier */ var decode_replaceCodePoint;
+/* unused harmony import specifier */ var decode_pairIndex;
+/* unused harmony import specifier */ var decode_CHAR_REMAP;
+/* unused harmony import specifier */ var decode_BUCKET_HASH_1;
+/* unused harmony import specifier */ var decode_BUCKET_HASH_2;
+
+
+
+// Scalar constants avoid runtime enum objects with isolatedModules enabled.
+const CHAR_AMP = 38; // "&"
+const CHAR_NUM = 35; // "#"
+const CHAR_SEMI = 59; // ";"
+const CHAR_EQUALS = 61; // "="
+const CHAR_ZERO = 48; // "0"
+const CHAR_LOWER_A = 97; // "a"
+const CHAR_LOWER_G = 103; // "g"
+const CHAR_LOWER_L = 108; // "l"
+const CHAR_LOWER_M = 109; // "m"
+const CHAR_LOWER_O = 111; // "o"
+const CHAR_LOWER_P = 112; // "p"
+const CHAR_LOWER_Q = 113; // "q"
+const CHAR_LOWER_S = 115; // "s"
+const CHAR_LOWER_T = 116; // "t"
+const CHAR_LOWER_U = 117; // "u"
+const CHAR_LOWER_X = 120; // "x"
+const CHAR_UPPER_A = 65; // "A"
+/** Bit that needs to be set to convert an upper case ASCII character to lower case */
+const dist_decode_TO_LOWER_BIT = 0b10_0000;
+/**
+ * Unsigned subtraction trick: (code - lo) >>> 0 wraps negatives to large
+ * values, so a single `<=` covers the entire [lo..hi] range check.
+ * @param code Code point to check.
+ */
+function dist_decode_isNumber(code) {
+    return (code - CHAR_ZERO) >>> 0 <= 9;
+}
+function isAlphaNumeric(code) {
+    return (dist_decode_isNumber(code) || ((code | dist_decode_TO_LOWER_BIT) - CHAR_LOWER_A) >>> 0 <= 25 // Z - a
+    );
+}
+/**
+ * Checks if the given character is a valid end character for an entity in an attribute.
+ *
+ * Attribute values that aren't terminated properly aren't parsed, and shouldn't lead to a parser error.
+ * See the example in https://html.spec.whatwg.org/multipage/parsing.html#named-character-reference-state
+ * @param code Code point to check.
+ */
+function dist_decode_isEntityInAttributeInvalidEnd(code) {
+    return code === CHAR_EQUALS || isAlphaNumeric(code);
+}
+/**
+ * Decoding mode for named entities.
+ */
+var dist_decode_DecodingMode;
+(function (DecodingMode) {
+    /** Entities in text nodes that can end with any character. */
+    DecodingMode[DecodingMode["Legacy"] = 0] = "Legacy";
+    /** Only allow entities terminated with a semicolon. */
+    DecodingMode[DecodingMode["Strict"] = 1] = "Strict";
+    /** Entities in attributes have limitations on ending characters. */
+    DecodingMode[DecodingMode["Attribute"] = 2] = "Attribute";
+})(dist_decode_DecodingMode || (dist_decode_DecodingMode = {}));
+/** Decode data for HTML entities. */
+const htmlDecode = /* #__PURE__ */ initDecodeData(htmlDecodeData);
+/*
+ * Every decoder below is specialized over these module-level constants. V8
+ * compiles direct references to them roughly 20% faster than property loads
+ * off a shared object.
+ */
+const htmlKeys = /* #__PURE__ */ (() => htmlDecode.keys)();
+const htmlBuckets = /* #__PURE__ */ (() => htmlDecode.buckets)();
+const htmlSlotMidOff = /* #__PURE__ */ (() => htmlDecode.slotMidOff)();
+const htmlLengthBits = /* #__PURE__ */ (() => htmlDecode.lengthBits)();
+const htmlMiddles = /* #__PURE__ */ (() => htmlDecode.middles)();
+/** Hoisted for the specialized HTML cores; see `emitHtmlValue`. */
+const htmlSlotValue = /* #__PURE__ */ (() => htmlDecode.slotValue)();
+const htmlValues = /* #__PURE__ */ (() => htmlDecode.values)();
+/**
+ * The replacement string for a packed `slotValue` entry. Most values need
+ * just one UTF-16 code unit.
+ * @param packed Replacement offset, legacy flag, and length from `htmlSlotValue`.
+ */
+function emitHtmlValue(packed) {
+    const off = packed >> 2;
+    return (packed & 1) === 0
+        ? htmlValues.charAt(off)
+        : htmlValues.slice(off, off + (packed & 1) + 1);
+}
+/**
+ * Find the slot matching `text[start..start+length)`, or -1. A match proves
+ * every character of the span (exact key + middle comparison).
+ * @param text Input text.
+ * @param start Start of the span in `text`.
+ * @param length Length of the span.
+ */
+function findSlotHtml(text, start, length) {
+    const c0 = text.charCodeAt(start);
+    const c1 = text.charCodeAt(start + 1);
+    const c2 = text.charCodeAt(start + length - 2);
+    const c3 = text.charCodeAt(start + length - 1);
+    /*
+     * Probed spans aren't pre-filtered to alphanumerics; characters >= 0x80
+     * would alias mod 128 inside the packed 7-bit fields, so reject them
+     * before they can forge a key.
+     */
+    if ((c0 | c1 | c2 | c3) > 127)
+        return -1;
+    const key = (c0 << 25) | (c1 << 18) | (c2 << 11) | (CHAR_REMAP[c3] << 5) | length;
+    let slot = 2 * (((Math.imul(key, BUCKET_HASH_1) >>> 16) * htmlBuckets) >>> 16);
+    for (let attempt = 0;; attempt++) {
+        if (htmlKeys[slot] === key &&
+            (length <= 4 || isMidMatchHtml(slot, text, start, length))) {
+            return slot;
+        }
+        if (htmlKeys[slot + 1] === key &&
+            (length <= 4 || isMidMatchHtml(slot + 1, text, start, length))) {
+            return slot + 1;
+        }
+        if (attempt === 1)
+            return -1;
+        slot =
+            2 * (((Math.imul(key, BUCKET_HASH_2) >>> 16) * htmlBuckets) >>> 16);
+    }
+}
+/**
+ * Compare the middle characters (positions 2..length-3) of the candidate at
+ * `slot` against the input. The key already proves the outer characters and
+ * the length. Names of length at most four are accepted by the caller.
+ * @param slot Slot of the candidate.
+ * @param text Input text.
+ * @param start Start of the span in `text`.
+ * @param length Length of the span.
+ */
+function isMidMatchHtml(slot, text, start, length) {
+    let wordIndex = htmlSlotMidOff[slot];
+    let index = start + 2;
+    const end = start + length - 2;
+    while (index + 1 < end) {
+        if ((text.charCodeAt(index) | (text.charCodeAt(index + 1) << 16)) !==
+            htmlMiddles[wordIndex++])
+            return false;
+        index += 2;
+    }
+    return (index === end ||
+        text.charCodeAt(index) === (htmlMiddles[wordIndex] & 0xff_ff));
+}
+/**
+ * `parseNumericEntity` packs its two results into one integer:
+ * `(consumed << CONSUMED_SHIFT) | codePoint`. The code point occupies the low
+ * 21 bits (max 0x110000, clamped before packing); `consumed` takes the upper
+ * 11 bits and is read back with `>>> CONSUMED_SHIFT`, so the sign bit set by a
+ * large `consumed` is harmless. The maximum consumed field is reserved for
+ * long references, whose full length is stored in `longNumericConsumed`.
+ * A zero return means "no numeric entity".
+ */
+const NUMERIC_CONSUMED_SHIFT = 21;
+const NUMERIC_CODE_POINT_MASK = 0x1f_ff_ff;
+const NUMERIC_CONSUMED_OVERFLOW = 0x7_ff;
+/** Full length, including `&`, when the packed consumed field overflows. */
+let longNumericConsumed = 0;
+/**
+ * Recover the consumed count before the next numeric parse can overwrite
+ * `longNumericConsumed`. This avoids allocating a tuple for each reference.
+ * @param packed Packed result of `parseNumericEntity`.
+ */
+function unpackConsumed(packed) {
+    const consumed = packed >>> NUMERIC_CONSUMED_SHIFT;
+    return consumed === NUMERIC_CONSUMED_OVERFLOW
+        ? longNumericConsumed
+        : consumed;
+}
+/** ASCII digit values; 0xff marks characters outside the hexadecimal range. */
+const numericDigits = /* #__PURE__ */ (() => {
+    const digits = new Uint8Array(128).fill(0xff);
+    for (let digit = 0; digit < 10; digit++) {
+        digits[CHAR_ZERO + digit] = digit;
+    }
+    for (let digit = 0; digit < 6; digit++) {
+        digits[CHAR_UPPER_A + digit] = digit + 10;
+        digits[CHAR_LOWER_A + digit] = digit + 10;
+    }
+    return digits;
+})();
+/**
+ * Parse a numeric entity starting right after the `#`. In legacy mode the
+ * terminating semicolon is optional. Returns the number of characters
+ * consumed (counting the `&` and `#`) packed with the code point (see
+ * the packing constants above), or 0 if there is no valid numeric entity at this
+ * position.
+ * @param input Input string.
+ * @param offset Index right after the `#`.
+ * @param isStrict Whether a terminating semicolon is required.
+ */
+function parseNumericEntity(input, offset, isStrict) {
+    const inputLength = input.length;
+    let index = offset;
+    let codePoint = 0;
+    let digitsStart;
+    if ((input.charCodeAt(index) | dist_decode_TO_LOWER_BIT) === CHAR_LOWER_X) {
+        // Hexadecimal entity.
+        index += 1;
+        digitsStart = index;
+        while (index < inputLength) {
+            const char = input.charCodeAt(index);
+            if (char >= 128)
+                break;
+            const digit = numericDigits[char];
+            if (digit <= 15) {
+                codePoint = codePoint * 16 + digit;
+                index++;
+            }
+            else {
+                break;
+            }
+        }
+    }
+    else {
+        digitsStart = index;
+        while (index < inputLength) {
+            const char = input.charCodeAt(index);
+            if (char >= 128)
+                break;
+            const digit = numericDigits[char];
+            if (digit <= 9) {
+                codePoint = codePoint * 10 + digit;
+                index++;
+            }
+            else {
+                break;
+            }
+        }
+    }
+    if (index === digitsStart)
+        return 0;
+    // Clamp once after the loop instead of per digit.
+    if (codePoint > 0x10_ff_ff)
+        codePoint = 0x11_00_00;
+    let consumed = index - offset + 2; // Includes "#" and the "&" position.
+    if (index < inputLength && input.charCodeAt(index) === CHAR_SEMI) {
+        consumed += 1;
+    }
+    else if (isStrict) {
+        return 0;
+    }
+    if (consumed >= NUMERIC_CONSUMED_OVERFLOW) {
+        // eslint-disable-next-line unicorn/no-top-level-assignment-in-function -- deliberate side channel, read immediately by unpackConsumed
+        longNumericConsumed = consumed;
+        consumed = NUMERIC_CONSUMED_OVERFLOW;
+    }
+    return (consumed << NUMERIC_CONSUMED_SHIFT) | codePoint;
+}
+/**
+ * Find the longest legacy (semicolon-less) match for the name starting at
+ * `start`, using the per-class legacy length bits. Returns
+ * `slot << 3 | matchLength`, or -1 if there is no match. Only called after
+ * the exact probes failed (the miss path).
+ * @param input Input text.
+ * @param start Start of the name.
+ * @param maxLength Number of available run characters.
+ */
+function findLegacySlot(input, start, maxLength) {
+    let legacy = (htmlLengthBits[pairIndex(input.charCodeAt(start), input.charCodeAt(start + 1))] >>>
+        16) &
+        31;
+    while (legacy !== 0) {
+        // Longest first: the spec matches references greedily.
+        const top = 31 - Math.clz32(legacy);
+        legacy ^= 1 << top;
+        if (top + 2 > maxLength)
+            continue;
+        const slot = findSlotHtml(input, start, top + 2);
+        if (slot >= 0 && (htmlSlotValue[slot] & 2) !== 0) {
+            return (slot << 3) | (top + 2);
+        }
+    }
+    return -1;
+}
+/**
+ * Match a class containing long names without probing all its shorter lengths.
+ * The 32-character window bounds the scan even for invalid or unterminated runs.
+ * Returns `(slot << 6) | consumed`, excluding the `&`, or -1 on a miss.
+ * @param input Input containing the candidate name.
+ * @param start Start of the name.
+ * @param mode Decoding mode, including the rules for legacy matches.
+ */
+function findLongClassMatch(input, start, mode) {
+    const length = input.slice(start, start + 32).indexOf(";");
+    if ((length - 2) >>> 0 <= 29) {
+        const slot = findSlotHtml(input, start, length);
+        if (slot >= 0)
+            return (slot << 6) | (length + 1);
+    }
+    if (mode !== dist_decode_DecodingMode.Strict) {
+        const packed = findLegacySlot(input, start, Math.min(31, input.length - start));
+        if (packed >= 0) {
+            const length = packed & 7;
+            if (mode !== dist_decode_DecodingMode.Attribute ||
+                start + length >= input.length ||
+                !dist_decode_isEntityInAttributeInvalidEnd(input.charCodeAt(start + length)))
+                return ((packed >> 3) << 6) | length;
+        }
+    }
+    return -1;
+}
+/**
+ * Match one of XML's five predefined entities (name plus the terminating
+ * semicolon) at `start`. Returns `(consumedLength << 7) | codePoint` where
+ * `consumedLength` counts the name and the semicolon, or -1 if nothing
+ * matches. All five patterns are decided within five characters of `start`,
+ * so the entity set ships no decode data.
+ * @param input Input text.
+ * @param start Index of the name's first character (right after the `&`).
+ */
+function matchXmlEntity(input, start) {
+    /*
+     * Direct char-code compares: `startsWith` costs a builtin call per
+     * probe, measured ~10% of entity-dense XML decode. Loads stay inside
+     * the cases so the miss path (`default`) pays nothing.
+     */
+    switch (input.charCodeAt(start)) {
+        case CHAR_LOWER_L: {
+            return input.charCodeAt(start + 1) === CHAR_LOWER_T &&
+                input.charCodeAt(start + 2) === CHAR_SEMI
+                ? (3 << 7) | 0x3c
+                : -1;
+        }
+        case CHAR_LOWER_G: {
+            return input.charCodeAt(start + 1) === CHAR_LOWER_T &&
+                input.charCodeAt(start + 2) === CHAR_SEMI
+                ? (3 << 7) | 0x3e
+                : -1;
+        }
+        case CHAR_LOWER_A: {
+            const c1 = input.charCodeAt(start + 1);
+            const c2 = input.charCodeAt(start + 2);
+            if (c1 === CHAR_LOWER_M &&
+                c2 === CHAR_LOWER_P &&
+                input.charCodeAt(start + 3) === CHAR_SEMI) {
+                return (4 << 7) | 0x26;
+            }
+            return c1 === CHAR_LOWER_P &&
+                c2 === CHAR_LOWER_O &&
+                input.charCodeAt(start + 3) === CHAR_LOWER_S &&
+                input.charCodeAt(start + 4) === CHAR_SEMI
+                ? (5 << 7) | 0x27
+                : -1;
+        }
+        case CHAR_LOWER_Q: {
+            return input.charCodeAt(start + 1) === CHAR_LOWER_U &&
+                input.charCodeAt(start + 2) === CHAR_LOWER_O &&
+                input.charCodeAt(start + 3) === CHAR_LOWER_T &&
+                input.charCodeAt(start + 4) === CHAR_SEMI
+                ? (5 << 7) | 0x22
+                : -1;
+        }
+        default: {
+            return -1;
+        }
+    }
+}
+/**
+ * The next `&` to resume from after emitting a replacement, given the index
+ * just past it. A leaf the decoders call after every emit: the common
+ * adjacent-entity case (`&amp;&lt;`) skips the `indexOf` C++ call.
+ * @param input Input text.
+ * @param last Index just past the entity that was emitted.
+ */
+function nextOffset(input, last) {
+    if (last >= input.length)
+        return -1;
+    return input.charCodeAt(last) === CHAR_AMP
+        ? last
+        : input.indexOf("&", last);
+}
+/**
+ * Synchronous HTML decoder, shared by all three decoding modes.
+ * @param input String to decode.
+ * @param mode Decoding mode for named entities.
+ */
+function decodeHtmlText(input, mode) {
+    const isLegacyAllowed = mode !== dist_decode_DecodingMode.Strict;
+    let offset = input.indexOf("&");
+    if (offset < 0)
+        return input;
+    const inputLength = input.length;
+    let result = "";
+    let last = 0;
+    do {
+        const start = offset + 1;
+        if (start + 1 >= inputLength)
+            break;
+        const c0 = input.charCodeAt(start);
+        if (c0 === CHAR_AMP) {
+            // Adjacent "&&": re-enter directly, skipping indexOf.
+            offset = start;
+            continue;
+        }
+        if (c0 === CHAR_NUM) {
+            const packed = parseNumericEntity(input, start + 1, !isLegacyAllowed);
+            const consumed = unpackConsumed(packed);
+            if (consumed === 0) {
+                offset = input.indexOf("&", start);
+            }
+            else {
+                if (last !== offset) {
+                    result += input.slice(last, offset);
+                }
+                result += codePointToString(packed & NUMERIC_CODE_POINT_MASK);
+                last = offset + consumed;
+                offset = nextOffset(input, last);
+            }
+            continue;
+        }
+        /*
+         * Named entity. The (c0,c1) class lists every length a matching
+         * name can have; probe `;` at each. A probe hit is fully
+         * verified by `findSlot`; no scanning is needed. A `;` miss at
+         * a legacy-marked length falls through to a direct legacy
+         * lookup: legacy names need no terminator.
+         */
+        const bits = htmlLengthBits[pairIndex(c0, input.charCodeAt(start + 1))];
+        if ((bits & 0x80_00) !== 0) {
+            const packed = findLongClassMatch(input, start, mode);
+            if (packed >= 0) {
+                if (last !== offset)
+                    result += input.slice(last, offset);
+                result += emitHtmlValue(htmlSlotValue[packed >> 6]);
+                last = start + (packed & 63);
+                offset = nextOffset(input, last);
+            }
+            else {
+                offset = input.indexOf("&", start);
+            }
+            continue;
+        }
+        let probed = bits & 0x7f_ff;
+        /*
+         * Slot in bits 6+, semicolon in bit 5, consumed name span in bits 0-4.
+         * This path only handles names up to 16 characters, plus their ';'.
+         */
+        let matched = -1;
+        while (probed !== 0) {
+            const low = probed & -probed;
+            probed ^= low;
+            const length = 33 - Math.clz32(low);
+            const end = start + length;
+            // Longer probes cannot match either; lengths are ascending.
+            // eslint-disable-next-line unicorn/no-break-in-nested-loop -- keep the bounded probe loop inline
+            if (end > inputLength)
+                break;
+            const isTerminated = end < inputLength && input.charCodeAt(end) === CHAR_SEMI;
+            if (!(isTerminated ||
+                (isLegacyAllowed && ((bits >>> (length + 14)) & 1) !== 0)))
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop -- skip impossible candidates in the inline probe loop
+                continue;
+            // Share the lookup call site, including after legacy-only inputs.
+            const slot = findSlotHtml(input, start, length);
+            // eslint-disable-next-line unicorn/no-break-in-nested-loop -- skip failed candidates in the inline probe loop
+            if (slot < 0)
+                continue;
+            if (isTerminated) {
+                matched = (slot << 6) | 32 | (length + 1);
+                // eslint-disable-next-line unicorn/no-break-in-nested-loop -- an exact match ends the probe loop
+                break;
+            }
+            if ((htmlSlotValue[slot] & 2) !== 0) {
+                matched = (slot << 6) | length;
+            }
+        }
+        if (matched >= 0) {
+            const length = matched & 31;
+            if ((matched & 32) !== 0 ||
+                mode !== dist_decode_DecodingMode.Attribute ||
+                start + length >= inputLength ||
+                !dist_decode_isEntityInAttributeInvalidEnd(input.charCodeAt(start + length))) {
+                if (last !== offset)
+                    result += input.slice(last, offset);
+                result += emitHtmlValue(htmlSlotValue[matched >> 6]);
+                last = start + length;
+                offset = nextOffset(input, last);
+                continue;
+            }
+        }
+        offset = input.indexOf("&", start + 1);
+    } while (offset >= 0);
+    return result + input.slice(last);
+}
+/**
+ * Decodes an HTML string.
+ * @param htmlString The string to decode.
+ * @param mode The decoding mode.
+ * @returns The decoded string.
+ */
+function dist_decode_decodeHTML(htmlString, mode = dist_decode_DecodingMode.Legacy) {
+    return decodeHtmlText(htmlString, mode);
+}
+/**
+ * Decodes an HTML string in an attribute.
+ * @param htmlAttribute The string to decode.
+ * @returns The decoded string.
+ */
+function dist_decode_decodeHTMLAttribute(htmlAttribute) {
+    return decodeHtmlText(htmlAttribute, dist_decode_DecodingMode.Attribute);
+}
+/**
+ * Decodes an HTML string, requiring all entities to be terminated by a
+ * semicolon.
+ * @param htmlString The string to decode.
+ * @returns The decoded string.
+ */
+function dist_decode_decodeHTMLStrict(htmlString) {
+    return decodeHtmlText(htmlString, dist_decode_DecodingMode.Strict);
+}
+/**
+ * Decodes an XML string, requiring all entities to be terminated by a
+ * semicolon.
+ * @param xmlString The string to decode.
+ * @returns The decoded string.
+ */
+function dist_decode_decodeXML(xmlString) {
+    let offset = xmlString.indexOf("&");
+    if (offset < 0)
+        return xmlString;
+    let lastIndex = 0;
+    let result = "";
+    do {
+        const start = offset + 1;
+        if (start + 1 >= xmlString.length)
+            break;
+        let consumed = 0;
+        let value = "";
+        const c1 = xmlString.charCodeAt(start);
+        if (c1 === CHAR_NUM) {
+            const packed = parseNumericEntity(xmlString, start + 1, true);
+            consumed = unpackConsumed(packed);
+            if (consumed !== 0) {
+                const codePoint = packed & NUMERIC_CODE_POINT_MASK;
+                value =
+                    (codePoint - 1) >>> 0 < 0xd7_ff
+                        ? String.fromCharCode(codePoint)
+                        : String.fromCodePoint(decode_replaceCodePointXML(codePoint));
+            }
+        }
+        else {
+            /* eslint-disable unicorn/no-break-in-nested-loop -- Keep XML name dispatch inline with the decode loop. */
+            switch (c1) {
+                // &lt; / &gt;
+                case 0x6c:
+                case 0x67: {
+                    if (start + 2 < xmlString.length &&
+                        xmlString.charCodeAt(start + 1) === 0x74 &&
+                        xmlString.charCodeAt(start + 2) === CHAR_SEMI) {
+                        consumed = 4;
+                        value = c1 === 0x6c ? "<" : ">";
+                    }
+                    break;
+                }
+                // &amp; / &apos;
+                case 0x61: {
+                    const c2 = xmlString.charCodeAt(start + 1);
+                    if (start + 3 < xmlString.length &&
+                        c2 === 0x6d &&
+                        xmlString.charCodeAt(start + 2) === 0x70 &&
+                        xmlString.charCodeAt(start + 3) === CHAR_SEMI) {
+                        consumed = 5;
+                        value = "&";
+                    }
+                    else if (start + 4 < xmlString.length &&
+                        c2 === 0x70 &&
+                        xmlString.charCodeAt(start + 2) === 0x6f &&
+                        xmlString.charCodeAt(start + 3) === 0x73 &&
+                        xmlString.charCodeAt(start + 4) === CHAR_SEMI) {
+                        consumed = 6;
+                        value = "'";
+                    }
+                    break;
+                }
+                // &quot;
+                case 0x71: {
+                    if (start + 4 < xmlString.length &&
+                        xmlString.charCodeAt(start + 1) === 0x75 &&
+                        xmlString.charCodeAt(start + 2) === 0x6f &&
+                        xmlString.charCodeAt(start + 3) === 0x74 &&
+                        xmlString.charCodeAt(start + 4) === CHAR_SEMI) {
+                        consumed = 6;
+                        value = '"';
+                    }
+                    break;
+                }
+            }
+            /* eslint-enable unicorn/no-break-in-nested-loop */
+        }
+        if (consumed > 0) {
+            if (lastIndex < offset)
+                result += xmlString.slice(lastIndex, offset);
+            result += value;
+            offset = lastIndex = offset + consumed;
+        }
+        else {
+            offset = start;
+        }
+        /*
+         * Adjacent entities (`&x;&y;`) are common in entity-dense input;
+         * checking the single character at `lastIndex` first skips the
+         * `indexOf` call (and its per-call overhead) for that case.
+         */
+        offset =
+            offset < xmlString.length &&
+                xmlString.charCodeAt(offset) === CHAR_AMP
+                ? offset
+                : xmlString.indexOf("&", offset);
+    } while (offset >= 0);
+    return result + xmlString.slice(lastIndex);
+}
+const STATE_ENTITY_START = 0;
+const STATE_NUMERIC_START = 1;
+const STATE_NUMERIC_DECIMAL = 2;
+const STATE_NUMERIC_HEX = 3;
+const STATE_NAMED_ENTITY = 4;
+/**
+ * Token decoder with support of writing partial entities; the shared base
+ * of `HtmlEntityDecoder` and `XmlEntityDecoder`. Numeric entities are
+ * identical in both document types and are handled here; named entities are
+ * left to the subclasses.
+ *
+ * The decoder is driven by a tokenizer: after a `&`, write the following
+ * input (possibly in chunks). `write` returns the number of characters
+ * consumed once the entity is decided, or -1 while more input is needed.
+ * Rejection may surface later than strictly possible (the decoder buffers
+ * until a terminator or the name-length limit), but emitted code points,
+ * consumed counts, and final return values are exact.
+ */
+class EntityDecoderBase {
+    emitCodePoint;
+    errors;
+    /** The current state of the decoder. */
+    state = STATE_ENTITY_START;
+    /** Characters that were consumed while parsing an entity. */
+    consumed = 1;
+    /** Accumulated numeric code point, or a packed partial XML name. */
+    result = 0;
+    /** The mode in which the decoder is operating. */
+    decodeMode = dist_decode_DecodingMode.Strict;
+    /** Replacement rules for numeric character references. */
+    replaceNumericCodePoint = decode_replaceCodePoint;
+    constructor(
+    /**
+     * The function that is called when a codepoint is decoded.
+     *
+     * For multi-byte named entities, this will be called multiple times,
+     * with the second codepoint, and the same `consumed` value.
+     * @param codepoint The decoded codepoint.
+     * @param consumed The number of bytes consumed by the decoder.
+     */
+    emitCodePoint, 
+    /** An object that is used to produce errors. */
+    errors) {
+        this.emitCodePoint = emitCodePoint;
+        this.errors = errors;
+    }
+    /**
+     * Switches between the numeric decimal and hexadecimal states.
+     *
+     * Equivalent to the `Numeric character reference state` in the HTML spec.
+     * @param input The string containing the entity (or a continuation of the entity).
+     * @param offset The current offset.
+     * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
+     */
+    stateNumericStart(input, offset) {
+        if (offset >= input.length) {
+            return -1;
+        }
+        if ((input.charCodeAt(offset) | dist_decode_TO_LOWER_BIT) === CHAR_LOWER_X) {
+            this.state = STATE_NUMERIC_HEX;
+            this.consumed += 1;
+            return this.stateNumericHex(input, offset + 1);
+        }
+        this.state = STATE_NUMERIC_DECIMAL;
+        return this.stateNumericDecimal(input, offset);
+    }
+    /**
+     * Parses a hexadecimal numeric entity.
+     *
+     * Equivalent to the `Hexadecimal character reference state` in the HTML spec.
+     * @param input The string containing the entity (or a continuation of the entity).
+     * @param offset The current offset.
+     * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
+     */
+    stateNumericHex(input, offset) {
+        const inputLength = input.length;
+        // Local accumulators; flushed before any exit.
+        let { result, consumed } = this;
+        let index = offset;
+        while (index < inputLength) {
+            const char = input.charCodeAt(index);
+            const digit = numericDigits[char];
+            if (digit <= 15) {
+                result = result * 16 + digit;
+            }
+            else {
+                this.result = result;
+                this.consumed = consumed;
+                return this.emitNumericEntity(char, 3);
+            }
+            consumed += 1;
+            index += 1;
+        }
+        this.result = result;
+        this.consumed = consumed;
+        return -1; // Incomplete entity
+    }
+    /**
+     * Parses a decimal numeric entity.
+     *
+     * Equivalent to the `Decimal character reference state` in the HTML spec.
+     * @param input The string containing the entity (or a continuation of the entity).
+     * @param offset The current offset.
+     * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
+     */
+    stateNumericDecimal(input, offset) {
+        const inputLength = input.length;
+        // Local accumulators; flushed before any exit.
+        let { result, consumed } = this;
+        let index = offset;
+        while (index < inputLength) {
+            const digit = input.charCodeAt(index) - CHAR_ZERO;
+            if (digit >>> 0 > 9) {
+                this.result = result;
+                this.consumed = consumed;
+                return this.emitNumericEntity(digit + CHAR_ZERO, 2);
+            }
+            result = result * 10 + digit;
+            consumed += 1;
+            index += 1;
+        }
+        this.result = result;
+        this.consumed = consumed;
+        return -1; // Incomplete entity
+    }
+    /**
+     * Validate and emit a numeric entity.
+     *
+     * Implements the logic from the `Hexadecimal character reference start
+     * state` and `Numeric character reference end state` in the HTML spec.
+     * @param lastCp The last code point of the entity. Used to see if the
+     *               entity was terminated with a semicolon.
+     * @param expectedLength The minimum number of characters that should be
+     *                       consumed. Used to validate that at least one digit
+     *                       was consumed.
+     * @returns The number of characters that were consumed.
+     */
+    emitNumericEntity(lastCp, expectedLength) {
+        // Ensure we consumed at least one digit.
+        if (this.consumed <= expectedLength) {
+            this.errors?.absenceOfDigitsInNumericCharacterReference(this.consumed);
+            return 0;
+        }
+        // Figure out if this is a legit end of the entity
+        if (lastCp === CHAR_SEMI) {
+            this.consumed += 1;
+        }
+        else if (this.decodeMode === dist_decode_DecodingMode.Strict) {
+            return 0;
+        }
+        this.emitCodePoint(this.replaceNumericCodePoint(this.result), this.consumed);
+        if (this.errors) {
+            if (lastCp !== CHAR_SEMI) {
+                this.errors.missingSemicolonAfterCharacterReference();
+            }
+            this.errors.validateNumericCharacterReference(this.result);
+        }
+        return this.consumed;
+    }
+    /**
+     * Resets the instance to make it reusable.
+     * @param decodeMode Entity decoding mode to use.
+     */
+    startEntity(decodeMode) {
+        this.decodeMode = decodeMode;
+        this.state = STATE_ENTITY_START;
+        this.result = 0;
+        this.consumed = 1;
+    }
+    /**
+     * Write an entity to the decoder. This can be called multiple times with partial entities.
+     * If the entity is incomplete, the decoder will return -1.
+     * @param input The string containing the entity (or a continuation of the entity).
+     * @param offset The offset at which the entity begins. Should be 0 if this is not the first call.
+     * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
+     */
+    write(input, offset) {
+        switch (this.state) {
+            case STATE_ENTITY_START: {
+                if (input.charCodeAt(offset) === CHAR_NUM) {
+                    this.state = STATE_NUMERIC_START;
+                    this.consumed += 1;
+                    return this.stateNumericStart(input, offset + 1);
+                }
+                this.state = STATE_NAMED_ENTITY;
+                return this.stateNamedEntity(input, offset);
+            }
+            case STATE_NUMERIC_START: {
+                return this.stateNumericStart(input, offset);
+            }
+            case STATE_NUMERIC_DECIMAL: {
+                return this.stateNumericDecimal(input, offset);
+            }
+            case STATE_NUMERIC_HEX: {
+                return this.stateNumericHex(input, offset);
+            }
+            default: {
+                // NamedEntity: the only remaining state.
+                return this.stateNamedEntity(input, offset);
+            }
+        }
+    }
+    /**
+     * Signal to the parser that the end of the input was reached.
+     *
+     * Remaining data will be emitted and relevant errors will be produced.
+     * @returns The number of characters consumed.
+     */
+    end() {
+        switch (this.state) {
+            case STATE_NAMED_ENTITY: {
+                return this.endNamedEntity();
+            }
+            // Otherwise, emit a numeric entity if we have one.
+            case STATE_NUMERIC_DECIMAL: {
+                return this.emitNumericEntity(0, 2);
+            }
+            case STATE_NUMERIC_HEX: {
+                return this.emitNumericEntity(0, 3);
+            }
+            case STATE_NUMERIC_START: {
+                this.errors?.absenceOfDigitsInNumericCharacterReference(this.consumed);
+                return 0;
+            }
+            default: {
+                // EntityStart: return 0.
+                return 0;
+            }
+        }
+    }
+}
+/**
+ * Streaming decoder for HTML entities.
+ *
+ * When the entity fits inside the current chunk (the common case), the
+ * lookup runs directly on the chunk via the same length-probe scheme as the
+ * synchronous decoder; chunk-boundary runs use a reusable character buffer.
+ */
+class HtmlEntityDecoder extends (/* unused pure expression or super */ null && (EntityDecoderBase)) {
+    /** Total name characters seen for the current named entity. */
+    runLength = 0;
+    /** Reused for ASCII alphanumerics; the 32nd character rules out an exact match. */
+    nameBuffer = new Uint8Array(32);
+    /**
+     * Emit the replacement for a matched slot. Values are at most two
+     * UTF-16 code units; like previous versions, each unit is emitted as
+     * its own callback (surrogate halves included).
+     * @param slot The matched slot.
+     */
+    emitSlot(slot) {
+        const packed = htmlSlotValue[slot];
+        const off = packed >> 2;
+        this.emitCodePoint(htmlValues.charCodeAt(off), this.consumed);
+        if ((packed & 1) !== 0) {
+            this.emitCodePoint(htmlValues.charCodeAt(off + 1), this.consumed);
+        }
+    }
+    startEntity(decodeMode) {
+        super.startEntity(decodeMode);
+        this.runLength = 0;
+    }
+    stateNamedEntity(input, offset) {
+        const inputLength = input.length;
+        if (this.runLength === 0 && offset + 17 <= inputLength) {
+            /*
+             * Fast path: all length probes are conclusive inside this
+             * chunk. (Near the chunk end a probe miss could be a name
+             * continuing in the next chunk, so fall through to buffering.)
+             */
+            const c0 = input.charCodeAt(offset);
+            const pair = decode_pairIndex(c0, input.charCodeAt(offset + 1));
+            const bits = htmlLengthBits[pair];
+            if ((bits & 0x80_00) !== 0 && offset + 32 <= inputLength) {
+                const packed = findLongClassMatch(input, offset, this.decodeMode);
+                if (packed >= 0) {
+                    const length = packed & 63;
+                    this.consumed = length + 1;
+                    this.emitSlot(packed >> 6);
+                    if (input.charCodeAt(offset + length - 1) !== CHAR_SEMI) {
+                        this.errors?.missingSemicolonAfterCharacterReference();
+                    }
+                    return this.consumed;
+                }
+                // The window decides every exact or legacy candidate.
+                return 0;
+            }
+            let probed = bits & 0x7f_ff;
+            while (probed !== 0) {
+                /*
+                 * Shortest candidate first: only one length can carry the
+                 * terminating ';' (a ';' inside a longer candidate fails its
+                 * middle comparison), so the order is correctness-neutral,
+                 * and the most common entities are short. Legacy matches are
+                 * resolved after the loop, preserving exact-match
+                 * precedence.
+                 */
+                const low = probed & -probed;
+                probed ^= low;
+                const length = 33 - Math.clz32(low);
+                if (input.charCodeAt(offset + length) === CHAR_SEMI) {
+                    const slot = findSlotHtml(input, offset, length);
+                    if (slot >= 0) {
+                        this.consumed = length + 2;
+                        this.emitSlot(slot);
+                        return this.consumed;
+                    }
+                }
+            }
+            if ((bits & 0x80_00) === 0) {
+                if (this.decodeMode !== dist_decode_DecodingMode.Strict) {
+                    const packed = findLegacySlot(input, offset, 31);
+                    if (packed >= 0) {
+                        const matchLength = packed & 7;
+                        const next = input.charCodeAt(offset + matchLength);
+                        if (this.decodeMode === dist_decode_DecodingMode.Attribute &&
+                            dist_decode_isEntityInAttributeInvalidEnd(next)) {
+                            return 0;
+                        }
+                        this.consumed = matchLength + 1;
+                        this.emitSlot(packed >> 3);
+                        this.errors?.missingSemicolonAfterCharacterReference();
+                        return this.consumed;
+                    }
+                }
+                // No long names in this class: the probes were exhaustive.
+                return 0;
+            }
+        }
+        // A 32nd name character rules out every exact HTML match.
+        let index = offset;
+        let { runLength } = this;
+        let terminator = -1;
+        const scanEnd = Math.min(inputLength, offset + 32 - runLength);
+        while (index < scanEnd) {
+            const char = input.charCodeAt(index);
+            if (!isAlphaNumeric(char)) {
+                terminator = char;
+                break;
+            }
+            this.nameBuffer[runLength++] = char;
+            index++;
+        }
+        if (terminator < 0 && runLength < 32) {
+            this.runLength = runLength;
+            return -1;
+        }
+        if (terminator === CHAR_SEMI && (runLength - 2) >>> 0 <= 29) {
+            const slot = findBufferedHtmlSlot(this.nameBuffer, runLength);
+            if (slot >= 0) {
+                this.consumed = runLength + 2;
+                this.emitSlot(slot);
+                return this.consumed;
+            }
+        }
+        if (this.decodeMode !== dist_decode_DecodingMode.Strict && runLength >= 2) {
+            const packed = findBufferedLegacySlot(this.nameBuffer, runLength);
+            if (packed >= 0) {
+                const length = packed & 7;
+                const next = length < runLength ? this.nameBuffer[length] : terminator;
+                if (this.decodeMode === dist_decode_DecodingMode.Attribute &&
+                    dist_decode_isEntityInAttributeInvalidEnd(next))
+                    return 0;
+                this.consumed = length + 1;
+                this.emitSlot(packed >> 3);
+                this.errors?.missingSemicolonAfterCharacterReference();
+                return this.consumed;
+            }
+        }
+        return 0;
+    }
+    endNamedEntity() {
+        // Emit the longest legacy match in the buffered run, if any.
+        if (this.decodeMode === dist_decode_DecodingMode.Strict || this.runLength < 2) {
+            return 0;
+        }
+        const packed = findBufferedLegacySlot(this.nameBuffer, this.runLength);
+        if (packed < 0)
+            return 0;
+        if (this.decodeMode === dist_decode_DecodingMode.Attribute &&
+            (packed & 7) < this.runLength) {
+            return 0;
+        }
+        this.consumed = (packed & 7) + 1;
+        this.emitSlot(packed >> 3);
+        this.errors?.missingSemicolonAfterCharacterReference();
+        return this.consumed;
+    }
+}
+/**
+ * Find a buffered name. Its characters were already checked as ASCII
+ * alphanumerics while scanning, so no outer-character range check is needed.
+ * @param buffer Reusable character buffer.
+ * @param length Number of characters to match.
+ */
+function findBufferedHtmlSlot(buffer, length) {
+    const key = (buffer[0] << 25) |
+        (buffer[1] << 18) |
+        (buffer[length - 2] << 11) |
+        (decode_CHAR_REMAP[buffer[length - 1]] << 5) |
+        length;
+    let slot = 2 * (((Math.imul(key, decode_BUCKET_HASH_1) >>> 16) * htmlBuckets) >>> 16);
+    for (let attempt = 0;; attempt++) {
+        if (htmlKeys[slot] === key &&
+            (length <= 4 || isBufferedMiddle(slot, buffer, length)))
+            return slot;
+        if (htmlKeys[slot + 1] === key &&
+            (length <= 4 || isBufferedMiddle(slot + 1, buffer, length)))
+            return slot + 1;
+        if (attempt === 1)
+            return -1;
+        slot =
+            2 * (((Math.imul(key, decode_BUCKET_HASH_2) >>> 16) * htmlBuckets) >>> 16);
+    }
+}
+function isBufferedMiddle(slot, buffer, length) {
+    let wordIndex = htmlSlotMidOff[slot];
+    let index = 2;
+    const end = length - 2;
+    while (index + 1 < end) {
+        if ((buffer[index] | (buffer[index + 1] << 16)) !==
+            htmlMiddles[wordIndex++])
+            return false;
+        index += 2;
+    }
+    return (index === end || buffer[index] === (htmlMiddles[wordIndex] & 0xff_ff));
+}
+/**
+ * Find the longest legacy name in the buffer, packed as `(slot << 3) | length`.
+ * @param buffer Reusable character buffer.
+ * @param length Number of buffered characters.
+ */
+function findBufferedLegacySlot(buffer, length) {
+    let legacy = (htmlLengthBits[decode_pairIndex(buffer[0], buffer[1])] >>> 16) & 31;
+    while (legacy !== 0) {
+        const top = 31 - Math.clz32(legacy);
+        legacy ^= 1 << top;
+        if (top + 2 > length)
+            continue;
+        const slot = findBufferedHtmlSlot(buffer, top + 2);
+        if (slot >= 0 && (htmlSlotValue[slot] & 2) !== 0)
+            return (slot << 3) | (top + 2);
+    }
+    return -1;
+}
+/**
+ * Match an XML name packed in seven-bit groups, or return -1.
+ * @param name Packed name accumulated across chunks.
+ */
+function xmlCodePoint(name) {
+    switch (name) {
+        case 0x18_76_f0: {
+            // "amp"
+            return 0x26;
+        }
+        case 0xc_3c_37_f3: {
+            // "apos"
+            return 0x27;
+        }
+        case 0x33_f4: {
+            // "gt"
+            return 0x3e;
+        }
+        case 0x36_74: {
+            // "lt"
+            return 0x3c;
+        }
+        case 0xe_3d_77_f4: {
+            // "quot"
+            return 0x22;
+        }
+        default: {
+            return -1;
+        }
+    }
+}
+/**
+ * Streaming decoder for XML entities: the five predefined named entities
+ * plus numeric character references.
+ */
+class XmlEntityDecoder extends (/* unused pure expression or super */ null && (EntityDecoderBase)) {
+    replaceNumericCodePoint = decode_replaceCodePointXML;
+    stateNamedEntity(input, offset) {
+        const inputLength = input.length;
+        if (this.consumed === 1 && offset + 5 <= inputLength) {
+            // Fast path: all five patterns are decided within five chars.
+            const packed = matchXmlEntity(input, offset);
+            if (packed < 0)
+                return 0;
+            const consumed = (this.consumed = (packed >> 7) + 1);
+            this.emitCodePoint(packed & 127, consumed);
+            return consumed;
+        }
+        // XML names need at most four seven-bit characters, fitting in 28 bits.
+        let { result, consumed } = this;
+        for (let index = offset; index < inputLength; index++) {
+            const char = input.charCodeAt(index);
+            if (char === CHAR_SEMI) {
+                const codePoint = xmlCodePoint(result);
+                if (codePoint < 0)
+                    return 0;
+                this.consumed = consumed + 1;
+                this.emitCodePoint(codePoint, this.consumed);
+                return this.consumed;
+            }
+            if (consumed >= 5 || (char - CHAR_LOWER_A) >>> 0 > 25)
+                return 0;
+            result = (result << 7) | char;
+            consumed++;
+        }
+        this.result = result;
+        this.consumed = consumed;
+        return -1;
+    }
+    endNamedEntity() {
+        // XML has no legacy entities; an unterminated name never matches.
+        return 0;
+    }
+}
+
+//# sourceMappingURL=decode.js.map
+;// ./node_modules/.pnpm/dom-serializer@3.2.0/node_modules/dom-serializer/dist/foreign-names.js
+/**
+ * Mixed-case SVG and MathML element names recognized in foreign content.
+ * @see https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign
+ */
+const foreign_names_elementNames = new Map("altGlyph altGlyphDef altGlyphItem animateColor animateMotion animateTransform clipPath feBlend feColorMatrix feComponentTransfer feComposite feConvolveMatrix feDiffuseLighting feDisplacementMap feDistantLight feDropShadow feFlood feFuncA feFuncB feFuncG feFuncR feGaussianBlur feImage feMerge feMergeNode feMorphology feOffset fePointLight feSpecularLighting feSpotLight feTile feTurbulence foreignObject glyphRef linearGradient radialGradient textPath"
+    .split(" ")
+    .map((name) => [name.toLowerCase(), name]));
+/**
+ * Mixed-case SVG and MathML attribute names recognized in foreign content.
+ * @see https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign
+ */
+const foreign_names_attributeNames = new Map("definitionURL attributeName attributeType baseFrequency baseProfile calcMode clipPathUnits diffuseConstant edgeMode filterUnits glyphRef gradientTransform gradientUnits kernelMatrix kernelUnitLength keyPoints keySplines keyTimes lengthAdjust limitingConeAngle markerHeight markerUnits markerWidth maskContentUnits maskUnits numOctaves pathLength patternContentUnits patternTransform patternUnits pointsAtX pointsAtY pointsAtZ preserveAlpha preserveAspectRatio primitiveUnits refX refY repeatCount repeatDur requiredExtensions requiredFeatures specularConstant specularExponent spreadMethod startOffset stdDeviation stitchTiles surfaceScale systemLanguage tableValues targetX targetY textLength viewBox viewTarget xChannelSelector yChannelSelector zoomAndPan"
+    .split(" ")
+    .map((name) => [name.toLowerCase(), name]));
+//# sourceMappingURL=foreign-names.js.map
+;// ./node_modules/.pnpm/dom-serializer@3.2.0/node_modules/dom-serializer/dist/index.js
+
+
+
+// ── Constants ────────────────────────────────────────────────────────
+/** Elements whose text content is never entity-encoded. */
+const dist_unencodedElements = new Set("style script xmp iframe noembed noframes plaintext".split(" "));
+/** HTML void elements — they cannot have children. */
+const dist_voidElements = new Set("area base basefont br col command embed frame hr img input isindex keygen link meta param source track wbr".split(" "));
+/** Elements that switch the parser into foreign (XML-like) mode. */
+const dist_foreignElements = new Set(["svg", "math"]);
+/**
+ * Foreign-mode integration points: children of these elements are parsed
+ * as HTML again, not as foreign content. Used as one set when the
+ * `xmlMode: "foreign"` option leaves the namespace unknown.
+ */
+const dist_foreignModeIntegrationPoints = new Set("mi mo mn ms mtext annotation-xml foreignObject desc title".split(" "));
+/** MathML integration points; `annotation-xml` depends on its `encoding`. */
+const mathIntegrationPoints = new Set(["mi", "mo", "mn", "ms", "mtext"]);
+/** `encoding` values that make MathML `annotation-xml` an HTML integration point. */
+const reHtmlEncoding = /^(?:text\/html|application\/xhtml\+xml)$/i;
+// ── Public API ───────────────────────────────────────────────────────
+/**
+ * Renders a DOM node or an array of DOM nodes to a string.
+ *
+ * Can be thought of as the equivalent of the `outerHTML` of the passed
+ * node(s).
+ * @param node Node to be rendered.
+ * @param options Changes serialization behavior
+ */
+function dist_render(node, options = {}) {
+    let nodes = "length" in node ? node : [node];
+    /*
+     * A lone top-level root contributes only its children, so unwrap it and let
+     * the common `$.html()` path skip a frame.
+     */
+    const first = nodes.length === 1 ? nodes[0] : undefined;
+    if (first?.type === dist_Root) {
+        nodes = first.children;
+    }
+    if (nodes.length === 0)
+        return "";
+    /*
+     * `xmlMode` is threaded as a separate argument through the internal
+     * functions so that foreign-mode transitions (svg/mathml ↔ html) can
+     * adjust it without copying the options object on every element.
+     */
+    const xmlMode = options.xmlMode ?? false;
+    return renderChildren(nodes, options, xmlMode);
+}
+/* harmony default export */ const dist = (dist_render);
+/**
+ * Render an array of child nodes (skips the single-node wrapping in `render`).
+ * @param nodes The child nodes to render.
+ * @param options The serialization options.
+ * @param mode The XML mode to use.
+ */
+function renderChildren(nodes, options, mode) {
+    let output = "";
+    let index = 0;
+    // Closing tag of the element that `nodes` are the children of
+    let close = "";
+    // Unfinished sibling lists are kept on this stack.
+    let stack;
+    // Whether each `annotation-xml` with several children met so far has an HTML encoding
+    let htmlAnnotations;
+    while (true) {
+        siblings: while (index < nodes.length) {
+            const node = nodes[index++];
+            switch (node.type) {
+                case dist_Tag:
+                case dist_Script:
+                case dist_Style: {
+                    const element = node;
+                    let xmlMode = mode;
+                    if (typeof xmlMode === "string") {
+                        // Correcting MathML names would turn foreignobject into an HTML integration point.
+                        if (xmlMode === "foreign") {
+                            // Correct lowercase element names back to their canonical mixed-case form
+                            element.name = foreign_names_elementNames.get(element.name) ?? element.name;
+                        }
+                        // Integration points of the current namespace exit foreign mode: their children are HTML
+                        const parent = element.parent;
+                        if (parent) {
+                            if (options.xmlMode === "foreign") {
+                                // The option names no namespace, so every integration point counts
+                                if (dist_foreignModeIntegrationPoints.has(parent.name)) {
+                                    xmlMode = false;
+                                }
+                            }
+                            else if (xmlMode === "foreign") {
+                                switch (parent.name) {
+                                    case "foreignObject":
+                                    case "desc":
+                                    case "title": {
+                                        xmlMode = false;
+                                    }
+                                }
+                            }
+                            else if (mathIntegrationPoints.has(parent.name) &&
+                                // `mglyph` and `malignmark` stay MathML there
+                                element.name !== "mglyph" &&
+                                element.name !== "malignmark") {
+                                xmlMode = false;
+                            }
+                            else if (parent.name === "annotation-xml") {
+                                if (element.name === "svg") {
+                                    // `svg` enters SVG whatever the encoding
+                                    xmlMode = "foreign";
+                                }
+                                else {
+                                    let isHtml = htmlAnnotations?.get(parent);
+                                    if (isHtml === undefined) {
+                                        isHtml = hasHtmlEncoding(parent.attribs, options);
+                                        // Only a parent with several children is asked again
+                                        if (parent.children.length > 1) {
+                                            htmlAnnotations ??= new Map();
+                                            htmlAnnotations.set(parent, isHtml);
+                                        }
+                                    }
+                                    if (isHtml)
+                                        xmlMode = false;
+                                }
+                            }
+                        }
+                    }
+                    if (!xmlMode && dist_foreignElements.has(element.name)) {
+                        // Below the option, re-entered content also stays of no namespace
+                        xmlMode =
+                            element.name === "math" && options.xmlMode !== "foreign"
+                                ? "math"
+                                : "foreign";
+                    }
+                    const { name, children } = element;
+                    // Cache the void-element check — used for both self-closing and closing-tag logic
+                    const isVoid = !xmlMode && dist_voidElements.has(name);
+                    let tag = `<${name}${dist_formatAttributes(element.attribs, options, xmlMode)}`;
+                    if (children.length === 0 &&
+                        (xmlMode
+                            ? options.selfClosingTags !== false ||
+                                // `</br>` would be parsed as another `<br>`, also in foreign content
+                                (xmlMode !== true && name === "br")
+                            : options.selfClosingTags && isVoid)) {
+                        // XML: `<br/>`, HTML: `<br />`
+                        tag += xmlMode ? "/>" : " />";
+                    }
+                    else {
+                        tag += ">";
+                        if (children.length === 1 &&
+                            children[0].type === dist_Text) {
+                            // Common `<tag>text</tag>` case: a lone text child cannot descend, so render it directly without a frame.
+                            tag += dist_renderText(children[0], options, xmlMode);
+                            if (!isVoid)
+                                tag += `</${name}>`;
+                        }
+                        else if (children.length > 0) {
+                            const end = isVoid ? "" : `</${name}>`;
+                            if (index < nodes.length) {
+                                stack = { nodes, index, mode, close, parent: stack };
+                                close = end;
+                            }
+                            else {
+                                // Last sibling: nothing to come back to but the closing tags
+                                close = end + close;
+                            }
+                            nodes = children;
+                            index = 0;
+                            mode = xmlMode;
+                        }
+                        else if (!isVoid) {
+                            tag += `</${name}>`;
+                        }
+                    }
+                    output += tag;
+                    continue siblings;
+                }
+                case dist_Root: {
+                    if (index < nodes.length) {
+                        stack = { nodes, index, mode, close, parent: stack };
+                        close = "";
+                    }
+                    nodes = node.children;
+                    index = 0;
+                    continue siblings;
+                }
+                default: {
+                    output += dist_renderNode(node, options, mode);
+                }
+            }
+        }
+        output += close;
+        if (!stack)
+            return output;
+        ({ nodes, index, mode, close, parent: stack } = stack);
+    }
+}
+function dist_renderNode(node, options, xmlMode) {
+    switch (node.type) {
+        case dist_Directive: {
+            return `<${node.data}>`;
+        }
+        case dist_Comment: {
+            return `<!--${node.data}-->`;
+        }
+        case dist_CDATA: {
+            // eslint-disable-next-line unicorn/better-dom-traversing -- a CDATA node's child is a text node, not an element; `.firstElementChild` would return the wrong node (false positive)
+            return `<![CDATA[${node.children[0].data}]]>`;
+        }
+        case dist_Text: {
+            return dist_renderText(node, options, xmlMode);
+        }
+    }
+}
+function dist_renderText(element, options, xmlMode) {
+    const data = element.data || "";
+    /*
+     * Skip encoding when entities weren't decoded on input, or when
+     * inside a raw-text element (script, style, etc.) in HTML mode.
+     */
+    if ((options.encodeEntities ?? options.decodeEntities) !== false &&
+        !(!xmlMode &&
+            element.parent &&
+            dist_unencodedElements.has(element.parent.name))) {
+        // `xmlMode: "foreign"` is truthy
+        return (xmlMode || options.encodeEntities !== "utf8" ? escape_encodeXML : escape_escapeText)(data);
+    }
+    return data;
+}
+// ── Attribute formatting ─────────────────────────────────────────────
+function dist_replaceQuotes(value) {
+    return value.replaceAll('"', "&quot;");
+}
+/**
+ * Whether the first `encoding` attribute, its name in any case, makes MathML
+ * `annotation-xml` an HTML integration point.
+ * @param attributes The attributes of the `annotation-xml` element.
+ * @param options Options of the render, which decide how the value is written.
+ */
+function hasHtmlEncoding(attributes, options) {
+    for (const key in attributes) {
+        if (!Object.hasOwn(attributes, key) || key.toLowerCase() !== "encoding") {
+            continue;
+        }
+        let value = String(attributes[key]);
+        // Written unencoded, the value's character references are decoded by the parser
+        if ((options.encodeEntities ?? options.decodeEntities) === false) {
+            value = dist_decode_decodeHTMLAttribute(value);
+        }
+        return (value === "text/html" ||
+            value === "application/xhtml+xml" ||
+            reHtmlEncoding.test(value));
+    }
+    return false;
+}
+/**
+ * Serialize an element's attribute map to a string.
+ *
+ * Returns a string with a leading space before each attribute, or an
+ * empty string if there are no attributes. This convention lets the
+ * caller unconditionally concatenate the result onto the tag name.
+ * @param attributes
+ * @param options
+ * @param xmlMode
+ */
+function dist_formatAttributes(attributes, options, xmlMode) {
+    if (!attributes)
+        return "";
+    /*
+     * Pick the right encoder:
+     *  - Encoding disabled → only escape double-quotes (for valid attributes)
+     *  - XML / non-utf8    → full numeric entity encoding (encodeXML)
+     *  - HTML + utf8       → minimal escaping (escapeAttribute)
+     */
+    const encode = (options.encodeEntities ?? options.decodeEntities) === false
+        ? dist_replaceQuotes
+        : xmlMode || options.encodeEntities !== "utf8"
+            ? escape_encodeXML
+            : escape_escapeAttribute;
+    const isForeign = typeof xmlMode === "string";
+    const isShowEmpty = !!(options.emptyAttrs ?? xmlMode);
+    let result = "";
+    for (const key in attributes) {
+        if (!Object.hasOwn(attributes, key))
+            continue;
+        const value = attributes[key];
+        const k = isForeign ? (foreign_names_attributeNames.get(key) ?? key) : key;
+        result +=
+            !isShowEmpty && (value == null || value === "")
+                ? ` ${k}`
+                : ` ${k}="${encode(value == null ? "" : String(value))}"`;
+    }
+    return result;
+}
+//# sourceMappingURL=index.js.map
+;// ./node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/stringify.js
+
+
+
+/**
+ * @category Stringify
+ * @deprecated Use the `dom-serializer` module directly.
+ * @param node Node to get the outer HTML of.
+ * @param options Options for serialization.
+ * @returns `node`'s outer HTML.
+ */
+function stringify_getOuterHTML(node, options) {
+    return dist(node, options);
+}
+/**
+ * @category Stringify
+ * @deprecated Use the `dom-serializer` module directly.
+ * @param node Node to get the inner HTML of.
+ * @param options Options for serialization.
+ * @returns `node`'s inner HTML.
+ */
+function stringify_getInnerHTML(node, options) {
+    return node_hasChildren(node)
+        ? node.children.map((node) => stringify_getOuterHTML(node, options)).join("")
+        : "";
+}
+/**
+ * Get a node's inner text. Same as `textContent`, but inserts newlines for `<br>` tags. Ignores comments.
+ *
+ * @category Stringify
+ * @deprecated Use `textContent` instead.
+ * @param node Node to get the inner text of.
+ * @returns `node`'s inner text.
+ */
+function stringify_getText(node) {
+    return collectText(node, "getText");
+}
+/**
+ * Get a node's text content. Ignores comments.
+ *
+ * @category Stringify
+ * @param node Node to get the text content of.
+ * @returns `node`'s text content.
+ * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent}
+ */
+function stringify_textContent(node) {
+    return collectText(node, "textContent");
+}
+/**
+ * Get a node's inner text, ignoring `<script>` and `<style>` tags. Ignores comments.
+ *
+ * @category Stringify
+ * @param node Node to get the inner text of.
+ * @returns `node`'s inner text.
+ * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/Node/innerText}
+ */
+function stringify_innerText(node) {
+    if (Array.isArray(node))
+        return node.map(stringify_innerText).join("");
+    // Only expand a top-level document; nested ones hold `<template>` content.
+    return collectText(node.type === dist_ElementType.Root ? node.children : node, "innerText");
+}
+/**
+ * Concatenates the text of `node` and its descendants.
+ *
+ * @param node Node or nodes to read; holes in sparse arrays are skipped.
+ * @param rule The text function whose rules apply to each node.
+ * @returns The text of `node`.
+ */
+function collectText(node, rule) {
+    let nodes = Array.isArray(node) ? node : readNode(node, rule);
+    if (typeof nodes === "string")
+        return nodes;
+    let end = nodes.length;
+    if (end === 0)
+        return "";
+    let text = "";
+    // Joining pieces once is faster than `+=` on wide child lists.
+    let parts = end > 1024 ? [] : undefined;
+    const parents = [];
+    const indices = [];
+    // Each list is read up to the length it had when the walk entered it.
+    const ends = [];
+    let depth = 0;
+    let index = 0;
+    while (true) {
+        if (index >= end) {
+            if (depth === 0)
+                return parts ? parts.join("") : text;
+            nodes = parents[--depth];
+            index = indices[depth];
+            end = ends[depth];
+            continue;
+        }
+        const current = nodes[index++];
+        if (current === undefined)
+            continue;
+        const result = readNode(current, rule);
+        if (typeof result === "string") {
+            if (parts) {
+                if (result.length > 0)
+                    parts.push(result);
+            }
+            else
+                text += result;
+        }
+        else if (result.length > 0) {
+            if (index < end) {
+                parents[depth] = nodes;
+                indices[depth] = index;
+                ends[depth++] = end;
+            }
+            nodes = result;
+            end = nodes.length;
+            index = 0;
+            if (!parts && end > 1024)
+                parts = [text];
+        }
+    }
+}
+/**
+ * @param node Node to read.
+ * @param rule The text function whose rules apply.
+ * @returns The text of `node` itself, or the children its text is made of.
+ */
+function readNode(node, rule) {
+    if (node_isText(node))
+        return node.data;
+    if (rule === "getText") {
+        if (dist_node_isTag(node))
+            return node.name === "br" ? "\n" : node.children;
+        return node_isCDATA(node) ? node.children : "";
+    }
+    if (rule === "textContent") {
+        return !node_isComment(node) && node_hasChildren(node) ? node.children : "";
+    }
+    return (node.type === dist_ElementType.Tag || node_isCDATA(node)) && node_hasChildren(node)
+        ? node.children
+        : "";
+}
+//# sourceMappingURL=stringify.js.map
+;// ./node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/feeds.js
+
+
+
+/**
+ * Get the feed object from the root of a DOM tree.
+ *
+ * @category Feeds
+ * @param document The DOM to extract the feed from.
+ * @returns The feed.
+ */
+function feeds_getFeed(document) {
+    const feedRoot = feeds_getOneElement(feeds_isValidFeed, document);
+    if (!feedRoot)
+        return null;
+    const isAtom = feedRoot.name === "feed";
+    const itemName = isAtom ? "entry" : "item";
+    // Items are the outermost item elements below the root, in document order.
+    const items = [];
+    // One child list and position per open level, searched depth-first.
+    const lists = [feedRoot.children];
+    const indices = [0];
+    while (lists.length > 0) {
+        const top = lists.length - 1;
+        if (indices[top] >= lists[top].length) {
+            lists.pop();
+            indices.pop();
+            continue;
+        }
+        const node = lists[top][indices[top]++];
+        if (dist_node_isTag(node) && node.name === itemName) {
+            items.push(node);
+        }
+        else if (node_hasChildren(node)) {
+            lists.push(node.children);
+            indices.push(0);
+        }
+    }
+    if (isAtom)
+        return feeds_getAtomFeed(feedRoot, items);
+    return feeds_getRssFeed(feedRoot, items);
+}
+/**
+ * Parse an Atom feed.
+ *
+ * @param feedRoot The root of the feed.
+ * @param items The entries of the feed.
+ * @returns The parsed feed.
+ */
+function feeds_getAtomFeed(feedRoot, items) {
+    const childs = feedRoot.children;
+    const feed = {
+        type: "atom",
+        items: items.map((item) => {
+            const { children } = item;
+            const entry = { media: feeds_getMediaElements(children) };
+            feeds_addConditionally(entry, "id", "id", children);
+            feeds_addConditionally(entry, "title", "title", children);
+            const href = getAtomLink(children);
+            if (href) {
+                entry.link = href;
+            }
+            const description = feeds_fetch("summary", children) || feeds_fetch("content", children);
+            if (description) {
+                entry.description = description;
+            }
+            const pubDate = feeds_fetch("published", children) || feeds_fetch("updated", children);
+            if (pubDate) {
+                entry.pubDate = new Date(pubDate);
+            }
+            return entry;
+        }),
+    };
+    feeds_addConditionally(feed, "id", "id", childs);
+    feeds_addConditionally(feed, "title", "title", childs);
+    const href = getAtomLink(childs);
+    if (href) {
+        feed.link = href;
+    }
+    feeds_addConditionally(feed, "description", "subtitle", childs);
+    const updated = feeds_fetch("updated", childs);
+    if (updated) {
+        feed.updated = new Date(updated);
+    }
+    const author = getAtomFeedAuthorEmail(childs);
+    if (author) {
+        feed.author = author;
+    }
+    return feed;
+}
+/**
+ * Get the email of the feed's author: the first direct feed author with an
+ * email, else the first author with one inside the feed's other elements.
+ *
+ * In HTML mode, an element written self-closing, such as
+ * `<category term="x"/>`, stays open around the elements after it, so the
+ * feed's author can end up inside it. Authors of entries and of embedded
+ * feeds, and authors inside authors, are never used.
+ *
+ * @param nodes Children of the feed.
+ * @returns The email, if any.
+ */
+function getAtomFeedAuthorEmail(nodes) {
+    for (const node of nodes) {
+        if (!dist_node_isTag(node) || node.name !== "author")
+            continue;
+        const email = getAuthorEmail(node);
+        if (email)
+            return email;
+    }
+    const stack = [];
+    let children = nodes;
+    let index = 0;
+    while (true) {
+        if (index === children.length) {
+            const frame = stack.pop();
+            if (!frame)
+                return undefined;
+            ({ children, index } = frame);
+            continue;
+        }
+        const node = children[index++];
+        if (dist_node_isTag(node)) {
+            const { name } = node;
+            if (name === "entry" || name === "feed")
+                continue;
+            if (name === "author") {
+                if (children !== nodes) {
+                    const email = getAuthorEmail(node);
+                    if (email)
+                        return email;
+                }
+                continue;
+            }
+        }
+        else if (!node_hasChildren(node)) {
+            continue;
+        }
+        const descendants = node.children;
+        if (descendants.length === 0)
+            continue;
+        // Save the scan only when there are siblings left to visit.
+        if (index < children.length)
+            stack.push({ children, index });
+        children = descendants;
+        index = 0;
+    }
+}
+/**
+ * Get the email of an Atom author. In HTML mode, an element written
+ * self-closing before the email stays open, so the email can end up inside
+ * it; authors inside the author are skipped, also within the email's text.
+ *
+ * @param author The author element.
+ * @returns The email, or an empty string.
+ */
+function getAuthorEmail(author) {
+    const stack = [author];
+    let isInEmail = false;
+    let text = "";
+    for (let node = stack.pop(); node; node = stack.pop()) {
+        if (isInEmail) {
+            if (node_isText(node))
+                text += node.data;
+        }
+        else if (dist_node_isTag(node) && node.name === "email") {
+            // Only the email's own subtree is left to visit.
+            isInEmail = true;
+            stack.length = 0;
+        }
+        if (!node_hasChildren(node))
+            continue;
+        const { children } = node;
+        for (let index = children.length - 1; index >= 0; index--) {
+            const child = children[index];
+            if (!dist_node_isTag(child) || child.name !== "author")
+                stack.push(child);
+        }
+    }
+    return trimCopy(text);
+}
+/**
+ * Parse a RSS feed.
+ *
+ * @param feedRoot The root of the feed.
+ * @param items The items of the feed.
+ * @returns The parsed feed.
+ */
+function feeds_getRssFeed(feedRoot, items) {
+    const childs = feeds_getOneElement("channel", feedRoot.children)?.children ?? [];
+    const feed = {
+        type: feedRoot.name.substr(0, 3),
+        id: "",
+        items: items.map((item) => {
+            const { children } = item;
+            const entry = { media: feeds_getMediaElements(children) };
+            feeds_addConditionally(entry, "id", "guid", children);
+            feeds_addConditionally(entry, "title", "title", children);
+            feeds_addConditionally(entry, "link", "link", children);
+            feeds_addConditionally(entry, "description", "description", children);
+            const pubDate = feeds_fetch("pubDate", children) || feeds_fetch("dc:date", children);
+            if (pubDate)
+                entry.pubDate = new Date(pubDate);
+            return entry;
+        }),
+    };
+    feeds_addConditionally(feed, "title", "title", childs);
+    feeds_addConditionally(feed, "link", "link", childs);
+    feeds_addConditionally(feed, "description", "description", childs);
+    const updated = feeds_fetch("lastBuildDate", childs);
+    if (updated) {
+        feed.updated = new Date(updated);
+    }
+    feeds_addConditionally(feed, "author", "managingEditor", childs, true);
+    return feed;
+}
+const feeds_MEDIA_KEYS_STRING = ["url", "type", "lang"];
+const MEDIA_NUMBERS = [
+    ["fileSize", Number.parseInt],
+    ["bitrate", Number.parseFloat],
+    ["framerate", Number.parseFloat],
+    ["samplingrate", Number.parseFloat],
+    ["channels", Number.parseInt],
+    ["duration", Number.parseFloat],
+    ["height", Number.parseInt],
+    ["width", Number.parseInt],
+];
+/**
+ * Get all media elements of a feed item.
+ *
+ * @param where Nodes to search in.
+ * @returns Media elements.
+ */
+function feeds_getMediaElements(where) {
+    return legacy_getElementsByTagName("media:content", where).map((element) => {
+        const { attribs } = element;
+        const media = {
+            medium: attribs["medium"],
+            isDefault: !!attribs["isDefault"],
+        };
+        for (const attrib of feeds_MEDIA_KEYS_STRING) {
+            const value = attribs[attrib];
+            if (value)
+                media[attrib] = value;
+        }
+        for (const [attrib, parse] of MEDIA_NUMBERS) {
+            const value = attribs[attrib];
+            if (value)
+                media[attrib] = parse(value, 10);
+        }
+        if (attribs["expression"]) {
+            media.expression = attribs["expression"];
+        }
+        return media;
+    });
+}
+/**
+ * Get one element by tag name.
+ *
+ * @param tagName Tag name to look for
+ * @param node Node to search in
+ * @returns The element or null
+ */
+function feeds_getOneElement(tagName, node) {
+    return legacy_getElementsByTagName(tagName, node, true, 1)[0];
+}
+// eslint-disable-next-line unicorn/prefer-https -- RFC 4287 spells this relation with HTTP.
+const ATOM_ALTERNATE = "http://www.iana.org/assignments/relation/alternate";
+/**
+ * Get the page an Atom feed or entry points to: the first `alternate` link
+ * (a link without `rel` is `alternate`, and RFC 4287 also writes it as an
+ * IANA URI), else the first link.
+ *
+ * @param nodes Children of the feed or entry.
+ * @returns The link's `href`, if any.
+ */
+function getAtomLink(nodes) {
+    let first;
+    for (const node of nodes) {
+        if (!dist_node_isTag(node) || node.name !== "link")
+            continue;
+        const { rel: relation } = node.attribs;
+        if (!relation ||
+            relation === "alternate" ||
+            relation === ATOM_ALTERNATE) {
+            return node.attribs["href"];
+        }
+        first ??= node;
+    }
+    return first?.attribs["href"];
+}
+/**
+ * Get the text content of an element with a certain tag name.
+ *
+ * @param tagName Tag name to look for.
+ * @param where Node to search in.
+ * @param shouldRecurse Whether to recurse into child nodes.
+ * @returns The text content of the element.
+ */
+function feeds_fetch(tagName, where, shouldRecurse = false) {
+    return trimCopy(stringify_textContent(legacy_getElementsByTagName(tagName, where, shouldRecurse, 1)));
+}
+/**
+ * Trim the text of a feed field.
+ *
+ * @param text The text to trim.
+ * @returns The trimmed text.
+ */
+function trimCopy(text) {
+    const trimmed = text.trim();
+    // A trimmed string can share the memory of the whole text; copy it.
+    return trimmed.length === text.length ? trimmed : ` ${trimmed}`.slice(1);
+}
+/**
+ * Adds a property to an object if it has a value.
+ *
+ * @param object Object to be extended.
+ * @param property Property name.
+ * @param tagName Tag name that contains the conditionally added property.
+ * @param where Element to search for the property.
+ * @param shouldRecurse Whether to recurse into child nodes.
+ */
+function feeds_addConditionally(object, property, tagName, where, shouldRecurse = false) {
+    const value = feeds_fetch(tagName, where, shouldRecurse);
+    if (value)
+        object[property] = value;
+}
+/**
+ * Checks if an element is a feed root node.
+ *
+ * @param value The name of the element to check.
+ * @returns Whether an element is a feed root node.
+ */
+function feeds_isValidFeed(value) {
+    return ["rss", "feed", "rdf:RDF"].includes(value);
+}
+//# sourceMappingURL=feeds.js.map
+;// ./node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/helpers.js
+
+/**
+ * Given an array of nodes, remove any member that is contained by another
+ * member.
+ *
+ * @category Helpers
+ * @param nodes Nodes to filter.
+ * @returns Remaining nodes that aren't contained by other nodes.
+ */
+function helpers_removeSubsets(nodes) {
+    // A single node cannot be inside another member.
+    if (nodes.length < 2)
+        return nodes;
+    // Iterating the set also drops repeats, keeping the first occurrence.
+    const members = new Set(nodes);
+    // Ancestors already walked, and whether they are inside a member.
+    const known = new Map();
+    let kept = 0;
+    for (const node of members) {
+        let ancestor = node.parent;
+        while (ancestor && !members.has(ancestor) && !known.has(ancestor)) {
+            ancestor = ancestor.parent;
+        }
+        const isContained = ancestor !== null &&
+            (members.has(ancestor) || known.get(ancestor) === true);
+        for (let walked = node.parent; walked && walked !== ancestor; walked = walked.parent) {
+            known.set(walked, isContained);
+        }
+        if (!isContained) {
+            // Only write when the slot changes, so an unchanged input is never written to.
+            if (nodes[kept] !== node)
+                nodes[kept] = node;
+            kept++;
+        }
+    }
+    if (kept !== nodes.length)
+        nodes.length = kept;
+    return nodes;
+}
+/**
+ * @category Helpers
+ * @see {@link https://dom.spec.whatwg.org/#dom-node-comparedocumentposition}
+ */
+var helpers_DocumentPosition;
+(function (DocumentPosition) {
+    DocumentPosition[DocumentPosition["DISCONNECTED"] = 1] = "DISCONNECTED";
+    DocumentPosition[DocumentPosition["PRECEDING"] = 2] = "PRECEDING";
+    DocumentPosition[DocumentPosition["FOLLOWING"] = 4] = "FOLLOWING";
+    DocumentPosition[DocumentPosition["CONTAINS"] = 8] = "CONTAINS";
+    DocumentPosition[DocumentPosition["CONTAINED_BY"] = 16] = "CONTAINED_BY";
+})(helpers_DocumentPosition || (helpers_DocumentPosition = {}));
+/**
+ * Compare the position of one node against another node in any other document,
+ * returning a bitmask with the values from {@link DocumentPosition}.
+ *
+ * Document order:
+ * > There is an ordering, document order, defined on all the nodes in the
+ * > document corresponding to the order in which the first character of the
+ * > XML representation of each node occurs in the XML representation of the
+ * > document after expansion of general entities. Thus, the document element
+ * > node will be the first node. Element nodes occur before their children.
+ * > Thus, document order orders element nodes in order of the occurrence of
+ * > their start-tag in the XML (after expansion of entities). The attribute
+ * > nodes of an element occur after the element and before its children. The
+ * > relative order of attribute nodes is implementation-dependent.
+ *
+ * Source:
+ * https://www.w3.org/TR/DOM-Level-3-Core/glossary.html#dt-document-order
+ *
+ * @category Helpers
+ * @param nodeA The first node to use in the comparison
+ * @param nodeB The second node to use in the comparison
+ * @returns A bitmask describing the input nodes' relative position.
+ *
+ * See https://dom.spec.whatwg.org/#dom-node-comparedocumentposition for
+ * a description of these values.
+ */
+function helpers_compareDocumentPosition(nodeA, nodeB) {
+    if (nodeA === nodeB) {
+        return 0;
+    }
+    const aParents = [];
+    const bParents = [];
+    let current = node_hasChildren(nodeA) ? nodeA : nodeA.parent;
+    while (current) {
+        aParents.push(current);
+        current = current.parent;
+    }
+    current = node_hasChildren(nodeB) ? nodeB : nodeB.parent;
+    while (current) {
+        bParents.push(current);
+        current = current.parent;
+    }
+    // The chains run leaf to root; compare them from the root end.
+    let a = aParents.length - 1;
+    let b = bParents.length - 1;
+    while (a >= 0 && b >= 0 && aParents[a] === bParents[b]) {
+        a--;
+        b--;
+    }
+    if (a === aParents.length - 1) {
+        return helpers_DocumentPosition.DISCONNECTED;
+    }
+    const sharedParent = aParents[a + 1];
+    const siblings = sharedParent.children;
+    const aSibling = a >= 0 ? aParents[a] : nodeA;
+    const bSibling = b >= 0 ? bParents[b] : nodeB;
+    if (siblings.indexOf(aSibling) > siblings.indexOf(bSibling)) {
+        if (sharedParent === nodeB) {
+            return helpers_DocumentPosition.FOLLOWING | helpers_DocumentPosition.CONTAINED_BY;
+        }
+        return helpers_DocumentPosition.FOLLOWING;
+    }
+    if (sharedParent === nodeA) {
+        return helpers_DocumentPosition.PRECEDING | helpers_DocumentPosition.CONTAINS;
+    }
+    return helpers_DocumentPosition.PRECEDING;
+}
+/**
+ * Sort an array of nodes based on their relative position in the document,
+ * removing any duplicate nodes. If the array contains nodes that do not belong
+ * to the same document, sort order is unspecified.
+ *
+ * @category Helpers
+ * @param nodes Array of DOM nodes.
+ * @returns Collection of unique nodes, sorted in document order.
+ */
+function helpers_uniqueSort(nodes) {
+    // Keep the last occurrence of each node, as `includes(node, index + 1)` did; `filter` skips holes.
+    const lastIndex = new Map();
+    for (let index = 0; index < nodes.length; index++) {
+        // eslint-disable-next-line unicorn/no-computed-property-existence-check -- `Reflect.has` makes uniqueSort up to 2.9 times slower.
+        if (index in nodes)
+            lastIndex.set(nodes[index], index);
+    }
+    nodes = nodes.filter((node, index) => lastIndex.get(node) === index);
+    // From 32 nodes on, they are found in one walk over their ancestors' children instead of being compared.
+    if (nodes.length >= 32) {
+        // Ancestors join `lastIndex`, mapped to their only child among them, then to minus the number of those children.
+        const roots = [];
+        climb: for (const node of nodes) {
+            let child = node;
+            while (true) {
+                const { parent } = child;
+                if (parent === null) {
+                    roots.push(child);
+                    continue climb;
+                }
+                const known = lastIndex.get(parent);
+                if (known !== undefined) {
+                    // One of the nodes maps to itself once it has a child among them.
+                    if (typeof known === "number") {
+                        lastIndex.set(parent, known < 0 ? known - 1 : parent);
+                    }
+                    else if (known !== parent)
+                        lastIndex.set(parent, -2);
+                    continue climb;
+                }
+                lastIndex.set(parent, child);
+                child = parent;
+            }
+        }
+        // Collect the nodes in document order, one tree after the other.
+        const sorted = [];
+        const rootOf = new Map();
+        // Children still to walk, with what `lastIndex` held for them when they were found.
+        const stack = [];
+        const links = [];
+        walk: for (const root of roots) {
+            let node = root;
+            let next = lastIndex.get(root);
+            while (true) {
+                // An ancestor with one child among them leads straight to it.
+                while (typeof next === "object" &&
+                    next !== null &&
+                    next !== node) {
+                    node = next;
+                    next = lastIndex.get(node);
+                }
+                if (next === undefined || next === null)
+                    break walk;
+                // The nodes are compared with their descendants through their own children, so they read all of them.
+                let count = Number.POSITIVE_INFINITY;
+                if (typeof next === "number" && next < 0) {
+                    count = -next;
+                }
+                else {
+                    // With several trees, the sort below compares tree and position in this walk.
+                    if (roots.length > 1) {
+                        rootOf.set(node, root);
+                        lastIndex.set(node, sorted.length);
+                    }
+                    sorted.push(node);
+                    if (next !== node)
+                        count = 0;
+                }
+                // Other ancestors read their children only up to the last one among the nodes and their ancestors.
+                if (count > 0 && node_hasChildren(node)) {
+                    const { children } = node;
+                    const start = stack.length;
+                    for (let index = 0; count > 0 && index < children.length; index++) {
+                        const child = children[index];
+                        const link = lastIndex.get(child);
+                        if (link !== undefined) {
+                            // A child found twice, or listed by a parent it does not name, ends the walk with a node missing.
+                            if (link === null || child.parent !== node) {
+                                break walk;
+                            }
+                            lastIndex.set(child, null);
+                            stack.push(child);
+                            links.push(link);
+                            count--;
+                        }
+                    }
+                    // The first child found is walked first.
+                    for (let a = start, b = stack.length - 1; a < b; a++, b--) {
+                        const child = stack[a];
+                        stack[a] = stack[b];
+                        stack[b] = child;
+                        const link = links[a];
+                        links[a] = links[b];
+                        links[b] = link;
+                    }
+                }
+                const found = stack.pop();
+                if (found === undefined)
+                    continue walk;
+                node = found;
+                next = links.pop();
+            }
+        }
+        // The walk misses a node that its parent's children leave out, or stops short; then all nodes are compared.
+        if (sorted.length === nodes.length) {
+            if (roots.length === 1)
+                return sorted;
+            // Nodes in separate trees are disconnected and compare as equal.
+            nodes.sort((a, b) => rootOf.get(a) === rootOf.get(b)
+                ? lastIndex.get(a) -
+                    lastIndex.get(b)
+                : 0);
+            return nodes;
+        }
+    }
+    nodes.sort((a, b) => {
+        const relative = helpers_compareDocumentPosition(a, b);
+        if (relative & helpers_DocumentPosition.PRECEDING) {
+            return -1;
+        }
+        if (relative & helpers_DocumentPosition.FOLLOWING) {
+            return 1;
+        }
+        return 0;
+    });
+    return nodes;
+}
+//# sourceMappingURL=helpers.js.map
+;// ./node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/manipulation.js
+/**
+ * Remove an element from the dom
+ *
+ * @category Manipulation
+ * @param element The element to be removed.
+ */
+function removeElement(element) {
+    if (element.prev)
+        element.prev.next = element.next;
+    if (element.next)
+        element.next.prev = element.prev;
+    if (element.parent) {
+        const childs = element.parent.children;
+        const childsIndex = childs.lastIndexOf(element);
+        if (childsIndex !== -1) {
+            childs.splice(childsIndex, 1);
+        }
+    }
+    element.next = null;
+    element.prev = null;
+    element.parent = null;
+}
+/**
+ * Check whether `node` is `target` itself or one of its ancestors.
+ *
+ * The walk up from `target` stops at `node`'s parent, and after as many steps
+ * as `node` has descendants, so it is bounded by the smaller of the two.
+ * Ancestors are read from the `parent` links, so the check covers linked
+ * trees: a cycle through a child passed to a domhandler constructor, which
+ * has no `parent` link, is not detected.
+ *
+ * @param node The potential ancestor.
+ * @param target The node to start from.
+ * @returns Whether `node` is `target` or one of its ancestors.
+ */
+function isInclusiveAncestor(node, target) {
+    if (!("children" in node))
+        return node === target;
+    /*
+     * Takes one of `node`'s descendants per step up, in any order. They are
+     * read from the `children` arrays, as children passed to domhandler's
+     * constructors have no sibling links.
+     */
+    let list = node.children;
+    let index = 0;
+    let pending;
+    for (let current = target; current !== null && current !== node.parent; current = current.parent) {
+        if (current === node)
+            return true;
+        if (index === list.length) {
+            const next = pending?.pop();
+            if (next === undefined)
+                return false;
+            list = next;
+            index = 0;
+        }
+        const descendant = list[index++];
+        if ("children" in descendant && descendant.children.length > 0) {
+            if (index === list.length) {
+                list = descendant.children;
+                index = 0;
+            }
+            else {
+                pending ??= [];
+                pending.push(descendant.children);
+            }
+        }
+    }
+    return false;
+}
+/**
+ * Replace an element in the dom
+ *
+ * @category Manipulation
+ * @param element The element to be replaced.
+ * @param replacement The element to be added
+ */
+function replaceElement(element, replacement) {
+    if (isInclusiveAncestor(replacement, element))
+        return;
+    removeElement(replacement);
+    replacement.prev = element.prev;
+    if (replacement.prev) {
+        replacement.prev.next = replacement;
+    }
+    replacement.next = element.next;
+    if (replacement.next) {
+        replacement.next.prev = replacement;
+    }
+    replacement.parent = element.parent;
+    if (replacement.parent) {
+        const { children } = replacement.parent;
+        const elementIndex = children.lastIndexOf(element);
+        if (elementIndex === -1) {
+            return;
+        }
+        children[elementIndex] = replacement;
+        element.parent = null;
+    }
+    element.prev = null;
+    element.next = null;
+}
+/**
+ * Append a child to an element.
+ *
+ * @category Manipulation
+ * @param parent The element to append to.
+ * @param child The element to be added as a child.
+ */
+function appendChild(parent, child) {
+    if (isInclusiveAncestor(child, parent))
+        return;
+    removeElement(child);
+    child.next = null;
+    child.parent = parent;
+    parent.children.push(child);
+    if (parent.children.length > 1) {
+        const sibling = parent.children[parent.children.length - 2];
+        sibling.next = child;
+        child.prev = sibling;
+    }
+    else {
+        child.prev = null;
+    }
+}
+/**
+ * Append an element after another.
+ *
+ * @category Manipulation
+ * @param element The element to append after.
+ * @param next The element be added.
+ */
+function manipulation_append(element, next) {
+    if (isInclusiveAncestor(next, element))
+        return;
+    removeElement(next);
+    const { parent } = element;
+    const currentNext = element.next;
+    next.next = currentNext;
+    next.prev = element;
+    element.next = next;
+    next.parent = parent;
+    if (currentNext) {
+        currentNext.prev = next;
+        if (parent) {
+            const childs = parent.children;
+            childs.splice(childs.lastIndexOf(currentNext), 0, next);
+        }
+    }
+    else if (parent) {
+        parent.children.push(next);
+    }
+}
+/**
+ * Prepend a child to an element.
+ *
+ * @category Manipulation
+ * @param parent The element to prepend before.
+ * @param child The element to be added as a child.
+ */
+function prependChild(parent, child) {
+    if (isInclusiveAncestor(child, parent))
+        return;
+    removeElement(child);
+    child.parent = parent;
+    child.prev = null;
+    parent.children.unshift(child);
+    if (parent.children.length === 1) {
+        child.next = null;
+    }
+    else {
+        const [, sibling] = parent.children;
+        sibling.prev = child;
+        child.next = sibling;
+    }
+}
+/**
+ * Prepend an element before another.
+ *
+ * @category Manipulation
+ * @param element The element to prepend before.
+ * @param previous The element to be added.
+ */
+function prepend(element, previous) {
+    if (isInclusiveAncestor(previous, element))
+        return;
+    removeElement(previous);
+    const { parent } = element;
+    if (parent) {
+        const childs = parent.children;
+        childs.splice(childs.indexOf(element), 0, previous);
+    }
+    if (element.prev) {
+        element.prev.next = previous;
+    }
+    previous.parent = parent;
+    previous.prev = element.prev;
+    previous.next = element;
+    element.prev = previous;
+}
+//# sourceMappingURL=manipulation.js.map
+;// ./node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/index.js
 
 
 
@@ -59156,8 +61239,8 @@ class DecodedURL extends URL {
 //# sourceMappingURL=proxy.js.map
 // EXTERNAL MODULE: ./node_modules/.pnpm/tunnel@0.0.6/node_modules/tunnel/index.js
 var tunnel = __nccwpck_require__(9782);
-// EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.29.1/node_modules/undici/index.js
-var undici = __nccwpck_require__(6012);
+// EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.29.2/node_modules/undici/index.js
+var undici = __nccwpck_require__(8045);
 ;// ./node_modules/.pnpm/@actions+http-client@4.0.1/node_modules/@actions/http-client/lib/index.js
 /* unused harmony import specifier */ var http;
 /* unused harmony import specifier */ var https;
